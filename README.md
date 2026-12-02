@@ -1,12 +1,11 @@
 # sw-import-list
 
-[![Bun](https://img.shields.io/badge/Bun-000000?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/)
-[![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white)](https://ui.shadcn.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-![조회수](https://count.doksam.com/badge/sw-import-list.svg)
+[![Bun](docs/badges/bun.svg)](https://bun.sh/)
+[![React](docs/badges/react.svg)](https://react.dev/)
+[![TypeScript](docs/badges/typescript.svg)](https://www.typescriptlang.org/)
+[![Tailwind CSS](docs/badges/tailwindcss.svg)](https://tailwindcss.com/)
+[![shadcn/ui](docs/badges/shadcn-ui.svg)](https://ui.shadcn.com/)
+[![SQLite](docs/badges/sqlite.svg)](https://www.sqlite.org/)
 
 소프트웨어 반입·설치 장부다. 폐쇄망(airgap) Windows 에 반입한 소프트웨어와 로컬 macOS·Linux 에 설치한 소프트웨어의 버전을 한곳에서 관리한다.
 
