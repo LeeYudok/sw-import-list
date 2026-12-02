@@ -126,7 +126,7 @@ const matrixView: ViewDef<MatrixRow> = {
     { key: "latest_ver", label: "최신버전", level: 1, value: (r) => r.latest_ver, mono: true },
     // 반입 준비 버전은 아직 카탈로그에 두지 않는다. 설치 탭의 반입버전 열을 본다.
     { key: "staged_ver", label: "반입버전", level: 1, value: () => "-", mono: true },
-    { key: "category", label: "종류", level: 1, value: (r) => r.category },
+    { key: "category", label: "카테고리", level: 1, value: (r) => r.category },
     { key: "purpose", label: "용도", level: 1, value: (r) => r.purpose },
     osColumn("windows"),
     osColumn("macos"),
@@ -152,7 +152,7 @@ const installColumns: Column<InstallRow>[] = [
   { key: "latest_ver", label: "최신버전", level: 1, value: (r) => r.catalog.latest_ver, mono: true },
   { key: "staged_ver", label: "반입버전", level: 1, value: (r) => r.staged_ver || "-", mono: true },
   { key: "status", label: "상태", level: 1, value: (r) => STATUS_LABEL[r.status], status: (r) => r.status },
-  { key: "category", label: "종류", level: 2, value: (r) => r.catalog.category },
+  { key: "category", label: "카테고리", level: 2, value: (r) => r.catalog.category },
   { key: "zone", label: "구역", level: 2, value: (r) => ZONE_LABEL[r.zone] },
   { key: "arch", label: "아키텍처", level: 3, value: (r) => r.arch, mono: true },
   { key: "installed_date", label: "설치일", level: 2, value: (r) => r.installed_date, mono: true },
