@@ -2,26 +2,77 @@
 
 소프트웨어 반입·설치 장부다. 폐쇄망(airgap) Windows 에 반입한 소프트웨어와 로컬 macOS·Linux 에 설치한 소프트웨어의 버전을 한곳에서 관리한다.
 
-## 파일
+`sw` 는 설치 없이 바로 실행하는 단일 실행파일이다. 화면(React), 저장소(SQLite), 초기 데이터가 모두 한 파일에 들어 있다.
 
-| 파일 | 내용 |
+## 실행
+
+```bash
+./sw-0.0.1-darwin-arm64          # 브라우저가 http://127.0.0.1:18790/ 으로 열린다
+./sw-0.0.1-darwin-arm64 --help
+```
+
+| 명령 | 하는 일 |
 |---|---|
-| `catalog.jsonl` | 소프트웨어 목록. 한 줄에 한 소프트웨어, 공식 최신 버전과 확인일을 담는다 |
-| `installations.jsonl` | 환경별 설치 현황. `zone`(airgap·local)·`os` 마다 설치 버전과 상태를 담는다 |
-| `events.jsonl` | 변경 이력. 등록(`add`)·반입 준비(`stage`)·초기화(`init`)를 시간순으로 쌓는다 |
-| `index.html` | 장부 뷰어. 데이터를 파일 안에 담고 있어 브라우저로 바로 연다 |
-| `master.xlsx` | 같은 장부의 엑셀판 |
+| `sw [serve] [--port N] [--db 경로] [--no-open]` | 장부 화면을 띄운다(기본) |
+| `sw export [--db 경로] [--out 폴더]` | DB 를 JSONL 3개로 내보낸다 |
+| `sw version` | 버전을 보여 준다 |
 
-`index.html` 과 `master.xlsx` 는 JSONL 에서 만든 산출물이다. 내용을 고칠 때는 JSONL 을 고치고 두 파일을 다시 만든다.
+- DB 는 실행파일 옆 `sw.db` 다. 없으면 내장 초기 데이터(`data/seed/`)로 새로 만든다.
+- 서버는 `127.0.0.1` 에만 열린다. 기본 포트 18790 이 쓰이고 있으면 빈 포트를 쓴다.
+- 화면에서 소프트웨어(카탈로그)와 설치 기록을 추가·수정·삭제한다. 모든 변경은 변경 이력에 남는다.
 
-## 스키마
+## 개발
 
-- `catalog.jsonl`: `sw_id`, `name`, `category`, `kind`, `ecosystem`, `parent`, `purpose`, `source_url`, `latest_ver`, `latest_date`, `checked_at`
-- `installations.jsonl`: `id`(`<zone>:<os>:<sw_id>`), `sw_id`, `os`, `arch`, `zone`, `installed_ver`, `installed_date`, `status`(`latest`·`update`·`staged`·`custom`), `evidence`(설치 위치나 반입 파일명), `active`, `updated_at`
-- `events.jsonl`: `ts`, `action`, `id`, `name`, `from_ver`, `to_ver`, `note`
+Bun 1.4 이상이 필요하다.
 
-## 현황 (2026-12-02)
+```bash
+bun install
+bun run dev          # 소스로 서버 실행(화면 HMR), DB 는 data/sw.db
+bun test             # 단위·API 테스트
+bun run typecheck
+bun run build        # dist/sw-<버전>-darwin-arm64
+bun run build:win    # dist/sw-<버전>.exe
+bun run build:all    # macOS·Windows·Linux
+```
 
-- 카탈로그 64종. 데이터 20, 도구 9, 정적웹 7, 에디터 6, 런타임 5, 에이전트 5, 그 밖 12
-- 설치 69건. 폐쇄망 Windows 54, 로컬 macOS 8, 로컬 Linux 7
+화면은 Bun 내장 번들러(HTML import)로 묶는다. 단일 실행파일 하나에 화면까지 넣으려는 것이라 Vite 를 쓰지 않는다.
+
+## 구조
+
+```
+src/
+  cli.ts            진입점 — 인자를 해석해 명령을 부른다
+  cli/              args(인자) · commands(serve·export·version) · paths(기본 경로) · open-browser
+  server/           index(Bun.serve) · routes(API) · guard(Host·Origin 검사) · http(응답·오류)
+  services/         카탈로그·설치 기록 추가·수정·삭제와 변경 이력 기록, 장부 조회·내보내기
+  db/               schema · connection(마이그레이션) · seed(JSONL) · repo/(테이블별 SQL)
+  shared/           타입 · 입력 검증 · 시각 — 서버와 화면이 함께 쓴다
+  web/              React 화면
+    api/            서버 API 호출
+    hooks/          useLedger · useForm · useTheme · useStoredState
+    lib/            views(탭·열 정의) · filter · sort · csv · labels
+    components/     표·필터·탭·KPI·모달·폼
+data/seed/          초기 데이터 JSONL — 실행파일에 내장된다
+legacy/             이전 판 산출물(정적 index.html, master.xlsx)
+scripts/            build.ts · commit-msg.sh · check-agents-yaml.sh
+tests/              bun test
+```
+
+계층은 한 방향으로만 부른다: `web → (HTTP) → server → services → db/repo`. `shared` 는 어느 계층에서나 쓴다.
+
+## 데이터
+
+| 테이블 | 내용 |
+|---|---|
+| `catalog` | 소프트웨어 목록. 공식 최신 버전·배포일·확인일·출처 |
+| `installations` | 환경별 설치 기록. id 는 `<zone>:<os>:<sw_id>`. 상태는 `latest`·`update`·`staged`·`custom` |
+| `events` | 변경 이력. 추가만 한다 |
+
+스키마는 `src/db/schema.ts` 이고 `PRAGMA user_version` 으로 판을 관리한다. 바꿀 때는 `SCHEMA_VERSION` 을 올리고 `src/db/connection.ts` 의 `MIGRATIONS` 에 단계를 더한다.
+
+초기 데이터를 바꾸려면 앱에서 고친 뒤 `sw export --out data/seed` 로 JSONL 을 다시 쓰고 커밋한다.
+
+## 현황 (2026-12-02 초기 데이터)
+
+- 카탈로그 64종, 설치 기록 69건(폐쇄망 Windows 54, macOS 8, Linux 7), 변경 이력 22건
 - 상태: 최신 45, 업데이트 필요 17, 반입 준비 4, 자체 빌드 3

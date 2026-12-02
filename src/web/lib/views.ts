@@ -1,0 +1,198 @@
+// 탭별 화면 정의: 어떤 행을 보여 주고, 어떤 열이 있고, 무엇으로 거르는지.
+import type { CatalogRow, EventRow, InstallationRow, Ledger, Os, Status } from "../../shared/types";
+import { ACTION_LABEL, OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "./labels";
+
+/** 열 프리셋. 숫자가 작을수록 기본으로 보인다. */
+export type Preset = "simple" | "view" | "full";
+export const PRESET_LEVEL: Record<Preset, number> = { simple: 1, view: 2, full: 3 };
+export const PRESET_LABEL: Record<Preset, string> = { simple: "간단", view: "기본", full: "전체" };
+
+export interface Column<T> {
+  key: string;
+  label: string;
+  level: 1 | 2 | 3;
+  value: (row: T) => string;
+  /** 상태 배지처럼 글자가 아닌 표시가 필요할 때. */
+  status?: (row: T) => Status | null;
+  link?: (row: T) => string | null;
+  mono?: boolean;
+}
+
+export interface Facets {
+  category: string;
+  ecosystem: string;
+  kind: string;
+  statuses: Status[];
+}
+
+export type RowKind = "catalog" | "installation" | "event";
+
+export interface ViewDef<T> {
+  id: TabId;
+  label: string;
+  rowKind: RowKind;
+  rows: (ledger: Ledger) => T[];
+  rowKey: (row: T) => string;
+  columns: Column<T>[];
+  facets: (row: T) => Facets;
+  searchText: (row: T) => string;
+}
+
+export type TabId = "matrix" | "windows" | "macos" | "linux" | "updates" | "history";
+
+export interface InstallRow extends InstallationRow {
+  catalog: CatalogRow;
+}
+
+export interface MatrixRow extends CatalogRow {
+  byOs: Partial<Record<Os, InstallationRow>>;
+}
+
+const NO_FACETS: Facets = { category: "", ecosystem: "", kind: "", statuses: [] };
+
+function catalogIndex(ledger: Ledger): Map<string, CatalogRow> {
+  return new Map(ledger.catalog.map((c) => [c.sw_id, c]));
+}
+
+export function joinInstallations(ledger: Ledger): InstallRow[] {
+  const index = catalogIndex(ledger);
+  return ledger.installations.flatMap((inst) => {
+    const catalog = index.get(inst.sw_id);
+    return catalog ? [{ ...inst, catalog }] : [];
+  });
+}
+
+/** OS 마다 대표 설치 기록 하나를 고른다(활성 기록 우선). */
+export function matrixRows(ledger: Ledger): MatrixRow[] {
+  const byOs = new Map<string, Partial<Record<Os, InstallationRow>>>();
+  for (const inst of ledger.installations) {
+    const slot = byOs.get(inst.sw_id) ?? {};
+    const current = slot[inst.os];
+    if (!current || (!current.active && inst.active)) slot[inst.os] = inst;
+    byOs.set(inst.sw_id, slot);
+  }
+  return ledger.catalog.map((c) => ({ ...c, byOs: byOs.get(c.sw_id) ?? {} }));
+}
+
+const catalogFacets = (c: CatalogRow, statuses: Status[]): Facets => ({
+  category: c.category,
+  ecosystem: c.ecosystem,
+  kind: c.kind,
+  statuses,
+});
+
+const catalogSearch = (c: CatalogRow) =>
+  [c.sw_id, c.name, c.category, c.kind, c.ecosystem, c.parent ?? "", c.purpose, c.latest_ver].join(" ");
+
+function osColumn(os: Os): Column<MatrixRow> {
+  return {
+    key: `os_${os}`,
+    label: OS_LABEL[os],
+    level: 1,
+    value: (r) => r.byOs[os]?.installed_ver ?? "",
+    status: (r) => r.byOs[os]?.status ?? null,
+    mono: true,
+  };
+}
+
+const matrixView: ViewDef<MatrixRow> = {
+  id: "matrix",
+  label: "전체 비교 (OS 매트릭스)",
+  rowKind: "catalog",
+  rows: matrixRows,
+  rowKey: (r) => r.sw_id,
+  columns: [
+    { key: "name", label: "이름", level: 1, value: (r) => r.name },
+    { key: "category", label: "분류", level: 1, value: (r) => r.category },
+    { key: "ecosystem", label: "생태계", level: 2, value: (r) => r.ecosystem },
+    { key: "kind", label: "종류", level: 3, value: (r) => r.kind },
+    { key: "latest_ver", label: "최신", level: 1, value: (r) => r.latest_ver, mono: true },
+    osColumn("windows"),
+    osColumn("macos"),
+    osColumn("linux"),
+    { key: "purpose", label: "용도", level: 2, value: (r) => r.purpose },
+    { key: "latest_date", label: "배포일", level: 3, value: (r) => r.latest_date, mono: true },
+    { key: "checked_at", label: "확인일", level: 3, value: (r) => r.checked_at, mono: true },
+    { key: "source_url", label: "출처", level: 3, value: (r) => r.source_url, link: (r) => r.source_url },
+  ],
+  facets: (r) =>
+    catalogFacets(
+      r,
+      Object.values(r.byOs).map((i) => i!.status),
+    ),
+  searchText: catalogSearch,
+};
+
+const installColumns: Column<InstallRow>[] = [
+  { key: "name", label: "이름", level: 1, value: (r) => r.catalog.name },
+  { key: "category", label: "분류", level: 2, value: (r) => r.catalog.category },
+  { key: "installed_ver", label: "설치 버전", level: 1, value: (r) => r.installed_ver, mono: true },
+  { key: "latest_ver", label: "최신", level: 1, value: (r) => r.catalog.latest_ver, mono: true },
+  { key: "status", label: "상태", level: 1, value: (r) => STATUS_LABEL[r.status], status: (r) => r.status },
+  { key: "staged_ver", label: "반입 버전", level: 2, value: (r) => r.staged_ver ?? "", mono: true },
+  { key: "zone", label: "구역", level: 2, value: (r) => ZONE_LABEL[r.zone] },
+  { key: "arch", label: "아키텍처", level: 3, value: (r) => r.arch, mono: true },
+  { key: "installed_date", label: "설치일", level: 2, value: (r) => r.installed_date, mono: true },
+  { key: "evidence", label: "근거", level: 2, value: (r) => r.evidence },
+  { key: "active", label: "사용", level: 3, value: (r) => (r.active ? "예" : "아니오") },
+  { key: "updated_at", label: "갱신 시각", level: 3, value: (r) => r.updated_at, mono: true },
+  { key: "id", label: "ID", level: 3, value: (r) => r.id, mono: true },
+];
+
+function installView(id: TabId, label: string, keep: (r: InstallRow) => boolean): ViewDef<InstallRow> {
+  return {
+    id,
+    label,
+    rowKind: "installation",
+    rows: (ledger) => joinInstallations(ledger).filter(keep),
+    rowKey: (r) => r.id,
+    columns: id === "updates" ? [osInstallColumn, ...installColumns] : installColumns,
+    facets: (r) => catalogFacets(r.catalog, [r.status]),
+    searchText: (r) => `${catalogSearch(r.catalog)} ${r.installed_ver} ${r.evidence} ${r.id}`,
+  };
+}
+
+const osInstallColumn: Column<InstallRow> = {
+  key: "os",
+  label: "OS",
+  level: 1,
+  value: (r) => OS_LABEL[r.os],
+};
+
+const historyView: ViewDef<EventRow & { seq: number }> = {
+  id: "history",
+  label: "변경 이력",
+  rowKind: "event",
+  rows: (ledger) => ledger.events.map((e, seq) => ({ ...e, seq })).reverse(),
+  rowKey: (r) => String(r.seq),
+  columns: [
+    { key: "ts", label: "시각", level: 1, value: (r) => r.ts, mono: true },
+    { key: "action", label: "작업", level: 1, value: (r) => ACTION_LABEL[r.action] ?? r.action },
+    { key: "name", label: "이름", level: 1, value: (r) => r.name },
+    { key: "from_ver", label: "이전", level: 1, value: (r) => r.from_ver, mono: true },
+    { key: "to_ver", label: "이후", level: 1, value: (r) => r.to_ver, mono: true },
+    { key: "note", label: "메모", level: 2, value: (r) => r.note },
+    { key: "id", label: "대상", level: 3, value: (r) => r.id, mono: true },
+  ],
+  facets: () => NO_FACETS,
+  searchText: (r) => `${r.name} ${r.note} ${r.id} ${r.from_ver} ${r.to_ver}`,
+};
+
+export type AnyView = ViewDef<any>;
+
+export const VIEWS: readonly AnyView[] = [
+  matrixView,
+  installView("windows", "Windows", (r) => r.os === "windows"),
+  installView("macos", "macOS", (r) => r.os === "macos"),
+  installView("linux", "Linux", (r) => r.os === "linux"),
+  installView("updates", "업데이트 대상", (r) => r.status === "update" || r.status === "staged"),
+  historyView,
+];
+
+export function findView(id: TabId): AnyView {
+  return VIEWS.find((v) => v.id === id) ?? VIEWS[0]!;
+}
+
+export function visibleColumns<T>(view: ViewDef<T>, preset: Preset): Column<T>[] {
+  return view.columns.filter((c) => c.level <= PRESET_LEVEL[preset]);
+}

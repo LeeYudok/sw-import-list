@@ -1,0 +1,99 @@
+import { describe, expect, test } from "bun:test";
+import type { Ledger } from "../src/shared/types";
+import { embeddedSeed } from "../src/db/seed";
+import { parseCli } from "../src/cli/args";
+import { browserCommand } from "../src/cli/open-browser";
+import { isCompiled } from "../src/cli/paths";
+import { validateInstallation } from "../src/shared/validate";
+import { csvCell, toCsv } from "../src/web/lib/csv";
+import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
+import { nextSort, sortRows } from "../src/web/lib/sort";
+import { findView, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
+
+const ledger: Ledger = { version: "t", ...embeddedSeed() };
+
+describe("화면 정의", () => {
+  test("탭별 행 수", () => {
+    const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
+    expect(counts).toMatchObject({ matrix: 64, windows: 54, macos: 8, linux: 7, history: 22 });
+    expect(counts.updates).toBe(17 + 4);
+  });
+
+  test("매트릭스는 OS 별 설치 기록을 붙인다", () => {
+    const withWindows = matrixRows(ledger).filter((r) => r.byOs.windows);
+    expect(withWindows.length).toBeGreaterThan(0);
+  });
+
+  test("프리셋이 클수록 열이 많다", () => {
+    const view = findView("windows");
+    const n = (p: "simple" | "view" | "full") => visibleColumns(view, p).length;
+    expect(n("simple")).toBeLessThan(n("view"));
+    expect(n("view")).toBeLessThan(n("full"));
+  });
+});
+
+describe("필터·정렬", () => {
+  const view = findView("windows");
+  const rows = view.rows(ledger);
+
+  test("상태·검색어", () => {
+    const updates = applyFilters(rows, view, { ...EMPTY_FILTERS, status: "update" });
+    expect(updates.every((r) => r.status === "update")).toBe(true);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, q: "zzz-없는-말" })).toHaveLength(0);
+    expect(applyFilters(rows, view, EMPTY_FILTERS)).toHaveLength(rows.length);
+  });
+
+  test("필터 선택지는 중복 없이 정렬된다", () => {
+    const { category } = facetOptions(rows, view);
+    expect(new Set(category).size).toBe(category.length);
+  });
+
+  test("버전은 숫자로 비교하고 빈 값은 뒤로 간다", () => {
+    const col: Column<{ v: string }> = { key: "v", label: "v", level: 1, value: (r) => r.v };
+    const sorted = sortRows([{ v: "1.10" }, { v: "" }, { v: "1.9" }], [col], { key: "v", dir: "asc" });
+    expect(sorted.map((r) => r.v)).toEqual(["1.9", "1.10", ""]);
+    expect(nextSort(null, "v")).toEqual({ key: "v", dir: "asc" });
+    expect(nextSort({ key: "v", dir: "asc" }, "v")).toEqual({ key: "v", dir: "desc" });
+    expect(nextSort({ key: "v", dir: "desc" }, "v")).toBeNull();
+  });
+});
+
+describe("CSV", () => {
+  test("따옴표·쉼표·수식 주입", () => {
+    expect(csvCell('a,"b"')).toBe('"a,""b"""');
+    expect(csvCell("=1+1")).toBe("'=1+1");
+    const col: Column<{ v: string }> = { key: "v", label: "값", level: 1, value: (r) => r.v };
+    expect(toCsv([{ v: "x" }], [col])).toBe("\uFEFF값\r\nx\r\n");
+  });
+});
+
+describe("CLI·검증", () => {
+  test("인자", () => {
+    expect(parseCli([])).toMatchObject({ command: "serve", port: 18790, open: true });
+    expect(parseCli(["export", "--out", "x"])).toMatchObject({ command: "export", out: "x" });
+    expect(parseCli(["--no-open", "-p", "0"])).toMatchObject({ open: false, port: 0 });
+    expect(() => parseCli(["bogus"])).toThrow();
+    expect(() => parseCli(["--port", "99999"])).toThrow();
+  });
+
+  test("실행 환경 판별·브라우저 명령", () => {
+    expect(isCompiled("/opt/homebrew/bin/bun")).toBe(false);
+    expect(isCompiled("C:\\tools\\bun.exe")).toBe(false);
+    expect(isCompiled("/Users/x/sw-0.0.1-darwin-arm64")).toBe(true);
+    expect(browserCommand("u", "darwin")).toEqual(["open", "u"]);
+    expect(browserCommand("u", "win32")[0]).toBe("cmd");
+  });
+
+  test("설치 입력 검증", () => {
+    const r = validateInstallation({ sw_id: "a", os: "beos", zone: "local", arch: "x", installed_ver: "1", installed_date: "2026-1-1", status: "latest", evidence: "e" });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(Object.keys(r.errors).sort()).toEqual(["installed_date", "os"]);
+  });
+});
+
+describe("편집 폼 선택지", () => {
+  test("카탈로그 선택지는 매트릭스 행으로 만든다", () => {
+    const { category } = facetOptions(matrixRows(ledger), findView("matrix"));
+    expect(category.length).toBeGreaterThan(5);
+  });
+});
