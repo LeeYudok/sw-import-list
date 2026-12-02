@@ -19,9 +19,9 @@ export function Tabs({ views, active, counts, onChange }: TabsProps) {
       <div className="overflow-x-auto">
         <TabsList variant="line">
           {views.map((view) => (
-            <TabsTrigger key={view.id} value={view.id}>
+            <TabsTrigger key={view.id} value={view.id} className="px-4 py-2.5 text-[15.2px]">
               {view.label}
-              <span className="font-mono text-xs text-muted-foreground tabular-nums">{counts[view.id] ?? 0}</span>
+              <span className="font-mono text-sm text-muted-foreground tabular-nums">{counts[view.id] ?? 0}</span>
             </TabsTrigger>
           ))}
         </TabsList>

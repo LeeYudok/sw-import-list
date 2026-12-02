@@ -233,7 +233,7 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased text-[16px] leading-[1.65];
   }
   thead th {
     @apply font-bold;

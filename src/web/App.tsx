@@ -64,7 +64,7 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
   }
 
   return (
-    <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-4 sm:px-6">
+    <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 pt-4 pb-8 sm:px-6">
       <Header
         version={ledger.version}
         theme={theme}
