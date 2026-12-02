@@ -83,7 +83,7 @@ export function CatalogForm({ initial, options, onSave, onDelete, onDone }: Cata
             className="font-mono read-only:bg-muted"
           />
         </FormField>
-        <FormField id="cat-name" label="이름" error={e.name}>{input("name")}</FormField>
+        <FormField id="cat-name" label="소프트웨어명" error={e.name}>{input("name")}</FormField>
         <FormField id="cat-category" label="카테고리" error={e.category}>{input("category", { list: "dl-category" })}</FormField>
         <FormField id="cat-kind" label="형태" error={e.kind}>{input("kind", { list: "dl-kind", placeholder: "app, library …" })}</FormField>
         <FormField id="cat-ecosystem" label="언어·생태계" error={e.ecosystem}>{input("ecosystem", { list: "dl-ecosystem" })}</FormField>

@@ -64,7 +64,7 @@ export function FilterBar(props: FilterBarProps) {
           type="search"
           className="h-7 pl-8"
           aria-label="검색"
-          placeholder="이름, 용도, 카테고리, 버전"
+          placeholder="소프트웨어명, 용도, 카테고리, 버전"
           value={filters.q}
           onChange={(e) => set("q", e.target.value)}
         />
