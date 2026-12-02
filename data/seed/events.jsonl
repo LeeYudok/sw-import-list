@@ -1,0 +1,24 @@
+{"ts":"2026-12-02T13:11:44+09:00","action":"init","id":"*","name":"inventory","from_ver":"","to_ver":"52 items","note":"단일 JSON 자산관리 DB 초기화 (2026-12-02 실조회 확정 52건)"}
+{"ts":"2026-12-02T14:01:41+09:00","action":"stage","id":"airgap:windows:playwright","name":"Playwright","from_ver":"1.65.0","to_ver":"1.65.2","note":"rocky9:~/workspace/2026-12-02/playwright 준비 완료 (Chromium 159.0.8154.6 r1255 포함)"}
+{"ts":"2026-12-02T14:01:41+09:00","action":"stage","id":"airgap:windows:playwright-mcp","name":"Playwright MCP","from_ver":"0.0.85","to_ver":"0.0.86","note":"rocky9:~/workspace/2026-12-02/playwright-mcp 준비 완료 (playwright 1.66.0-alpha-2026-11-18 포함)"}
+{"ts":"2026-12-02T14:01:53+09:00","action":"stage","id":"airgap:windows:oh-my-pi","name":"oh-my-pi","from_ver":"19.3.0","to_ver":"19.4.1","note":"rocky9:~/workspace/2026-12-02/oh-my-pi 준비 완료"}
+{"ts":"2026-12-02T14:08:12+09:00","action":"stage","id":"airgap:windows:git-for-windows","name":"Git for Windows","from_ver":"2.56.1.windows.1","to_ver":"2.56.1.windows.2","note":"rocky9:~/workspace/2026-12-02_1405/git 준비 완료 (OPENCODE_GIT_BASH_PATH 연동 포함)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:bun","name":"Bun","from_ver":"","to_ver":"1.4.5","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:lima","name":"Lima","from_ver":"","to_ver":"2.3.0","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:starship","name":"Starship","from_ver":"","to_ver":"1.27.0","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:eza","name":"eza","from_ver":"","to_ver":"0.23.5","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:tailscale","name":"Tailscale","from_ver":"","to_ver":"1.104.7","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:llama.cpp","name":"llama.cpp","from_ver":"","to_ver":"1.1.0","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:utm","name":"UTM","from_ver":"","to_ver":"5.0.9","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:software-inventory","name":"software-inventory","from_ver":"","to_ver":"0.3.0","note":"자동 경로 스캔 등록 (macos)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:go","name":"Go","from_ver":"","to_ver":"1.27.4","note":"자동 경로 스캔 등록 (linux)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:podman","name":"Podman","from_ver":"","to_ver":"5.8.2","note":"자동 경로 스캔 등록 (linux)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:hugo","name":"Hugo","from_ver":"","to_ver":"0.170.1","note":"자동 경로 스캔 등록 (linux)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:github-cli","name":"GitHub CLI","from_ver":"","to_ver":"2.106.0","note":"자동 경로 스캔 등록 (linux)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:git","name":"Git","from_ver":"","to_ver":"2.52.0","note":"자동 경로 스캔 등록 (linux)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:pi","name":"Pi","from_ver":"","to_ver":"1.7.0","note":"자동 경로 스캔 등록 (linux)"}
+{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:codex-cli","name":"Codex CLI","from_ver":"","to_ver":"0.172.0","note":"자동 경로 스캔 등록 (linux)"}
+{"ts":"2026-12-02T14:24:37+09:00","action":"add","id":"airgap:windows:bun","name":"Bun","from_ver":"","to_ver":"1.4.5","note":"Windows 자산 등록"}
+{"ts":"2026-12-02T14:24:37+09:00","action":"add","id":"airgap:windows:nginx","name":"nginx","from_ver":"","to_ver":"1.30.8","note":"Windows 자산 등록 (Stable 기준)"}
+{"ts":"2026-12-02T16:00:00+09:00","action":"update","id":"*","name":"catalog","from_ver":"64 items","to_ver":"86 items","note":"공식 출처 대조로 이름·최신 버전·배포일 정정, 초기 소프트웨어 22건 추가 (#14)"}
+{"ts":"2026-12-02T17:30:00+09:00","action":"update","id":"*","name":"catalog","from_ver":"","to_ver":"86 items","note":"용도 문구를 짧은 요약으로 정리 (#23)"}

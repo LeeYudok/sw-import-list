@@ -1,0 +1,75 @@
+// 목록 이름 앞 로고를 고른다. 로고 그림(path)은 brand-icons.gen.ts 에 있다.
+// 고르는 순서: 제품 로고 → (확장·테마) 상위 제품 로고 → (라이브러리) 언어 로고 → 형태별 아이콘.
+import type { CatalogRow } from "../../shared/types";
+
+/** sw_id → Simple Icons slug. 로고가 없는 제품은 넣지 않는다. */
+export const BRAND_BY_ID: Record<string, string> = {
+  "mcp-go-sdk": "modelcontextprotocol",
+  "mcp-typescript-sdk": "modelcontextprotocol",
+  mcp: "modelcontextprotocol",
+  "windows-subsystem-for-linux": "linux",
+  meilisearch: "meilisearch",
+  postgresql: "postgresql",
+  git: "git",
+  "git-for-windows": "gitforwindows",
+  "github-cli": "github",
+  starship: "starship",
+  go: "go",
+  bun: "bun",
+  "node.js": "nodedotjs",
+  rust: "rust",
+  python: "python",
+  "sublime-text": "sublimetext",
+  vim: "vim",
+  "go-for-visual-studio-code": "go",
+  "rust-analyzer": "rust",
+  nginx: "nginx",
+  podman: "podman",
+  tailscale: "tailscale",
+  bootstrap: "bootstrap",
+  "dart-sass": "sass",
+  hugo: "hugo",
+  verdaccio: "verdaccio",
+  react: "react",
+  "next.js": "nextdotjs",
+  vite: "vite",
+  pnpm: "pnpm",
+  "apache-tomcat-9": "apachetomcat",
+  "azul-zulu-8": "openjdk",
+  "azul-zulu-11": "openjdk",
+  forgejo: "forgejo",
+  gitea: "gitea",
+  "rocky-linux-9": "rockylinux",
+};
+
+/** 확장·테마의 상위 제품(parent) → slug. */
+export const BRAND_BY_PARENT: Record<string, string> = {
+  Hugo: "hugo",
+};
+
+/** 라이브러리의 언어(ecosystem) → slug. */
+export const BRAND_BY_ECOSYSTEM: Record<string, string> = {
+  go: "go",
+  python: "python",
+  node: "nodedotjs",
+  rust: "rust",
+  java: "openjdk",
+  "c-cpp": "cplusplus",
+};
+
+export type RowIconSpec = { brand: string } | { kind: string };
+
+export function catalogIcon(c: Pick<CatalogRow, "sw_id" | "kind" | "ecosystem"> & { parent?: string | null }): RowIconSpec {
+  const own = BRAND_BY_ID[c.sw_id];
+  if (own) return { brand: own };
+  const parent = c.parent ? BRAND_BY_PARENT[c.parent] : undefined;
+  if (parent && (c.kind === "extension" || c.kind === "theme")) return { brand: parent };
+  const lang = c.kind === "library" ? BRAND_BY_ECOSYSTEM[c.ecosystem] : undefined;
+  if (lang) return { brand: lang };
+  return { kind: c.kind };
+}
+
+/** 생성 스크립트가 뽑아야 할 slug 전부. */
+export function usedBrandSlugs(): string[] {
+  return [...new Set([BRAND_BY_ID, BRAND_BY_PARENT, BRAND_BY_ECOSYSTEM].flatMap((m) => Object.values(m)))].sort();
+}
