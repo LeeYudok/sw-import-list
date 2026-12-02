@@ -84,9 +84,9 @@ export function CatalogForm({ initial, options, onSave, onDelete, onDone }: Cata
           />
         </FormField>
         <FormField id="cat-name" label="이름" error={e.name}>{input("name")}</FormField>
-        <FormField id="cat-category" label="분류" error={e.category}>{input("category", { list: "dl-category" })}</FormField>
-        <FormField id="cat-kind" label="종류" error={e.kind}>{input("kind", { list: "dl-kind", placeholder: "app, library …" })}</FormField>
-        <FormField id="cat-ecosystem" label="생태계" error={e.ecosystem}>{input("ecosystem", { list: "dl-ecosystem" })}</FormField>
+        <FormField id="cat-category" label="종류" error={e.category}>{input("category", { list: "dl-category" })}</FormField>
+        <FormField id="cat-kind" label="형태" error={e.kind}>{input("kind", { list: "dl-kind", placeholder: "app, library …" })}</FormField>
+        <FormField id="cat-ecosystem" label="언어·생태계" error={e.ecosystem}>{input("ecosystem", { list: "dl-ecosystem" })}</FormField>
         <FormField id="cat-parent" label="상위 (선택)" error={e.parent}>{input("parent", { placeholder: "예: Go, Node.js" })}</FormField>
         <FormField id="cat-latest_ver" label="최신 버전" error={e.latest_ver}>{input("latest_ver", { mono: true })}</FormField>
         <FormField id="cat-latest_date" label="배포일" error={e.latest_date}>{input("latest_date", { type: "date" })}</FormField>
