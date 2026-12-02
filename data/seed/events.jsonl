@@ -20,3 +20,4 @@
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:codex-cli","name":"Codex CLI","from_ver":"","to_ver":"0.172.0","note":"자동 경로 스캔 등록 (linux)"}
 {"ts":"2026-12-02T14:24:37+09:00","action":"add","id":"airgap:windows:bun","name":"Bun","from_ver":"","to_ver":"1.4.5","note":"Windows 자산 등록"}
 {"ts":"2026-12-02T14:24:37+09:00","action":"add","id":"airgap:windows:nginx","name":"nginx","from_ver":"","to_ver":"1.30.8","note":"Windows 자산 등록 (Stable 기준)"}
+{"ts":"2026-12-02T16:00:00+09:00","action":"update","id":"*","name":"catalog","from_ver":"64 items","to_ver":"86 items","note":"공식 출처 대조로 이름·최신 버전·배포일 정정, jex3 README 소프트웨어 22건 추가 (#14)"}
