@@ -6,6 +6,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white)](https://ui.shadcn.com/)
 [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+![조회수](https://count.doksam.com/badge/sw-import-list.svg)
 
 소프트웨어 반입·설치 장부다. 폐쇄망(airgap) Windows 에 반입한 소프트웨어와 로컬 macOS·Linux 에 설치한 소프트웨어의 버전을 한곳에서 관리한다.
 
@@ -81,7 +82,7 @@ tests/              bun test
 
 | 테이블 | 내용 |
 |---|---|
-| `catalog` | 소프트웨어 목록. 공식 최신 버전·배포일·확인일·출처 |
+| `catalog` | 소프트웨어 목록. 공식 최신 버전·배포일·확인일·출처, 제공 사이트(`homepage_url`, 스키마 v2) |
 | `installations` | 환경별 설치 기록. id 는 `<zone>:<os>:<sw_id>`. 상태는 `latest`·`update`·`staged`·`custom` |
 | `events` | 변경 이력. 추가만 한다 |
 
@@ -95,3 +96,4 @@ tests/              bun test
 - 상태: 최신 39, 업데이트 필요 23, 반입 준비 4, 자체 빌드 3
 - 카탈로그는 jex3 README(`README.md`·`aicoder/README.md`·`jbb-ops/README.md`)의 서드파티 소프트웨어를 합집합으로 담는다(#14)
 - 최신 버전·배포일은 2026-12-02 에 공식 출처(GitHub 릴리스·npm·PyPI·Go 모듈 프록시·Maven Central·crates.io·공식 페이지)와 대조했다. 버전 라인을 고정해 쓰는 것(Apache Tomcat 9, Azul Zulu JDK 8·11, Rocky Linux 9)은 그 라인의 최신을, nginx 는 Stable, Node.js 는 Active LTS 를 적는다
+- 제공 사이트는 공식 사이트, 없으면 소스 저장소(GitHub 등)다. 86종 가운데 83종에 있다. 자체 제작 3종(ragpipe·go-docmd·software-inventory)은 비어 있다(#27)

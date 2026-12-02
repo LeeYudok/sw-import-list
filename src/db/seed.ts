@@ -28,7 +28,7 @@ export function parseJsonl<T>(text: string, source = "jsonl"): T[] {
     });
 }
 
-/** 값이 null 인 선택 필드(parent, staged_ver)는 원본 JSONL 처럼 키를 뺀다. */
+/** 값이 null 인 선택 필드(parent, homepage_url, staged_ver)는 원본 JSONL 처럼 키를 뺀다. */
 function withoutNulls(row: object): object {
   return Object.fromEntries(Object.entries(row).filter(([, v]) => v !== null));
 }
@@ -48,7 +48,7 @@ export function embeddedSeed(): SeedData {
 /** 데이터를 한 트랜잭션으로 넣는다. 실패하면 아무것도 남기지 않는다. */
 export function loadSeed(db: Database, seed: SeedData): void {
   db.transaction(() => {
-    for (const row of seed.catalog) insertCatalog(db, { ...row, parent: row.parent ?? null });
+    for (const row of seed.catalog) insertCatalog(db, { ...row, parent: row.parent ?? null, homepage_url: row.homepage_url ?? null });
     for (const row of seed.installations) insertInstallation(db, { ...row, staged_ver: row.staged_ver ?? null });
     for (const row of seed.events) appendEvent(db, row);
   })();

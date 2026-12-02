@@ -1,5 +1,5 @@
 // SQLite 스키마. 바꿀 때는 SCHEMA_VERSION 을 올리고 migrate() 에 단계를 더한다.
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const SCHEMA_V1 = `
 CREATE TABLE IF NOT EXISTS catalog (
@@ -43,3 +43,6 @@ CREATE TABLE IF NOT EXISTS events (
   note      TEXT NOT NULL
 );
 `;
+
+/** v2: 제공 사이트(소프트웨어명 링크). 선택 필드라 기존 행은 NULL 로 남는다. */
+export const SCHEMA_V2 = `ALTER TABLE catalog ADD COLUMN homepage_url TEXT;`;

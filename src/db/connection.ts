@@ -2,10 +2,10 @@
 import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { SCHEMA_V1, SCHEMA_VERSION } from "./schema";
+import { SCHEMA_V1, SCHEMA_V2, SCHEMA_VERSION } from "./schema";
 
 /** 스키마 버전별 마이그레이션. 인덱스 i 는 user_version i → i+1 로 올린다. */
-const MIGRATIONS: readonly string[] = [SCHEMA_V1];
+const MIGRATIONS: readonly string[] = [SCHEMA_V1, SCHEMA_V2];
 
 export function openDatabase(path: string): Database {
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
