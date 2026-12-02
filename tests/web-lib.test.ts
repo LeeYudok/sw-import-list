@@ -6,6 +6,7 @@ import { browserCommand } from "../src/cli/open-browser";
 import { isCompiled } from "../src/cli/paths";
 import { validateInstallation } from "../src/shared/validate";
 import { csvCell, toCsv } from "../src/web/lib/csv";
+import { catalogTag } from "../src/web/lib/tag";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
 import { nextSort, sortRows } from "../src/web/lib/sort";
 import { findView, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
@@ -95,5 +96,19 @@ describe("편집 폼 선택지", () => {
   test("카탈로그 선택지는 매트릭스 행으로 만든다", () => {
     const { category } = facetOptions(matrixRows(ledger), findView("matrix"));
     expect(category.length).toBeGreaterThan(5);
+  });
+});
+
+describe("이름 옆 배지", () => {
+  test("라이브러리는 언어를, 확장·테마는 상위 제품을 보인다", () => {
+    expect(catalogTag({ kind: "library", ecosystem: "go", parent: "Go" })).toEqual({ text: "Go 라이브러리", title: "라이브러리 · pkg:golang" });
+    expect(catalogTag({ kind: "library", ecosystem: "python", parent: "ragpipe" }).text).toBe("Python 라이브러리");
+    expect(catalogTag({ kind: "theme", ecosystem: "web", parent: "Hugo" }).text).toBe("Hugo 테마");
+    expect(catalogTag({ kind: "app", ecosystem: "common" })).toEqual({ text: "앱", title: "앱" });
+    expect(catalogTag({ kind: "cli", ecosystem: "rust" }).title).toBe("CLI (Rust)");
+  });
+
+  test("시드의 모든 항목에 배지가 붙는다", () => {
+    expect(ledger.catalog.every((c) => catalogTag(c).text.length > 0)).toBe(true);
   });
 });

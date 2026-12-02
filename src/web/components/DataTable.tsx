@@ -1,4 +1,5 @@
 import { CaretDown, CaretUp, CaretUpDown, MagnifyingGlass, PencilSimple } from "@phosphor-icons/react";
+import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,18 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   const text = column.value(row);
   const status = column.status?.(row) ?? null;
   const link = column.link?.(row) ?? null;
+  const tag = column.tag?.(row) ?? null;
   if (status) return <StatusBadge status={status} text={text || undefined} />;
+  if (tag) {
+    return (
+      <span className="inline-flex items-center gap-1.5">
+        {text}
+        <Badge variant="secondary" className="font-normal text-muted-foreground" title={tag.title}>
+          {tag.text}
+        </Badge>
+      </span>
+    );
+  }
   if (link) {
     return (
       <a href={link} target="_blank" rel="noreferrer noopener" className="text-primary underline-offset-4 hover:underline">

@@ -1,6 +1,7 @@
 // 탭별 화면 정의: 어떤 행을 보여 주고, 어떤 열이 있고, 무엇으로 거르는지.
 import type { CatalogRow, EventRow, InstallationRow, Ledger, Os, Status } from "../../shared/types";
-import { ACTION_LABEL, OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "./labels";
+import { ACTION_LABEL, ECOSYSTEM_LABEL, KIND_LABEL, labelOf, OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "./labels";
+import { catalogTag, type Tag } from "./tag";
 
 /** 열 프리셋. 숫자가 작을수록 기본으로 보인다. */
 export type Preset = "simple" | "view" | "full";
@@ -17,6 +18,8 @@ export interface Column<T> {
   /** 상태 배지처럼 글자가 아닌 표시가 필요할 때. */
   status?(row: T): Status | null;
   link?(row: T): string | null;
+  /** 글자 뒤에 붙이는 배지(예: Go 라이브러리). */
+  tag?(row: T): Tag | null;
   mono?: boolean;
 }
 
@@ -84,7 +87,19 @@ const catalogFacets = (c: CatalogRow, statuses: Status[]): Facets => ({
 });
 
 const catalogSearch = (c: CatalogRow) =>
-  [c.sw_id, c.name, c.category, c.kind, c.ecosystem, c.parent ?? "", c.purpose, c.latest_ver].join(" ");
+  [
+    c.sw_id,
+    c.name,
+    c.category,
+    c.kind,
+    labelOf(KIND_LABEL, c.kind),
+    c.ecosystem,
+    labelOf(ECOSYSTEM_LABEL, c.ecosystem),
+    catalogTag(c).text,
+    c.parent ?? "",
+    c.purpose,
+    c.latest_ver,
+  ].join(" ");
 
 function osColumn(os: Os): Column<MatrixRow> {
   return {
@@ -104,7 +119,7 @@ const matrixView: ViewDef<MatrixRow> = {
   rows: matrixRows,
   rowKey: (r) => r.sw_id,
   columns: [
-    { key: "name", label: "이름", level: 1, value: (r) => r.name },
+    { key: "name", label: "이름", level: 1, value: (r) => r.name, tag: catalogTag },
     { key: "latest_ver", label: "최신버전", level: 1, value: (r) => r.latest_ver, mono: true },
     // 반입 준비 버전은 아직 카탈로그에 두지 않는다. 설치 탭의 반입버전 열을 본다.
     { key: "staged_ver", label: "반입버전", level: 1, value: () => "-", mono: true },
@@ -113,8 +128,8 @@ const matrixView: ViewDef<MatrixRow> = {
     osColumn("windows"),
     osColumn("macos"),
     osColumn("linux"),
-    { key: "kind", label: "형태", level: 2, value: (r) => r.kind },
-    { key: "ecosystem", label: "언어·생태계", level: 2, value: (r) => r.ecosystem },
+    { key: "kind", label: "형태", level: 2, value: (r) => labelOf(KIND_LABEL, r.kind) },
+    { key: "ecosystem", label: "언어·생태계", level: 2, value: (r) => labelOf(ECOSYSTEM_LABEL, r.ecosystem) },
     { key: "parent", label: "상위", level: 3, value: (r) => r.parent ?? "" },
     { key: "latest_date", label: "배포일", level: 2, value: (r) => r.latest_date, mono: true },
     { key: "checked_at", label: "확인일", level: 3, value: (r) => r.checked_at, mono: true },
@@ -129,7 +144,7 @@ const matrixView: ViewDef<MatrixRow> = {
 };
 
 const installColumns: Column<InstallRow>[] = [
-  { key: "name", label: "이름", level: 1, value: (r) => r.catalog.name },
+  { key: "name", label: "이름", level: 1, value: (r) => r.catalog.name, tag: (r) => catalogTag(r.catalog) },
   { key: "installed_ver", label: "설치버전", level: 1, value: (r) => r.installed_ver, mono: true },
   { key: "latest_ver", label: "최신버전", level: 1, value: (r) => r.catalog.latest_ver, mono: true },
   { key: "staged_ver", label: "반입버전", level: 1, value: (r) => r.staged_ver || "-", mono: true },

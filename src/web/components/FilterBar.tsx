@@ -5,7 +5,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { STATUS_LIST, type Status } from "../../shared/types";
 import type { FacetOptions, Filters } from "../lib/filter";
-import { STATUS_LABEL } from "../lib/labels";
+import { ECOSYSTEM_LABEL, KIND_LABEL, labelOf, STATUS_LABEL } from "../lib/labels";
 import { PRESET_LABEL, type Preset } from "../lib/views";
 
 interface FilterBarProps {
@@ -30,13 +30,19 @@ function isStatus(value: string): value is Status {
   return (STATUS_LIST as readonly string[]).includes(value);
 }
 
-function FacetSelect(props: { label: string; value: string; options: readonly string[]; onChange: (v: string) => void }) {
+function FacetSelect(props: {
+  label: string;
+  value: string;
+  options: readonly string[];
+  names?: Record<string, string>;
+  onChange: (v: string) => void;
+}) {
   return (
     <NativeSelect size="sm" aria-label={props.label} value={props.value} onChange={(e) => props.onChange(e.target.value)}>
       <NativeSelectOption value="">{props.label} 전체</NativeSelectOption>
       {props.options.map((o) => (
         <NativeSelectOption key={o} value={o}>
-          {o}
+          {props.names ? labelOf(props.names, o) : o}
         </NativeSelectOption>
       ))}
     </NativeSelect>
@@ -66,8 +72,8 @@ export function FilterBar(props: FilterBarProps) {
       {props.showFacets && (
         <>
           <FacetSelect label="종류" value={filters.category} options={options.category} onChange={(v) => set("category", v)} />
-          <FacetSelect label="언어·생태계" value={filters.ecosystem} options={options.ecosystem} onChange={(v) => set("ecosystem", v)} />
-          <FacetSelect label="형태" value={filters.kind} options={options.kind} onChange={(v) => set("kind", v)} />
+          <FacetSelect label="언어·생태계" value={filters.ecosystem} options={options.ecosystem} names={ECOSYSTEM_LABEL} onChange={(v) => set("ecosystem", v)} />
+          <FacetSelect label="형태" value={filters.kind} options={options.kind} names={KIND_LABEL} onChange={(v) => set("kind", v)} />
           <NativeSelect
             size="sm"
             aria-label="상태"
