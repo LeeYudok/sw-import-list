@@ -122,7 +122,7 @@ const matrixView: ViewDef<MatrixRow> = {
   rows: matrixRows,
   rowKey: (r) => r.sw_id,
   columns: [
-    { key: "name", label: "이름", level: 1, value: (r) => r.name, tag: catalogTag, icon: catalogIcon },
+    { key: "name", label: "소프트웨어명", level: 1, value: (r) => r.name, tag: catalogTag, icon: catalogIcon },
     { key: "latest_ver", label: "최신버전", level: 1, value: (r) => r.latest_ver, mono: true },
     // 반입 준비 버전은 아직 카탈로그에 두지 않는다. 설치 탭의 반입버전 열을 본다.
     { key: "staged_ver", label: "반입버전", level: 1, value: () => "-", mono: true },
@@ -147,7 +147,7 @@ const matrixView: ViewDef<MatrixRow> = {
 };
 
 const installColumns: Column<InstallRow>[] = [
-  { key: "name", label: "이름", level: 1, value: (r) => r.catalog.name, tag: (r) => catalogTag(r.catalog), icon: (r) => catalogIcon(r.catalog) },
+  { key: "name", label: "소프트웨어명", level: 1, value: (r) => r.catalog.name, tag: (r) => catalogTag(r.catalog), icon: (r) => catalogIcon(r.catalog) },
   { key: "installed_ver", label: "설치버전", level: 1, value: (r) => r.installed_ver, mono: true },
   { key: "latest_ver", label: "최신버전", level: 1, value: (r) => r.catalog.latest_ver, mono: true },
   { key: "staged_ver", label: "반입버전", level: 1, value: (r) => r.staged_ver || "-", mono: true },
