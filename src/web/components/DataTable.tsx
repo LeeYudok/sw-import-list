@@ -4,6 +4,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import type { SortState } from "../lib/sort";
+import { BRAND_ICONS } from "../lib/brand-icons.gen";
 import type { Column } from "../lib/views";
 import { IconButton } from "./IconButton";
 import { RowIcon } from "./RowIcon";
@@ -43,11 +44,27 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
     <span className="inline-flex items-center gap-2">
       {icon && <RowIcon spec={icon} />}
       {label}
-      {tag && (
-        <Badge variant="secondary" className="font-normal text-muted-foreground" title={tag.title}>
-          {tag.text}
-        </Badge>
-      )}
+      {tag &&
+        (tag.badge ? (
+          <span className="inline-flex items-center gap-1.5" title={tag.title}>
+            <span
+              className="inline-flex items-center gap-1 rounded-none px-1.5 py-0.5 text-[11px] font-semibold leading-tight tracking-tight"
+              style={{ backgroundColor: tag.badge.bg, color: tag.badge.fg }}
+            >
+              {tag.badge.slug && BRAND_ICONS[tag.badge.slug] && (
+                <svg viewBox="0 0 24 24" className="size-3 shrink-0 fill-current" aria-hidden>
+                  <path d={BRAND_ICONS[tag.badge.slug]!.path} />
+                </svg>
+              )}
+              {tag.badge.label}
+            </span>
+            {tag.suffix && <span className="text-xs text-muted-foreground">{tag.suffix}</span>}
+          </span>
+        ) : (
+          <Badge variant="secondary" className="rounded-none font-normal text-muted-foreground" title={tag.title}>
+            {tag.text}
+          </Badge>
+        ))}
     </span>
   );
 }

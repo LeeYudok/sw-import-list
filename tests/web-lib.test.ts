@@ -103,10 +103,10 @@ describe("편집 폼 선택지", () => {
 
 describe("이름 옆 배지", () => {
   test("라이브러리는 언어를, 확장·테마는 상위 제품을 보인다", () => {
-    expect(catalogTag({ kind: "library", ecosystem: "go", parent: "Go" })).toEqual({ text: "Go 라이브러리", title: "라이브러리 · pkg:golang" });
+    expect(catalogTag({ kind: "library", ecosystem: "go", parent: "Go" })).toMatchObject({ text: "Go 라이브러리", title: "라이브러리 · pkg:golang" });
     expect(catalogTag({ kind: "library", ecosystem: "python", parent: "ragpipe" }).text).toBe("Python 라이브러리");
     expect(catalogTag({ kind: "theme", ecosystem: "web", parent: "Hugo" }).text).toBe("Hugo 테마");
-    expect(catalogTag({ kind: "app", ecosystem: "common" })).toEqual({ text: "앱", title: "앱" });
+    expect(catalogTag({ kind: "app", ecosystem: "common" })).toMatchObject({ text: "앱", title: "앱" });
     expect(catalogTag({ kind: "cli", ecosystem: "rust" }).title).toBe("CLI (Rust)");
   });
 

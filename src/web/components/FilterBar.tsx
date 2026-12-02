@@ -72,7 +72,7 @@ export function FilterBar(props: FilterBarProps) {
       {props.showFacets && (
         <>
           <FacetSelect label="카테고리" value={filters.category} options={options.category} onChange={(v) => set("category", v)} />
-          <FacetSelect label="언어·생태계" value={filters.ecosystem} options={options.ecosystem} names={ECOSYSTEM_LABEL} onChange={(v) => set("ecosystem", v)} />
+          <FacetSelect label="Stack" value={filters.ecosystem} options={options.ecosystem} names={ECOSYSTEM_LABEL} onChange={(v) => set("ecosystem", v)} />
           <FacetSelect label="형태" value={filters.kind} options={options.kind} names={KIND_LABEL} onChange={(v) => set("kind", v)} />
           <NativeSelect
             size="default"
