@@ -1,0 +1,100 @@
+# Machine-readable companion to AGENTS.md: component graph, commands, secrets, policies.
+# Never put secret values here - only file paths and environment KEY NAMES.
+# Quote every date/version ('2026-01-31', '1.10') so YAML does not convert its type.
+# After editing, run: scripts/check-agents-yaml.sh
+schema_version: '1.0'
+
+meta:
+  name: sw-import-list
+  description: '소프트웨어 반입·설치 장부와 단일 실행파일 sw(Bun + React + SQLite)'
+  owner: LeeYudok
+  updated: '2026-12-02'
+  repo_url: 'https://github.com/LeeYudok/sw-import-list'
+  tracker: github
+  issue_tracker_url: 'https://github.com/LeeYudok/sw-import-list/issues'
+  issue_rule: '이슈 먼저, 브랜치·커밋·PR 에 #N. PR 본문에 이슈마다 Closes #N'
+  branch_strategy:
+    main: '배포 기준. 직접 커밋 금지'
+    work: 'batch/claude-<YYYYMMDD>-<8자리 hex> -> PR -> merge commit (squash 금지)'
+
+environments:
+  local:
+    toolchain: {bun: '1.4.2', react: '19.3.1', typescript: '7.0.2'}
+  prod:
+    host: '사용자 PC (macOS arm64, 폐쇄망 Windows x64)'
+    runtime: '단일 실행파일 dist/sw-<버전>-darwin-arm64 · dist/sw-<버전>.exe'
+  ci: none
+
+nodes:
+- id: cli
+  type: bun-entry
+  label: 'CLI 진입점(serve·export·version)'
+  path: src/cli.ts
+- id: server
+  type: bun-http
+  label: 'Bun.serve API + 화면 서빙(127.0.0.1)'
+  path: src/server
+- id: services
+  type: module
+  label: '추가·수정·삭제 규칙과 변경 이력'
+  path: src/services
+- id: db
+  type: module
+  label: '스키마·마이그레이션·repo(SQL)'
+  path: src/db
+- id: web
+  type: react-spa
+  label: 'React 화면(Bun HTML import 로 번들)'
+  path: src/web
+- id: seed
+  type: data
+  label: '초기 데이터 JSONL(실행파일에 내장)'
+  path: data/seed
+- id: sqlite
+  type: sqlite
+  label: '장부 DB sw.db(실행파일 옆, 개발 시 data/sw.db)'
+
+edges:
+- {from: cli, to: server, rel: starts}
+- {from: cli, to: services, rel: calls, note: 'export 명령'}
+- {from: web, to: server, rel: http_api, note: '/api/*, /healthz'}
+- {from: server, to: services, rel: calls}
+- {from: services, to: db, rel: calls}
+- {from: db, to: sqlite, rel: uses_db}
+- {from: db, to: seed, rel: reads, note: 'DB 가 비었을 때 1회 적재'}
+
+ports:
+- {port: 18790, service: 'sw serve (127.0.0.1 전용, 쓰이면 빈 포트)', scope: local}
+
+commands:
+  local:
+    install: 'bun install'
+    dev: 'bun run dev'
+    test: 'bun test'
+    typecheck: 'bun run typecheck'
+    build_mac: 'bun run build'
+    build_windows: 'bun run build:win'
+    build_all: 'bun run build:all'
+    export_seed: 'bun src/cli.ts export --db data/sw.db --out data/seed'
+  checks:
+    agents_yaml: scripts/check-agents-yaml.sh
+
+secret_files: []
+
+env_keys: {}
+
+policies:
+- {id: agents-yaml-sync, rule: 'Update AGENTS.md and AGENTS.yaml together when components, paths, commands or env keys change; run scripts/check-agents-yaml.sh', source: AGENTS.md}
+- {id: layer-direction, rule: 'web -> server -> services -> db/repo 한 방향만. repo 는 SQL 만, 규칙·이력은 services', source: AGENTS.md}
+- {id: write-with-event, rule: '쓰기는 서비스 함수 하나가 한 트랜잭션에서 본 테이블과 events 를 함께 바꾼다', source: AGENTS.md}
+- {id: schema-migration, rule: '스키마 변경은 SCHEMA_VERSION 을 올리고 MIGRATIONS 에 단계 추가. 배포한 단계는 고치지 않는다', source: AGENTS.md}
+- {id: loopback-only, rule: '서버는 127.0.0.1 에만 바인딩, 쓰기는 Host·Origin·Content-Type 검사', source: AGENTS.md}
+- {id: bun-bundler, rule: '단일 실행파일에 화면을 넣으려고 Vite 대신 Bun HTML import 번들러를 쓴다', source: README.md}
+
+known_issues:
+- {id: staged-ver, summary: '반입 준비(staged) 기록은 staged_ver 를 따로 가진다. 필드를 빠뜨리면 내보내기 때 손실된다 — tests/db.test.ts 왕복 테스트로 감시', since: '2026-12-02'}
+- {id: windows-unverified, summary: 'Windows exe 는 빌드 대상만 있고 실제 실행 검증 전', since: '2026-12-02'}
+
+docs:
+- {path: AGENTS.md, what: '에이전트 지침(사람용 SoT)'}
+- {path: README.md, what: '개요·실행·구조·데이터'}
