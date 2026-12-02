@@ -82,6 +82,7 @@ commands:
     build_all: 'bun run build:all'
     export_seed: 'bun src/cli.ts export --db data/sw.db --out data/seed'
     ui_add: 'bunx --bun shadcn@latest add https://ui.doksam.com/r/<name>.json'
+    gen_brand_icons: 'bun scripts/gen-brand-icons.ts'
   checks:
     agents_yaml: scripts/check-agents-yaml.sh
     ui_standards: 'python3 ~/.claude/skills/dok3-doksam-ui/scripts/check_standards.py src/web'

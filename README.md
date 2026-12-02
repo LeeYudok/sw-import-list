@@ -67,6 +67,8 @@ src/
     components/     표·필터·탭·KPI·모달·폼
     components/ui/  ui.doksam.com 에서 설치한 shadcn 프리미티브(손으로 고치지 않는다)
     assets/fonts/   self-host 폰트(Geist·Geist Mono·Noto Sans KR, OFL)
+    lib/brand.ts    목록 로고 매핑(제품 → 상위 제품 → 라이브러리 언어 → 형태)
+    lib/brand-icons.gen.ts  내재화한 로고 path(Simple Icons, CC0). bun scripts/gen-brand-icons.ts 로 생성
 data/seed/          초기 데이터 JSONL — 실행파일에 내장된다
 legacy/             이전 판 산출물(정적 index.html, master.xlsx)
 scripts/            build.ts · commit-msg.sh · check-agents-yaml.sh
