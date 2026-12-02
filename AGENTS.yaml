@@ -19,7 +19,7 @@ meta:
 
 environments:
   local:
-    toolchain: {bun: '1.4.2', react: '19.3.1', typescript: '7.0.2'}
+    toolchain: {bun: '1.4.2', react: '19.3.1', typescript: '7.0.2', tailwindcss: '4.3.5', shadcn_style: 'radix-nova'}
   prod:
     host: '사용자 PC (macOS arm64, 폐쇄망 Windows x64)'
     runtime: '단일 실행파일 dist/sw-<버전>-darwin-arm64 · dist/sw-<버전>.exe'
@@ -44,8 +44,12 @@ nodes:
   path: src/db
 - id: web
   type: react-spa
-  label: 'React 화면(Bun HTML import 로 번들)'
+  label: 'React 화면(Bun HTML import 로 번들, Tailwind v4 + ui.doksam.com profile-admin)'
   path: src/web
+- id: ui-registry
+  type: external-registry
+  label: 'ui.doksam.com shadcn 레지스트리(프리미티브·프로필 설치 원천)'
+  path: components.json
 - id: seed
   type: data
   label: '초기 데이터 JSONL(실행파일에 내장)'
@@ -62,6 +66,7 @@ edges:
 - {from: services, to: db, rel: calls}
 - {from: db, to: sqlite, rel: uses_db}
 - {from: db, to: seed, rel: reads, note: 'DB 가 비었을 때 1회 적재'}
+- {from: web, to: ui-registry, rel: installs_from, note: 'src/web/components/ui (개발 시에만, 런타임 접속 없음)'}
 
 ports:
 - {port: 18790, service: 'sw serve (127.0.0.1 전용, 쓰이면 빈 포트)', scope: local}
@@ -76,8 +81,10 @@ commands:
     build_windows: 'bun run build:win'
     build_all: 'bun run build:all'
     export_seed: 'bun src/cli.ts export --db data/sw.db --out data/seed'
+    ui_add: 'bunx --bun shadcn@latest add https://ui.doksam.com/r/<name>.json'
   checks:
     agents_yaml: scripts/check-agents-yaml.sh
+    ui_standards: 'python3 ~/.claude/skills/dok3-doksam-ui/scripts/check_standards.py src/web'
 
 secret_files: []
 
@@ -89,12 +96,16 @@ policies:
 - {id: write-with-event, rule: '쓰기는 서비스 함수 하나가 한 트랜잭션에서 본 테이블과 events 를 함께 바꾼다', source: AGENTS.md}
 - {id: schema-migration, rule: '스키마 변경은 SCHEMA_VERSION 을 올리고 MIGRATIONS 에 단계 추가. 배포한 단계는 고치지 않는다', source: AGENTS.md}
 - {id: loopback-only, rule: '서버는 127.0.0.1 에만 바인딩, 쓰기는 Host·Origin·Content-Type 검사', source: AGENTS.md}
+- {id: doksam-ui, rule: 'ui.doksam.com 표준: components/ui 손수정 금지, 시맨틱 토큰만, 이모지 금지, 외부 URL 금지, profile-admin radius·density 덮어쓰기 금지', source: AGENTS.md}
+- {id: no-peer-bun, rule: 'bunfig.toml [install] peer = false 유지 — npm bun 패키지가 시스템 bun 을 가리지 않게', source: AGENTS.md}
 - {id: bun-bundler, rule: '단일 실행파일에 화면을 넣으려고 Vite 대신 Bun HTML import 번들러를 쓴다', source: README.md}
 
 known_issues:
 - {id: staged-ver, summary: '반입 준비(staged) 기록은 staged_ver 를 따로 가진다. 필드를 빠뜨리면 내보내기 때 손실된다 — tests/db.test.ts 왕복 테스트로 감시', since: '2026-12-02'}
+- {id: bun-peer-shadow, summary: 'bun-plugin-tailwind 의 peer bun 이 깔리면 node_modules/.bin/bun(1.4.5, 88MB)이 시스템 bun 을 가려 바이너리가 87MB 로 커졌다. peer = false 로 막음', since: '2026-12-02'}
 - {id: windows-unverified, summary: 'Windows exe 는 빌드 대상만 있고 실제 실행 검증 전', since: '2026-12-02'}
 
 docs:
 - {path: AGENTS.md, what: '에이전트 지침(사람용 SoT)'}
 - {path: README.md, what: '개요·실행·구조·데이터'}
+- {path: DESIGN.md, what: '화면 설계 선택과 이유(ui.doksam.com 브리프)'}

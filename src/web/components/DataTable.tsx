@@ -1,6 +1,10 @@
-import { CaretDown, CaretUp, PencilSimple } from "@phosphor-icons/react";
+import { CaretDown, CaretUp, CaretUpDown, MagnifyingGlass, PencilSimple } from "@phosphor-icons/react";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import type { SortState } from "../lib/sort";
 import type { Column } from "../lib/views";
+import { IconButton } from "./IconButton";
 import { StatusBadge } from "./StatusBadge";
 
 interface DataTableProps<T> {
@@ -19,7 +23,7 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   if (status) return <StatusBadge status={status} text={text || undefined} />;
   if (link) {
     return (
-      <a href={link} target="_blank" rel="noreferrer noopener">
+      <a href={link} target="_blank" rel="noreferrer noopener" className="text-primary underline-offset-4 hover:underline">
         {text}
       </a>
     );
@@ -27,53 +31,84 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   return <>{text}</>;
 }
 
+function SortIcon({ dir }: { dir: "asc" | "desc" | null }) {
+  if (dir === "asc") return <CaretUp className="size-3" />;
+  if (dir === "desc") return <CaretDown className="size-3" />;
+  return <CaretUpDown className="size-3 opacity-0 group-hover/sort:opacity-50" />;
+}
+
+function NoRows() {
+  return (
+    <Empty className="py-10">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <MagnifyingGlass />
+        </EmptyMedia>
+        <EmptyTitle>조건에 맞는 항목이 없습니다</EmptyTitle>
+        <EmptyDescription>검색어나 필터를 바꾸거나 초기화하세요.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  );
+}
+
 export function DataTable<T>({ columns, rows, rowKey, sort, onSort, onEdit }: DataTableProps<T>) {
   return (
-    <div className="table-wrap">
-      <table className="table">
-        <thead>
-          <tr>
+    <div className="overflow-x-auto rounded-lg border">
+      <Table>
+        <TableHeader className="sticky top-0 z-10 bg-muted/60 backdrop-blur">
+          <TableRow>
             {columns.map((c) => {
-              const active = sort?.key === c.key;
+              const dir = sort?.key === c.key ? sort.dir : null;
               return (
-                <th key={c.key} aria-sort={active ? (sort!.dir === "asc" ? "ascending" : "descending") : "none"}>
-                  <button type="button" className="th-btn" onClick={() => onSort(c.key)}>
+                <TableHead
+                  key={c.key}
+                  aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none"}
+                >
+                  <button
+                    type="button"
+                    className="group/sort inline-flex items-center gap-1 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    onClick={() => onSort(c.key)}
+                  >
                     {c.label}
-                    {active && (sort!.dir === "asc" ? <CaretUp size={12} /> : <CaretDown size={12} />)}
+                    <SortIcon dir={dir} />
                   </button>
-                </th>
+                </TableHead>
               );
             })}
-            {onEdit && <th className="col-action" aria-label="편집" />}
-          </tr>
-        </thead>
-        <tbody>
+            {onEdit && (
+              <TableHead className="w-10">
+                <span className="sr-only">편집</span>
+              </TableHead>
+            )}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {rows.length === 0 ? (
-            <tr>
-              <td className="empty" colSpan={columns.length + (onEdit ? 1 : 0)}>
-                조건에 맞는 항목이 없습니다
-              </td>
-            </tr>
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={columns.length + (onEdit ? 1 : 0)}>
+                <NoRows />
+              </TableCell>
+            </TableRow>
           ) : (
             rows.map((row) => (
-              <tr key={rowKey(row)}>
+              <TableRow key={rowKey(row)}>
                 {columns.map((c) => (
-                  <td key={c.key} className={c.mono ? "mono" : undefined}>
+                  <TableCell key={c.key} className={cn(c.mono && "font-mono text-xs tabular-nums")}>
                     <Cell column={c} row={row} />
-                  </td>
+                  </TableCell>
                 ))}
                 {onEdit && (
-                  <td className="col-action">
-                    <button type="button" className="icon-btn" onClick={() => onEdit(row)} aria-label="편집" title="편집">
-                      <PencilSimple size={16} />
-                    </button>
-                  </td>
+                  <TableCell className="py-0.5">
+                    <IconButton label="편집" onClick={() => onEdit(row)}>
+                      <PencilSimple />
+                    </IconButton>
+                  </TableCell>
                 )}
-              </tr>
+              </TableRow>
             ))
           )}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 }

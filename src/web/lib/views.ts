@@ -7,14 +7,16 @@ export type Preset = "simple" | "view" | "full";
 export const PRESET_LEVEL: Record<Preset, number> = { simple: 1, view: 2, full: 3 };
 export const PRESET_LABEL: Record<Preset, string> = { simple: "간단", view: "기본", full: "전체" };
 
+// 행을 받는 콜백은 메서드 문법으로 둔다. 그래야 ViewDef<MatrixRow> 같은 구체 정의를
+// 탭 목록에서 ViewDef<unknown>(AnyView) 하나로 묶을 수 있다(매개변수 이변성).
 export interface Column<T> {
   key: string;
   label: string;
   level: 1 | 2 | 3;
-  value: (row: T) => string;
+  value(row: T): string;
   /** 상태 배지처럼 글자가 아닌 표시가 필요할 때. */
-  status?: (row: T) => Status | null;
-  link?: (row: T) => string | null;
+  status?(row: T): Status | null;
+  link?(row: T): string | null;
   mono?: boolean;
 }
 
@@ -31,11 +33,11 @@ export interface ViewDef<T> {
   id: TabId;
   label: string;
   rowKind: RowKind;
-  rows: (ledger: Ledger) => T[];
-  rowKey: (row: T) => string;
+  rows(ledger: Ledger): T[];
+  rowKey(row: T): string;
   columns: Column<T>[];
-  facets: (row: T) => Facets;
-  searchText: (row: T) => string;
+  facets(row: T): Facets;
+  searchText(row: T): string;
 }
 
 export type TabId = "matrix" | "windows" | "macos" | "linux" | "updates" | "history";
@@ -178,7 +180,7 @@ const historyView: ViewDef<EventRow & { seq: number }> = {
   searchText: (r) => `${r.name} ${r.note} ${r.id} ${r.from_ver} ${r.to_ver}`,
 };
 
-export type AnyView = ViewDef<any>;
+export type AnyView = ViewDef<unknown>;
 
 export const VIEWS: readonly AnyView[] = [
   matrixView,

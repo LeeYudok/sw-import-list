@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-density="compact" data-personality="crisp" data-personality-surface="border" data-personality-motion="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SW 장부</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='48' fill='%232f5bd3'/%3E%3Cpath d='M72 80h112M72 128h112M72 176h72' stroke='white' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='48' fill='%2334404f'/%3E%3Cpath d='M72 80h112M72 128h112M72 176h72' stroke='white' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E" /><!-- doksam-ui:allow-color 파비콘 SVG 데이터 URI -->
+    <script>
+      // 첫 렌더 전에 다크 테마를 적용해 깜빡임을 막는다. useTheme 와 같은 키·규칙을 쓴다.
+      try {
+        var t = JSON.parse(localStorage.getItem("sw.theme") || '"system"');
+        if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
