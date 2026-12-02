@@ -19,10 +19,10 @@ export interface CatalogFormProps {
   onDone: () => void;
 }
 
-type Values = Omit<CatalogInput, "parent"> & { parent: string; note: string };
+type Values = Omit<CatalogInput, "parent" | "homepage_url"> & { parent: string; homepage_url: string; note: string };
 
 function initialValues(row?: CatalogRow): Values {
-  if (row) return { ...row, parent: row.parent ?? "", note: "" };
+  if (row) return { ...row, parent: row.parent ?? "", homepage_url: row.homepage_url ?? "", note: "" };
   const d = today();
   return {
     sw_id: "",
@@ -33,6 +33,7 @@ function initialValues(row?: CatalogRow): Values {
     parent: "",
     purpose: "",
     source_url: "",
+    homepage_url: "",
     latest_ver: "",
     latest_date: d,
     checked_at: d,
@@ -92,6 +93,7 @@ export function CatalogForm({ initial, options, onSave, onDelete, onDone }: Cata
         <FormField id="cat-latest_date" label="배포일" error={e.latest_date}>{input("latest_date", { type: "date" })}</FormField>
         <FormField id="cat-checked_at" label="확인일" error={e.checked_at}>{input("checked_at", { type: "date" })}</FormField>
         <FormField id="cat-source_url" label="출처 URL" error={e.source_url}>{input("source_url", { placeholder: "https://" })}</FormField>
+        <FormField id="cat-homepage_url" label="제공 사이트 (선택)" error={e.homepage_url}>{input("homepage_url", { placeholder: "공식 사이트, 없으면 GitHub" })}</FormField>
         <FormField id="cat-purpose" label="용도" error={e.purpose} wide>
           <Textarea
             id="cat-purpose"

@@ -25,27 +25,31 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   const tag = column.tag?.(row) ?? null;
   const icon = column.icon?.(row) ?? null;
   if (status) return <StatusBadge status={status} text={text || undefined} />;
-  if (tag || icon) {
-    return (
-      <span className="inline-flex items-center gap-1.5">
-        {icon && <RowIcon spec={icon} />}
-        {text}
-        {tag && (
-          <Badge variant="secondary" className="font-normal text-muted-foreground" title={tag.title}>
-            {tag.text}
-          </Badge>
-        )}
-      </span>
-    );
-  }
-  if (link) {
-    return (
-      <a href={link} target="_blank" rel="noreferrer noopener" className="text-primary underline-offset-4 hover:underline">
-        {text}
-      </a>
-    );
-  }
-  return <>{text}</>;
+  // 로고·배지가 붙는 칸(소프트웨어명)은 글자색을 그대로 두고 밑줄로만 링크를 알린다.
+  const label = link ? (
+    <a
+      href={link}
+      target="_blank"
+      rel="noreferrer noopener"
+      className={cn("underline-offset-4 hover:underline", !(tag || icon) && "text-primary")}
+    >
+      {text}
+    </a>
+  ) : (
+    text
+  );
+  if (!tag && !icon) return <>{label}</>;
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      {icon && <RowIcon spec={icon} />}
+      {label}
+      {tag && (
+        <Badge variant="secondary" className="font-normal text-muted-foreground" title={tag.title}>
+          {tag.text}
+        </Badge>
+      )}
+    </span>
+  );
 }
 
 function SortIcon({ dir }: { dir: "asc" | "desc" | null }) {

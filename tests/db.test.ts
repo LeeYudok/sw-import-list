@@ -1,10 +1,12 @@
+import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openLedgerDb } from "../src/db";
 import { openDatabase, schemaVersion } from "../src/db/connection";
-import { SCHEMA_VERSION } from "../src/db/schema";
+import { getCatalog } from "../src/db/repo/catalog";
+import { SCHEMA_V1, SCHEMA_VERSION } from "../src/db/schema";
 import { embeddedSeed, parseJsonl, toJsonl } from "../src/db/seed";
 import { exportLedger, readLedger } from "../src/services/ledger";
 import { seededDb } from "./helpers";
@@ -78,6 +80,28 @@ describe("JSONL", () => {
       expect(parseJsonl(installations!)).toEqual(seed.installations);
       expect(parseJsonl(events!)).toEqual(seed.events);
       expect(toJsonl([])).toBe("");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("마이그레이션", () => {
+  test("v1 DB 를 열면 homepage_url 열이 생기고 기존 행은 NULL 이다", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sw-"));
+    try {
+      const path = join(dir, "v1.db");
+      const v1 = new Database(path, { create: true });
+      v1.run(SCHEMA_V1);
+      v1.run("PRAGMA user_version = 1");
+      v1.run(
+        "INSERT INTO catalog VALUES ('a','A','도구','cli','go',NULL,'p','https://example.com','1','2026-01-01','2026-01-01')",
+      );
+      v1.close();
+      const db = openDatabase(path);
+      expect(schemaVersion(db)).toBe(SCHEMA_VERSION);
+      expect(getCatalog(db, "a")?.homepage_url).toBeNull();
+      db.close();
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

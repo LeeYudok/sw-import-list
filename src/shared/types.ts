@@ -17,6 +17,8 @@ export interface CatalogRow {
   parent: string | null;
   purpose: string;
   source_url: string;
+  /** 제공 사이트. 공식 사이트, 없으면 소스 저장소. 둘 다 없으면 null. */
+  homepage_url: string | null;
   latest_ver: string;
   latest_date: string;
   checked_at: string;

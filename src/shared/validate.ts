@@ -53,6 +53,8 @@ export function validateCatalog(raw: unknown): Validated<CatalogInput> {
   const sourceUrl = text(raw, "source_url", errors);
   if (sourceUrl && !/^https?:\/\//.test(sourceUrl)) errors.source_url = "http(s) 주소여야 합니다";
   const parent = text(raw, "parent", errors, false);
+  const homepage = text(raw, "homepage_url", errors, false);
+  if (homepage && !/^https?:\/\//.test(homepage)) errors.homepage_url = "http(s) 주소여야 합니다";
   const value: CatalogInput = {
     sw_id: swId,
     name: text(raw, "name", errors),
@@ -62,6 +64,7 @@ export function validateCatalog(raw: unknown): Validated<CatalogInput> {
     parent: parent === "" ? null : parent,
     purpose: text(raw, "purpose", errors),
     source_url: sourceUrl,
+    homepage_url: homepage === "" ? null : homepage,
     latest_ver: text(raw, "latest_ver", errors),
     latest_date: date(raw, "latest_date", errors),
     checked_at: date(raw, "checked_at", errors),
