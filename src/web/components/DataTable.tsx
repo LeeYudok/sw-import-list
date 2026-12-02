@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import type { SortState } from "../lib/sort";
 import type { Column } from "../lib/views";
 import { IconButton } from "./IconButton";
+import { RowIcon } from "./RowIcon";
 import { StatusBadge } from "./StatusBadge";
 
 interface DataTableProps<T> {
@@ -22,14 +23,18 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   const status = column.status?.(row) ?? null;
   const link = column.link?.(row) ?? null;
   const tag = column.tag?.(row) ?? null;
+  const icon = column.icon?.(row) ?? null;
   if (status) return <StatusBadge status={status} text={text || undefined} />;
-  if (tag) {
+  if (tag || icon) {
     return (
       <span className="inline-flex items-center gap-1.5">
+        {icon && <RowIcon spec={icon} />}
         {text}
-        <Badge variant="secondary" className="font-normal text-muted-foreground" title={tag.title}>
-          {tag.text}
-        </Badge>
+        {tag && (
+          <Badge variant="secondary" className="font-normal text-muted-foreground" title={tag.title}>
+            {tag.text}
+          </Badge>
+        )}
       </span>
     );
   }

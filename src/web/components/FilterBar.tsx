@@ -64,14 +64,14 @@ export function FilterBar(props: FilterBarProps) {
           type="search"
           className="h-7 pl-8"
           aria-label="검색"
-          placeholder="이름, 용도, 종류, 버전"
+          placeholder="이름, 용도, 카테고리, 버전"
           value={filters.q}
           onChange={(e) => set("q", e.target.value)}
         />
       </div>
       {props.showFacets && (
         <>
-          <FacetSelect label="종류" value={filters.category} options={options.category} onChange={(v) => set("category", v)} />
+          <FacetSelect label="카테고리" value={filters.category} options={options.category} onChange={(v) => set("category", v)} />
           <FacetSelect label="언어·생태계" value={filters.ecosystem} options={options.ecosystem} names={ECOSYSTEM_LABEL} onChange={(v) => set("ecosystem", v)} />
           <FacetSelect label="형태" value={filters.kind} options={options.kind} names={KIND_LABEL} onChange={(v) => set("kind", v)} />
           <NativeSelect

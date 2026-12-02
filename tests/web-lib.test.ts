@@ -7,6 +7,8 @@ import { isCompiled } from "../src/cli/paths";
 import { validateInstallation } from "../src/shared/validate";
 import { csvCell, toCsv } from "../src/web/lib/csv";
 import { catalogTag } from "../src/web/lib/tag";
+import { BRAND_BY_ID, catalogIcon, usedBrandSlugs } from "../src/web/lib/brand";
+import { BRAND_ICONS } from "../src/web/lib/brand-icons.gen";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
 import { nextSort, sortRows } from "../src/web/lib/sort";
 import { findView, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
@@ -110,5 +112,20 @@ describe("이름 옆 배지", () => {
 
   test("시드의 모든 항목에 배지가 붙는다", () => {
     expect(ledger.catalog.every((c) => catalogTag(c).text.length > 0)).toBe(true);
+  });
+});
+
+describe("이름 앞 로고", () => {
+  test("제품 → 상위 제품 → 라이브러리 언어 → 형태 순으로 고른다", () => {
+    expect(catalogIcon({ sw_id: "bun", kind: "runtime", ecosystem: "node" })).toEqual({ brand: "bun" });
+    expect(catalogIcon({ sw_id: "hextra", kind: "theme", ecosystem: "web", parent: "Hugo" })).toEqual({ brand: "hugo" });
+    expect(catalogIcon({ sw_id: "pgx", kind: "library", ecosystem: "go", parent: "Go" })).toEqual({ brand: "go" });
+    expect(catalogIcon({ sw_id: "eza", kind: "cli", ecosystem: "rust" })).toEqual({ kind: "cli" });
+  });
+
+  test("쓰는 로고는 모두 생성 파일에 있고, 매핑은 실제 카탈로그 항목만 가리킨다", () => {
+    expect(usedBrandSlugs().filter((s) => !BRAND_ICONS[s])).toEqual([]);
+    const ids = new Set(ledger.catalog.map((c) => c.sw_id));
+    expect(Object.keys(BRAND_BY_ID).filter((id) => !ids.has(id))).toEqual([]);
   });
 });
