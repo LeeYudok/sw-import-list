@@ -38,7 +38,7 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
   const { ledger, mutate, reload } = state;
   const { theme, cycle } = useTheme();
   const [tab, setTab] = useStoredState<TabId>("sw.tab", "matrix");
-  const [preset, setPreset] = useStoredState<Preset>("sw.preset", "view");
+  const [preset, setPreset] = useStoredState<Preset>("sw.preset.v2", "simple"); // 기본은 간단. v1 키는 첫 방문 때 "view" 가 저장돼 있어 키를 바꿨다
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const [sort, setSort] = useState<SortState | null>(null);
   const [editing, setEditing] = useState<EditTarget | null>(null);
