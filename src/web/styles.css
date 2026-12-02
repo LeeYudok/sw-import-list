@@ -214,10 +214,10 @@
     --heatmap-text-4: var(--background);
 }
 
-/* 프로젝트 지정값. profile-admin 은 radius 2px 이지만 사용자 지시로 5px 를 쓴다(#8·#10, DESIGN.md).
+/* 프로젝트 지정값. profile-admin 은 radius 2px 이지만 사용자 지시로 4px 를 쓴다(#8·#10·#12, DESIGN.md).
    프로필을 다시 설치해도 이 블록이 뒤에 있어 이 값이 이긴다. */
 @theme inline {
-  --radius: 5px;
+  --radius: 4px;
   --font-sans: "Geist", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Noto Sans KR", ui-monospace, monospace;
 }
