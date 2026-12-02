@@ -91,7 +91,7 @@ tests/              bun test
 
 ## 현황 (2026-12-02 초기 데이터)
 
-- 카탈로그 86종, 설치 기록 69건(폐쇄망 Windows 54, macOS 8, Linux 7), 변경 이력 23건
+- 카탈로그 86종, 설치 기록 69건(폐쇄망 Windows 54, macOS 8, Linux 7), 변경 이력 24건
 - 상태: 최신 39, 업데이트 필요 23, 반입 준비 4, 자체 빌드 3
 - 카탈로그는 jex3 README(`README.md`·`aicoder/README.md`·`jbb-ops/README.md`)의 서드파티 소프트웨어를 합집합으로 담는다(#14)
 - 최신 버전·배포일은 2026-12-02 에 공식 출처(GitHub 릴리스·npm·PyPI·Go 모듈 프록시·Maven Central·crates.io·공식 페이지)와 대조했다. 버전 라인을 고정해 쓰는 것(Apache Tomcat 9, Azul Zulu JDK 8·11, Rocky Linux 9)은 그 라인의 최신을, nginx 는 Stable, Node.js 는 Active LTS 를 적는다
