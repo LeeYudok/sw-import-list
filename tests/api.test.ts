@@ -29,7 +29,7 @@ describe("읽기", () => {
   test("/api/ledger", async () => {
     const body = (await (await send("GET", "/api/ledger")).json()) as { version: string; catalog: unknown[] };
     expect(body.version).toBe("test");
-    expect(body.catalog).toHaveLength(64);
+    expect(body.catalog).toHaveLength(86);
   });
 
   test("화면", async () => {

@@ -1,4 +1,4 @@
-// 검색어와 필터(분류·생태계·종류·상태)로 행을 거른다.
+// 검색어와 필터(종류·언어·생태계·형태·상태)로 행을 거른다.
 import type { Status } from "../../shared/types";
 import type { ViewDef } from "./views";
 

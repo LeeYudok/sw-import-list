@@ -15,8 +15,8 @@ const ledger: Ledger = { version: "t", ...embeddedSeed() };
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 64, windows: 54, macos: 8, linux: 7, history: 22 });
-    expect(counts.updates).toBe(17 + 4);
+    expect(counts).toMatchObject({ matrix: 86, windows: 54, macos: 8, linux: 7, history: 23 });
+    expect(counts.updates).toBe(17 + 4 + 6);
   });
 
   test("매트릭스는 OS 별 설치 기록을 붙인다", () => {
