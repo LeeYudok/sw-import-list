@@ -4,8 +4,11 @@ import { today } from "../../shared/time";
 import { validateCatalog } from "../../shared/validate";
 import { useForm } from "../hooks/useForm";
 import type { FacetOptions } from "../lib/filter";
-import { Field } from "./Field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { FormActions } from "./FormActions";
+import { FormField } from "./FormField";
 
 export interface CatalogFormProps {
   /** 없으면 새로 추가한다. */
@@ -55,35 +58,50 @@ export function CatalogForm({ initial, options, onSave, onDelete, onDone }: Cata
   }
 
   const input = (key: keyof Values, props: { placeholder?: string; list?: string; type?: string; mono?: boolean } = {}) => (
-    <input
+    <Input
+      id={`cat-${key}`}
       value={v[key]}
       onChange={(ev) => set(key, ev.target.value)}
       placeholder={props.placeholder}
       list={props.list}
       type={props.type ?? "text"}
-      className={props.mono ? "mono" : undefined}
+      aria-invalid={e[key] ? true : undefined}
+      className={cn(props.mono && "font-mono")}
     />
   );
 
   return (
-    <form className="form" onSubmit={submit} noValidate>
-      <div className="form-grid">
-        <Field label="ID (sw_id)" error={e.sw_id} hint={editing ? "ID 는 바꿀 수 없습니다" : "영문 소문자·숫자·. _ -"}>
-          <input value={v.sw_id} onChange={(ev) => set("sw_id", ev.target.value)} readOnly={editing} className="mono" />
-        </Field>
-        <Field label="이름" error={e.name}>{input("name")}</Field>
-        <Field label="분류" error={e.category}>{input("category", { list: "dl-category" })}</Field>
-        <Field label="종류" error={e.kind}>{input("kind", { list: "dl-kind", placeholder: "app, library …" })}</Field>
-        <Field label="생태계" error={e.ecosystem}>{input("ecosystem", { list: "dl-ecosystem" })}</Field>
-        <Field label="상위 (선택)" error={e.parent}>{input("parent", { placeholder: "예: Go, Node.js" })}</Field>
-        <Field label="최신 버전" error={e.latest_ver}>{input("latest_ver", { mono: true })}</Field>
-        <Field label="배포일" error={e.latest_date}>{input("latest_date", { type: "date" })}</Field>
-        <Field label="확인일" error={e.checked_at}>{input("checked_at", { type: "date" })}</Field>
-        <Field label="출처 URL" error={e.source_url} wide>{input("source_url", { placeholder: "https://" })}</Field>
-        <Field label="용도" error={e.purpose} wide>
-          <textarea rows={2} value={v.purpose} onChange={(ev) => set("purpose", ev.target.value)} />
-        </Field>
-        <Field label="변경 메모 (선택)" hint="변경 이력에 남습니다" wide>{input("note")}</Field>
+    <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
+      <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+        <FormField id="cat-sw_id" label="ID (sw_id)" error={e.sw_id} hint={editing ? "ID 는 바꿀 수 없습니다" : "영문 소문자·숫자·. _ -"}>
+          <Input
+            id="cat-sw_id"
+            value={v.sw_id}
+            onChange={(ev) => set("sw_id", ev.target.value)}
+            readOnly={editing}
+            aria-invalid={e.sw_id ? true : undefined}
+            className="font-mono read-only:bg-muted"
+          />
+        </FormField>
+        <FormField id="cat-name" label="이름" error={e.name}>{input("name")}</FormField>
+        <FormField id="cat-category" label="분류" error={e.category}>{input("category", { list: "dl-category" })}</FormField>
+        <FormField id="cat-kind" label="종류" error={e.kind}>{input("kind", { list: "dl-kind", placeholder: "app, library …" })}</FormField>
+        <FormField id="cat-ecosystem" label="생태계" error={e.ecosystem}>{input("ecosystem", { list: "dl-ecosystem" })}</FormField>
+        <FormField id="cat-parent" label="상위 (선택)" error={e.parent}>{input("parent", { placeholder: "예: Go, Node.js" })}</FormField>
+        <FormField id="cat-latest_ver" label="최신 버전" error={e.latest_ver}>{input("latest_ver", { mono: true })}</FormField>
+        <FormField id="cat-latest_date" label="배포일" error={e.latest_date}>{input("latest_date", { type: "date" })}</FormField>
+        <FormField id="cat-checked_at" label="확인일" error={e.checked_at}>{input("checked_at", { type: "date" })}</FormField>
+        <FormField id="cat-source_url" label="출처 URL" error={e.source_url}>{input("source_url", { placeholder: "https://" })}</FormField>
+        <FormField id="cat-purpose" label="용도" error={e.purpose} wide>
+          <Textarea
+            id="cat-purpose"
+            rows={2}
+            value={v.purpose}
+            onChange={(ev) => set("purpose", ev.target.value)}
+            aria-invalid={e.purpose ? true : undefined}
+          />
+        </FormField>
+        <FormField id="cat-note" label="변경 메모 (선택)" hint="변경 이력에 남습니다" wide>{input("note")}</FormField>
       </div>
       <datalist id="dl-category">{options.category.map((o) => <option key={o} value={o} />)}</datalist>
       <datalist id="dl-kind">{options.kind.map((o) => <option key={o} value={o} />)}</datalist>

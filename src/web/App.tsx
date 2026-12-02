@@ -5,9 +5,11 @@ import { today } from "../shared/time";
 import { DataTable } from "./components/DataTable";
 import { Editor, type EditTarget } from "./components/Editor";
 import { FilterBar } from "./components/FilterBar";
+import { StateMessage } from "./components/ErrorBoundary";
 import { Header } from "./components/Header";
 import { KpiCards } from "./components/KpiCards";
 import { Tabs } from "./components/Tabs";
+import { Spinner } from "@/components/ui/spinner";
 import { useLedger } from "./hooks/useLedger";
 import { useStoredState } from "./hooks/useStoredState";
 import { useTheme } from "./hooks/useTheme";
@@ -62,7 +64,7 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
   }
 
   return (
-    <div className="app">
+    <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-4 sm:px-6">
       <Header
         version={ledger.version}
         theme={theme}
@@ -112,13 +114,13 @@ export function App() {
   if (state.ledger) return <LedgerScreen state={{ ...state, ledger: state.ledger }} />;
   if (state.error) {
     return (
-      <div className="center">
-        <p>장부를 읽지 못했습니다: {state.error}</p>
-        <button type="button" className="btn" onClick={() => void state.reload()}>
-          다시 시도
-        </button>
-      </div>
+      <StateMessage
+        title="장부를 읽지 못했습니다"
+        detail={state.error}
+        actionLabel="다시 시도"
+        onAction={() => void state.reload()}
+      />
     );
   }
-  return <div className="center">불러오는 중…</div>;
+  return <StateMessage title="불러오는 중" icon={<Spinner />} />;
 }

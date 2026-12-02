@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { Ledger } from "../src/shared/types";
+import type { InstallationRow, Ledger } from "../src/shared/types";
 import { embeddedSeed } from "../src/db/seed";
 import { parseCli } from "../src/cli/args";
 import { browserCommand } from "../src/cli/open-browser";
@@ -38,7 +38,7 @@ describe("필터·정렬", () => {
 
   test("상태·검색어", () => {
     const updates = applyFilters(rows, view, { ...EMPTY_FILTERS, status: "update" });
-    expect(updates.every((r) => r.status === "update")).toBe(true);
+    expect(updates.every((r) => (r as InstallationRow).status === "update")).toBe(true);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, q: "zzz-없는-말" })).toHaveLength(0);
     expect(applyFilters(rows, view, EMPTY_FILTERS)).toHaveLength(rows.length);
   });

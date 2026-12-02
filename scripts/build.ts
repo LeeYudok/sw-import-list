@@ -2,13 +2,13 @@
 //   bun scripts/build.ts            맥(darwin-arm64)
 //   bun scripts/build.ts windows    Windows x64 → dist/sw-<버전>.exe
 //   bun scripts/build.ts all        세 OS 모두
-import { $ } from "bun";
+import tailwind from "bun-plugin-tailwind";
 import { mkdirSync } from "node:fs";
 import pkg from "../package.json";
 
 interface Target {
   name: string;
-  bunTarget: string;
+  bunTarget: Bun.Build.CompileTarget;
   outfile: (version: string) => string;
 }
 
@@ -28,7 +28,25 @@ function selectTargets(arg: string | undefined): Target[] {
 
 async function build(target: Target, version: string): Promise<string> {
   const outfile = target.outfile(version);
-  await $`bun build src/cli.ts --compile --minify --target=${target.bunTarget} --outfile=${outfile}`.quiet();
+  const result = await Bun.build({
+    entrypoints: ["src/cli.ts"],
+    // 화면(HTML import)도 같은 플러그인으로 묶여 Tailwind 가 처리된다.
+    plugins: [tailwind],
+    minify: true,
+    compile: {
+      target: target.bunTarget,
+      outfile,
+      // 실행 위치의 설정 파일이 실행파일 동작을 바꾸지 않게 한다.
+      autoloadBunfig: false,
+      autoloadDotenv: false,
+      autoloadTsconfig: false,
+      autoloadPackageJson: false,
+    },
+  });
+  if (!result.success) {
+    for (const log of result.logs) console.error(log);
+    throw new Error(`빌드 실패: ${target.name}`);
+  }
   return outfile;
 }
 

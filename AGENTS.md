@@ -25,3 +25,12 @@
 - 스키마를 바꾸면 `SCHEMA_VERSION` 을 올리고 `MIGRATIONS` 에 단계를 더한다. 이미 배포한 단계는 고치지 않는다.
 - `data/seed/*.jsonl` 은 실행파일에 내장된다. 필드를 더하면 스키마·타입·검증·repo·내보내기를 함께 고치고, 내보내기 왕복 테스트(`tests/db.test.ts`)로 손실이 없는지 확인한다.
 - 서버는 `127.0.0.1` 에만 바인딩한다. 쓰기 요청은 `server/guard.ts` 의 Host·Origin·Content-Type 검사를 거친다.
+
+## UI 규칙 (ui.doksam.com)
+
+- 프리미티브는 `src/web/components/ui/` 에 ui.doksam.com 레지스트리로 설치하고 손으로 고치지 않는다. 바꿀 동작은 `src/web/components/` 에서 조합한다.
+- 색은 시맨틱 토큰(`bg-background`·`text-muted-foreground`·`text-success` 등)만 쓴다. 이모지 아이콘 금지, 아이콘은 Phosphor.
+- 프로필은 `profile-admin` 이다. radius·density 를 프로젝트에서 덮어쓰지 않는다. 바꾸려면 프로필을 바꾼다.
+- 외부 CDN·폰트 URL 을 쓰지 않는다(폐쇄망). 폰트는 `src/web/assets/fonts/` 에 둔다.
+- 화면을 고친 뒤 `python3 ~/.claude/skills/dok3-doksam-ui/scripts/check_standards.py src/web` 로 위반 0건을 확인한다.
+- `bunfig.toml` 의 `[install] peer = false` 를 지우지 않는다. 지우면 npm `bun` 패키지가 깔려 `bun run build` 가 다른 bun 으로 빌드된다.

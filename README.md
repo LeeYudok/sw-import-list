@@ -37,6 +37,12 @@ bun run build:all    # macOS·Windows·Linux
 
 화면은 Bun 내장 번들러(HTML import)로 묶는다. 단일 실행파일 하나에 화면까지 넣으려는 것이라 Vite 를 쓰지 않는다.
 
+UI 는 [ui.doksam.com](https://ui.doksam.com) 표준을 따른다. 프로필은 `profile-admin` 이고, 프리미티브는 그 레지스트리에서 설치한다(`components.json` 의 `@doksam-ui`). Tailwind v4 는 `bun-plugin-tailwind` 로 처리한다. 설계 선택은 [DESIGN.md](DESIGN.md) 에 적었다.
+
+```bash
+bunx --bun shadcn@latest add https://ui.doksam.com/r/<이름>.json   # 프리미티브 추가
+```
+
 ## 구조
 
 ```
@@ -50,8 +56,10 @@ src/
   web/              React 화면
     api/            서버 API 호출
     hooks/          useLedger · useForm · useTheme · useStoredState
-    lib/            views(탭·열 정의) · filter · sort · csv · labels
+    lib/            views(탭·열 정의) · filter · sort · csv · labels · utils(cn)
     components/     표·필터·탭·KPI·모달·폼
+    components/ui/  ui.doksam.com 에서 설치한 shadcn 프리미티브(손으로 고치지 않는다)
+    assets/fonts/   self-host 폰트(Geist·Geist Mono·Noto Sans KR, OFL)
 data/seed/          초기 데이터 JSONL — 실행파일에 내장된다
 legacy/             이전 판 산출물(정적 index.html, master.xlsx)
 scripts/            build.ts · commit-msg.sh · check-agents-yaml.sh

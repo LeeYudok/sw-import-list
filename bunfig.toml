@@ -1,0 +1,8 @@
+[install]
+# bun-plugin-tailwind 의 peer 의존성 bun(npm 패키지, 88MB)을 자동 설치하지 않는다.
+# 깔리면 node_modules/.bin/bun 이 시스템 bun 을 가려 package 스크립트가 다른 판으로 빌드된다.
+peer = false
+
+# Bun.serve 가 HTML import 를 번들할 때 Tailwind 를 처리한다(개발 서버).
+[serve.static]
+plugins = ["bun-plugin-tailwind"]

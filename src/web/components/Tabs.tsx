@@ -1,4 +1,5 @@
-import type { AnyView, TabId } from "../lib/views";
+import { Tabs as TabsRoot, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { VIEWS, type AnyView, type TabId } from "../lib/views";
 
 interface TabsProps {
   views: readonly AnyView[];
@@ -7,22 +8,24 @@ interface TabsProps {
   onChange: (id: TabId) => void;
 }
 
+function isTabId(value: string): value is TabId {
+  return VIEWS.some((v) => v.id === value);
+}
+
+/** 화면 전환 탭. 내용은 탭 아래 표 하나가 공유하므로 TabsContent 는 쓰지 않는다. */
 export function Tabs({ views, active, counts, onChange }: TabsProps) {
   return (
-    <nav className="tabs" role="tablist">
-      {views.map((view) => (
-        <button
-          key={view.id}
-          type="button"
-          role="tab"
-          aria-selected={view.id === active}
-          className={`tab${view.id === active ? " tab-active" : ""}`}
-          onClick={() => onChange(view.id)}
-        >
-          {view.label}
-          <span className="tab-count">{counts[view.id] ?? 0}</span>
-        </button>
-      ))}
-    </nav>
+    <TabsRoot value={active} onValueChange={(v) => isTabId(v) && onChange(v)}>
+      <div className="overflow-x-auto">
+        <TabsList variant="line">
+          {views.map((view) => (
+            <TabsTrigger key={view.id} value={view.id}>
+              {view.label}
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">{counts[view.id] ?? 0}</span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </div>
+    </TabsRoot>
   );
 }

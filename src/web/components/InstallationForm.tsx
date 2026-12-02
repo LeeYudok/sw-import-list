@@ -11,8 +11,12 @@ import { today } from "../../shared/time";
 import { validateInstallation } from "../../shared/validate";
 import { useForm } from "../hooks/useForm";
 import { OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "../lib/labels";
-import { Field } from "./Field";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Switch } from "@/components/ui/switch";
 import { FormActions } from "./FormActions";
+import { FormField } from "./FormField";
 
 export interface InstallationFormProps {
   /** 없으면 새로 추가한다. */
@@ -70,64 +74,121 @@ export function InstallationForm({ initial, catalog, onSave, onDelete, onDone }:
     set("status", "latest");
   }
 
+  const invalid = (key: string) => (e[key] ? true : undefined);
+
   return (
-    <form className="form" onSubmit={submit} noValidate>
-      <div className="form-grid">
-        <Field label="소프트웨어" error={e.sw_id} wide>
-          <select value={v.sw_id} onChange={(ev) => set("sw_id", ev.target.value)} disabled={editing}>
-            <option value="">선택하세요</option>
+    <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
+      <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+        <FormField id="inst-sw_id" label="소프트웨어" error={e.sw_id} wide>
+          <NativeSelect
+            id="inst-sw_id"
+            className="w-full"
+            value={v.sw_id}
+            onChange={(ev) => set("sw_id", ev.target.value)}
+            disabled={editing}
+            aria-invalid={invalid("sw_id")}
+          >
+            <NativeSelectOption value="">선택하세요</NativeSelectOption>
             {catalog.map((c) => (
-              <option key={c.sw_id} value={c.sw_id}>
+              <NativeSelectOption key={c.sw_id} value={c.sw_id}>
                 {c.name} ({c.sw_id})
-              </option>
+              </NativeSelectOption>
             ))}
-          </select>
-        </Field>
-        <Field label="OS" error={e.os}>
-          <select value={v.os} onChange={(ev) => set("os", ev.target.value as Values["os"])} disabled={editing}>
-            {OS_LIST.map((o) => <option key={o} value={o}>{OS_LABEL[o]}</option>)}
-          </select>
-        </Field>
-        <Field label="구역" error={e.zone}>
-          <select value={v.zone} onChange={(ev) => set("zone", ev.target.value as Values["zone"])} disabled={editing}>
-            {ZONE_LIST.map((z) => <option key={z} value={z}>{ZONE_LABEL[z]}</option>)}
-          </select>
-        </Field>
-        <Field label="아키텍처" error={e.arch}>
-          <input value={v.arch} onChange={(ev) => set("arch", ev.target.value)} list="dl-arch" className="mono" />
-        </Field>
-        <Field
+          </NativeSelect>
+        </FormField>
+        <FormField id="inst-os" label="OS" error={e.os}>
+          <NativeSelect
+            id="inst-os"
+            className="w-full"
+            value={v.os}
+            onChange={(ev) => set("os", ev.target.value as Values["os"])}
+            disabled={editing}
+          >
+            {OS_LIST.map((o) => <NativeSelectOption key={o} value={o}>{OS_LABEL[o]}</NativeSelectOption>)}
+          </NativeSelect>
+        </FormField>
+        <FormField id="inst-zone" label="구역" error={e.zone}>
+          <NativeSelect
+            id="inst-zone"
+            className="w-full"
+            value={v.zone}
+            onChange={(ev) => set("zone", ev.target.value as Values["zone"])}
+            disabled={editing}
+          >
+            {ZONE_LIST.map((z) => <NativeSelectOption key={z} value={z}>{ZONE_LABEL[z]}</NativeSelectOption>)}
+          </NativeSelect>
+        </FormField>
+        <FormField id="inst-arch" label="아키텍처" error={e.arch}>
+          <Input
+            id="inst-arch"
+            value={v.arch}
+            onChange={(ev) => set("arch", ev.target.value)}
+            list="dl-arch"
+            className="font-mono"
+            aria-invalid={invalid("arch")}
+          />
+        </FormField>
+        <FormField
+          id="inst-installed_ver"
           label="설치 버전"
           error={e.installed_ver}
           hint={entry ? `카탈로그 최신: ${entry.latest_ver}` : undefined}
         >
-          <div className="input-row">
-            <input value={v.installed_ver} onChange={(ev) => set("installed_ver", ev.target.value)} className="mono" />
-            <button type="button" className="btn btn-ghost" onClick={matchLatest} disabled={!entry}>
+          <div className="flex gap-2">
+            <Input
+              id="inst-installed_ver"
+              value={v.installed_ver}
+              onChange={(ev) => set("installed_ver", ev.target.value)}
+              className="font-mono"
+              aria-invalid={invalid("installed_ver")}
+            />
+            <Button type="button" variant="outline" onClick={matchLatest} disabled={!entry}>
               최신으로
-            </button>
+            </Button>
           </div>
-        </Field>
-        <Field label="설치일" error={e.installed_date}>
-          <input type="date" value={v.installed_date} onChange={(ev) => set("installed_date", ev.target.value)} />
-        </Field>
-        <Field label="상태" error={e.status}>
-          <select value={v.status} onChange={(ev) => set("status", ev.target.value as Values["status"])}>
-            {STATUS_LIST.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
-          </select>
-        </Field>
-        <Field label="반입 버전" error={e.staged_ver} hint="반입 준비 상태일 때 목표 버전">
-          <input value={v.staged_ver} onChange={(ev) => set("staged_ver", ev.target.value)} className="mono" />
-        </Field>
-        <Field label="사용 중" error={e.active}>
-          <input type="checkbox" checked={v.active} onChange={(ev) => set("active", ev.target.checked)} />
-        </Field>
-        <Field label="근거" error={e.evidence} hint="설치 경로나 반입 파일명" wide>
-          <input value={v.evidence} onChange={(ev) => set("evidence", ev.target.value)} />
-        </Field>
-        <Field label="변경 메모 (선택)" hint="변경 이력에 남습니다" wide>
-          <input value={v.note} onChange={(ev) => set("note", ev.target.value)} />
-        </Field>
+        </FormField>
+        <FormField id="inst-installed_date" label="설치일" error={e.installed_date}>
+          <Input
+            id="inst-installed_date"
+            type="date"
+            value={v.installed_date}
+            onChange={(ev) => set("installed_date", ev.target.value)}
+            aria-invalid={invalid("installed_date")}
+          />
+        </FormField>
+        <FormField id="inst-status" label="상태" error={e.status}>
+          <NativeSelect
+            id="inst-status"
+            className="w-full"
+            value={v.status}
+            onChange={(ev) => set("status", ev.target.value as Values["status"])}
+          >
+            {STATUS_LIST.map((s) => <NativeSelectOption key={s} value={s}>{STATUS_LABEL[s]}</NativeSelectOption>)}
+          </NativeSelect>
+        </FormField>
+        <FormField id="inst-staged_ver" label="반입 버전" error={e.staged_ver} hint="반입 준비 상태일 때 목표 버전">
+          <Input
+            id="inst-staged_ver"
+            value={v.staged_ver}
+            onChange={(ev) => set("staged_ver", ev.target.value)}
+            className="font-mono"
+            aria-invalid={invalid("staged_ver")}
+          />
+        </FormField>
+        <FormField id="inst-active" label="사용 중" error={e.active} hint={v.active ? "현재 쓰는 설치" : "더 이상 쓰지 않음"}>
+          <Switch id="inst-active" checked={v.active} onCheckedChange={(checked) => set("active", checked)} />
+        </FormField>
+        <FormField id="inst-evidence" label="근거" error={e.evidence} hint="설치 경로나 반입 파일명">
+          <Input
+            id="inst-evidence"
+            value={v.evidence}
+            onChange={(ev) => set("evidence", ev.target.value)}
+            aria-invalid={invalid("evidence")}
+          />
+        </FormField>
+        <FormField id="inst-note" label="변경 메모 (선택)" hint="변경 이력에 남습니다" wide>
+          <Input id="inst-note" value={v.note} onChange={(ev) => set("note", ev.target.value)} />
+        </FormField>
       </div>
       <datalist id="dl-arch">
         {["x64", "arm64", "any"].map((a) => <option key={a} value={a} />)}
