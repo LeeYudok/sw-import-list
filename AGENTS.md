@@ -30,7 +30,7 @@
 
 - 프리미티브는 `src/web/components/ui/` 에 ui.doksam.com 레지스트리로 설치하고 손으로 고치지 않는다. 바꿀 동작은 `src/web/components/` 에서 조합한다.
 - 색은 시맨틱 토큰(`bg-background`·`text-muted-foreground`·`text-success` 등)만 쓴다. 이모지 아이콘 금지, 아이콘은 Phosphor.
-- 프로필은 `profile-admin` 이다. radius·density 를 프로젝트에서 덮어쓰지 않는다. 바꾸려면 프로필을 바꾼다.
+- 프로필은 `profile-admin` 이다. 예외로 radius 만 사용자 지시로 3px 를 쓴다(`styles.css` 끝 블록, #8). 그 밖의 축(density 등)은 덮어쓰지 않는다.
 - 외부 CDN·폰트 URL 을 쓰지 않는다(폐쇄망). 폰트는 `src/web/assets/fonts/` 에 둔다.
 - 화면을 고친 뒤 `python3 ~/.claude/skills/dok3-doksam-ui/scripts/check_standards.py src/web` 로 위반 0건을 확인한다.
 - `bunfig.toml` 의 `[install] peer = false` 를 지우지 않는다. 지우면 npm `bun` 패키지가 깔려 `bun run build` 가 다른 bun 으로 빌드된다.
