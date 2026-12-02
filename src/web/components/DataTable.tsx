@@ -40,7 +40,7 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   );
   if (!tag && !icon) return <>{label}</>;
   return (
-    <span className="inline-flex items-center gap-1.5">
+    <span className="inline-flex items-center gap-2">
       {icon && <RowIcon spec={icon} />}
       {label}
       {tag && (
@@ -114,9 +114,9 @@ export function DataTable<T>({ columns, rows, rowKey, sort, onSort, onEdit }: Da
           ) : (
             rows.map((row, index) => (
               <TableRow key={rowKey(row)}>
-                <TableCell className="text-right font-mono text-xs text-muted-foreground tabular-nums">{index + 1}</TableCell>
+                <TableCell className="text-right font-mono text-[15.2px] text-muted-foreground tabular-nums">{index + 1}</TableCell>
                 {columns.map((c) => (
-                  <TableCell key={c.key} className={cn(c.mono && "font-mono text-xs tabular-nums")}>
+                  <TableCell key={c.key} className={cn(c.mono && "font-mono text-[15.2px] tabular-nums")}>
                     <Cell column={c} row={row} />
                   </TableCell>
                 ))}

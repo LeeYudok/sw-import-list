@@ -19,19 +19,19 @@ const THEME_LABEL = { system: "테마: 시스템", light: "테마: 라이트", d
 export function Header(props: HeaderProps) {
   const ThemeIcon = THEME_ICON[props.theme];
   return (
-    <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-3">
+    <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b pb-5">
       <div className="flex items-baseline gap-2">
-        <h1 className="text-lg font-semibold tracking-tight">소프트웨어 반입·설치 장부</h1>
-        <span className="font-mono text-xs text-muted-foreground">v{props.version}</span>
+        <h1 className="text-2xl font-semibold tracking-tight">소프트웨어 반입·설치 장부</h1>
+        <span className="font-mono text-sm text-muted-foreground">v{props.version}</span>
       </div>
       <div className="ml-auto flex flex-wrap items-center gap-1.5">
-        <Button type="button" size="sm" onClick={props.onAddCatalog}>
+        <Button type="button" size="default" onClick={props.onAddCatalog}>
           <Plus data-icon="inline-start" /> 소프트웨어 추가
         </Button>
-        <Button type="button" size="sm" variant="outline" onClick={props.onAddInstallation}>
+        <Button type="button" size="default" variant="outline" onClick={props.onAddInstallation}>
           <Plus data-icon="inline-start" /> 설치 기록 추가
         </Button>
-        <Button type="button" size="sm" variant="outline" onClick={props.onCsv}>
+        <Button type="button" size="default" variant="outline" onClick={props.onCsv}>
           <DownloadSimple data-icon="inline-start" /> CSV
         </Button>
         <IconButton label="다시 읽기" onClick={props.onReload}>

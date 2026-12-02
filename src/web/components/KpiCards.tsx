@@ -30,9 +30,9 @@ export function KpiCards({ ledger }: { ledger: Ledger }) {
   return (
     <dl className="grid grid-cols-3 divide-x divide-y rounded-lg border sm:grid-cols-6 sm:divide-y-0" aria-label="요약">
       {ledgerKpis(ledger).map((kpi) => (
-        <div key={kpi.label} className="flex flex-col gap-0.5 px-3 py-2">
-          <dt className="text-xs text-muted-foreground">{kpi.label}</dt>
-          <dd className={cn("font-mono text-base font-semibold whitespace-nowrap tabular-nums sm:text-lg", kpi.tone && TONE[kpi.tone])}>{kpi.value}</dd>
+        <div key={kpi.label} className="flex flex-col gap-1 px-4 py-3">
+          <dt className="text-sm text-muted-foreground">{kpi.label}</dt>
+          <dd className={cn("font-mono text-lg font-semibold whitespace-nowrap tabular-nums sm:text-xl", kpi.tone && TONE[kpi.tone])}>{kpi.value}</dd>
         </div>
       ))}
     </dl>
