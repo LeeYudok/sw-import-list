@@ -16,3 +16,30 @@ export const ACTION_LABEL: Record<string, string> = {
   stage: "반입 준비",
   delete: "삭제",
 };
+
+/** 형태(kind) 표기. 목록에 없는 값은 원래 값 그대로 보인다. */
+export const KIND_LABEL: Record<string, string> = {
+  library: "라이브러리",
+  cli: "CLI",
+  app: "앱",
+  service: "서비스",
+  runtime: "런타임",
+  extension: "확장",
+  theme: "테마",
+  font: "폰트",
+  os: "OS",
+};
+
+/** 언어·생태계(ecosystem) 표기. */
+export const ECOSYSTEM_LABEL: Record<string, string> = {
+  go: "Go",
+  python: "Python",
+  node: "Node.js",
+  rust: "Rust",
+  java: "Java",
+  "c-cpp": "C/C++",
+  web: "Web",
+  common: "공통",
+};
+
+export const labelOf = (map: Record<string, string>, value: string): string => map[value] ?? value;
