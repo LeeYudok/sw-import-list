@@ -57,6 +57,7 @@ export function DataTable<T>({ columns, rows, rowKey, sort, onSort, onEdit }: Da
       <Table>
         <TableHeader className="sticky top-0 z-10 bg-muted/60 backdrop-blur">
           <TableRow>
+            <TableHead className="w-12 text-right">No.</TableHead>
             {columns.map((c) => {
               const dir = sort?.key === c.key ? sort.dir : null;
               return (
@@ -85,13 +86,14 @@ export function DataTable<T>({ columns, rows, rowKey, sort, onSort, onEdit }: Da
         <TableBody>
           {rows.length === 0 ? (
             <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={columns.length + (onEdit ? 1 : 0)}>
+              <TableCell colSpan={columns.length + 1 + (onEdit ? 1 : 0)}>
                 <NoRows />
               </TableCell>
             </TableRow>
           ) : (
-            rows.map((row) => (
+            rows.map((row, index) => (
               <TableRow key={rowKey(row)}>
+                <TableCell className="text-right font-mono text-xs text-muted-foreground tabular-nums">{index + 1}</TableCell>
                 {columns.map((c) => (
                   <TableCell key={c.key} className={cn(c.mono && "font-mono text-xs tabular-nums")}>
                     <Cell column={c} row={row} />
