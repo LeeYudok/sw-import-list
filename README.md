@@ -87,12 +87,12 @@ tests/              bun test
 
 스키마는 `src/db/schema.ts` 이고 `PRAGMA user_version` 으로 판을 관리한다. 바꿀 때는 `SCHEMA_VERSION` 을 올리고 `src/db/connection.ts` 의 `MIGRATIONS` 에 단계를 더한다.
 
-초기 데이터를 바꾸려면 앱에서 고친 뒤 `sw export --out data/seed` 로 JSONL 을 다시 쓰고 커밋한다.
+초기 데이터를 바꾸려면 앱에서 고친 뒤 `sw export --out data/seed` 로 JSONL 을 다시 쓰고 커밋한다. 테스트(`tests/db.test.ts`·`api.test.ts`·`web-lib.test.ts`)가 건수를 고정하므로 단언도 같이 고치고, 아래 현황 수치도 맞춘다.
 
-## 현황 (2026-12-02 초기 데이터)
+## 현황 (2026-12-05 초기 데이터)
 
-- 카탈로그 86종, 설치 기록 69건(폐쇄망 Windows 54, macOS 8, Linux 7), 변경 이력 24건
-- 상태: 최신 39, 업데이트 필요 23, 반입 준비 4, 자체 빌드 3
+- 카탈로그 93종, 설치 기록 76건(폐쇄망 Windows 54, macOS 15, Linux 7), 변경 이력 37건
+- 상태: 최신 41, 업데이트 필요 28, 반입 준비 4, 자체 빌드 3
 - 카탈로그는 주요 서드파티 소프트웨어를 합집합으로 담는다(#14)
-- 최신 버전·배포일은 2026-12-02 에 공식 출처(GitHub 릴리스·npm·PyPI·Go 모듈 프록시·Maven Central·crates.io·공식 페이지)와 대조했다. 버전 라인을 고정해 쓰는 것(Apache Tomcat 9, Azul Zulu JDK 8·11, Rocky Linux 9)은 그 라인의 최신을, nginx 는 Stable, Node.js 는 Active LTS 를 적는다
-- 제공 사이트는 공식 사이트, 없으면 소스 저장소(GitHub 등)다. 86종 가운데 83종에 있다. 자체 제작 3종(ragpipe·go-docmd·software-inventory)은 비어 있다(#27)
+- 최신 버전·배포일은 2026-12-02 에 공식 출처(GitHub 릴리스·npm·PyPI·Go 모듈 프록시·Maven Central·crates.io·공식 페이지)와 대조했다. 2026-12-05 에 더한 Go 개발 도구 6종(#35)은 Go 모듈 프록시 `@latest` 와 대조했다. 배포일은 출처의 UTC 날짜다. 버전 라인을 고정해 쓰는 것(Apache Tomcat 9, Azul Zulu JDK 8·11, Rocky Linux 9)은 그 라인의 최신을, nginx 는 Stable, Node.js 는 Active LTS 를 적는다
+- 제공 사이트는 공식 사이트, 없으면 소스 저장소(GitHub 등)다. 93종 가운데 90종에 있다. 자체 제작 3종(ragpipe·go-docmd·software-inventory)은 비어 있다(#27)
