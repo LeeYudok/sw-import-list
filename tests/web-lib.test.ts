@@ -11,9 +11,45 @@ import { BRAND_BY_ID, catalogIcon, usedBrandSlugs } from "../src/web/lib/brand";
 import { BRAND_ICONS } from "../src/web/lib/brand-icons.gen";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
 import { nextSort, sortRows } from "../src/web/lib/sort";
-import { findView, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
+import { findView, joinInstallations, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
+import { registeredLookup } from "../src/web/lib/registered";
 
 const ledger: Ledger = { version: "t", ...embeddedSeed() };
+
+describe("등록일", () => {
+  const ev = (ts: string, action: string, id: string) => ({ ts, action, id, name: "", from_ver: "", to_ver: "", note: "" });
+
+  test("add 이벤트 날짜, 없으면 init 날짜", () => {
+    const lookup = registeredLookup([
+      ev("2026-12-02T13:11:44+09:00", "init", "*"),
+      ev("2026-12-03T09:00:00+09:00", "add", "catalog:a"),
+      ev("2026-12-04T09:00:00+09:00", "update", "catalog:a"),
+      ev("2026-12-04T10:00:00+09:00", "delete", "catalog:b"),
+      ev("2026-12-05T01:00:00+09:00", "add", "catalog:b"),
+    ]);
+    expect(lookup("catalog:a")).toBe("2026-12-03");
+    expect(lookup("catalog:b")).toBe("2026-12-05");
+    expect(lookup("catalog:old")).toBe("2026-12-02");
+    expect(registeredLookup([])("catalog:a")).toBe("");
+  });
+
+  test("시드: 오늘 등록한 항목과 초기 항목", () => {
+    const matrix = new Map(matrixRows(ledger).map((r) => [r.sw_id, r.registered]));
+    expect(matrix.get("govulncheck")).toBe("2026-12-05");
+    expect(matrix.get("git")).toBe("2026-12-02");
+    const installs = new Map(joinInstallations(ledger).map((r) => [r.id, r.registered]));
+    expect(installs.get("local:macos:go")).toBe("2026-12-05");
+    expect(installs.get("local:macos:lima")).toBe("2026-12-02");
+    expect(installs.get("airgap:windows:go")).toBe("2026-12-02");
+  });
+
+  test("간단 프리셋에 보인다", () => {
+    for (const id of ["matrix", "windows", "macos", "linux", "updates"] as const) {
+      const keys = visibleColumns(findView(id), "simple").map((c) => c.key);
+      expect(keys).toContain("registered");
+    }
+  });
+});
 
 describe("화면 정의", () => {
   test("탭별 행 수", () => {

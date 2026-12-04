@@ -3,6 +3,7 @@ import type { CatalogRow, EventRow, InstallationRow, Ledger, Os, Status } from "
 import { ACTION_LABEL, ECOSYSTEM_LABEL, KIND_LABEL, labelOf, OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "./labels";
 import { catalogIcon, type RowIconSpec } from "./brand";
 import { catalogTag, type Tag } from "./tag";
+import { catalogTarget, registeredLookup } from "./registered";
 
 /** 열 프리셋. 숫자가 작을수록 기본으로 보인다. */
 export type Preset = "simple" | "view" | "full";
@@ -50,10 +51,14 @@ export type TabId = "matrix" | "windows" | "macos" | "linux" | "updates" | "hist
 
 export interface InstallRow extends InstallationRow {
   catalog: CatalogRow;
+  /** 등록일(YYYY-MM-DD). 변경 이력에서 구한다. */
+  registered: string;
 }
 
 export interface MatrixRow extends CatalogRow {
   byOs: Partial<Record<Os, InstallationRow>>;
+  /** 등록일(YYYY-MM-DD). 변경 이력에서 구한다. */
+  registered: string;
 }
 
 const NO_FACETS: Facets = { category: "", ecosystem: "", kind: "", statuses: [] };
@@ -64,9 +69,10 @@ function catalogIndex(ledger: Ledger): Map<string, CatalogRow> {
 
 export function joinInstallations(ledger: Ledger): InstallRow[] {
   const index = catalogIndex(ledger);
+  const registered = registeredLookup(ledger.events);
   return ledger.installations.flatMap((inst) => {
     const catalog = index.get(inst.sw_id);
-    return catalog ? [{ ...inst, catalog }] : [];
+    return catalog ? [{ ...inst, catalog, registered: registered(inst.id) }] : [];
   });
 }
 
@@ -79,7 +85,8 @@ export function matrixRows(ledger: Ledger): MatrixRow[] {
     if (!current || (!current.active && inst.active)) slot[inst.os] = inst;
     byOs.set(inst.sw_id, slot);
   }
-  return ledger.catalog.map((c) => ({ ...c, byOs: byOs.get(c.sw_id) ?? {} }));
+  const registered = registeredLookup(ledger.events);
+  return ledger.catalog.map((c) => ({ ...c, byOs: byOs.get(c.sw_id) ?? {}, registered: registered(catalogTarget(c.sw_id)) }));
 }
 
 const catalogFacets = (c: CatalogRow, statuses: Status[]): Facets => ({
@@ -128,6 +135,7 @@ const matrixView: ViewDef<MatrixRow> = {
     { key: "staged_ver", label: "Staged", level: 1, value: () => "-", mono: true },
     { key: "category", label: "Category", level: 1, value: (r) => r.category },
     { key: "purpose", label: "Purpose", level: 1, value: (r) => r.purpose },
+    { key: "registered", label: "Registered", level: 1, value: (r) => r.registered, mono: true },
     osColumn("windows"),
     osColumn("macos"),
     osColumn("linux"),
@@ -153,6 +161,7 @@ const installColumns: Column<InstallRow>[] = [
   { key: "latest_ver", label: "Latest", level: 1, value: (r) => r.catalog.latest_ver, mono: true },
   { key: "staged_ver", label: "Staged", level: 1, value: (r) => r.staged_ver || "-", mono: true },
   { key: "status", label: "Status", level: 1, value: (r) => STATUS_LABEL[r.status], status: (r) => r.status },
+  { key: "registered", label: "Registered", level: 1, value: (r) => r.registered, mono: true },
   { key: "category", label: "Category", level: 2, value: (r) => r.catalog.category },
   { key: "zone", label: "Zone", level: 2, value: (r) => ZONE_LABEL[r.zone] },
   { key: "arch", label: "Arch", level: 3, value: (r) => r.arch, mono: true },
