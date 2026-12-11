@@ -15,15 +15,15 @@ describe("시드", () => {
   test("내장 JSONL 건수", () => {
     const seed = embeddedSeed();
     expect(seed.catalog).toHaveLength(139);
-    expect(seed.installations).toHaveLength(136);
-    expect(seed.events).toHaveLength(190);
+    expect(seed.installations).toHaveLength(138);
+    expect(seed.events).toHaveLength(192);
   });
 
   test("DB 에 그대로 들어간다", () => {
     const ledger = readLedger(seededDb(), "t");
     expect(ledger.catalog).toHaveLength(139);
-    expect(ledger.installations).toHaveLength(136);
-    expect(ledger.events).toHaveLength(190);
+    expect(ledger.installations).toHaveLength(138);
+    expect(ledger.events).toHaveLength(192);
     expect(ledger.installations.every((i) => typeof i.active === "boolean")).toBe(true);
   });
 
