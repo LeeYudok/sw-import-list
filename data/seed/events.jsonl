@@ -186,3 +186,5 @@
 {"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:dok3search-design","name":"dok3search-design","from_ver":"main+13f5be7","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
 {"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:doksam-ember","name":"doksam-ember","from_ver":"main+946b0c0","to_ver":"v0.4.0","note":"Git 태그 버전 반영"}
 {"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:agy-fast","name":"agy-fast","from_ver":"main+190a352","to_ver":"v0.3.5","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T22:26:00+09:00","action":"add","id":"catalog:appium","name":"Appium","from_ver":"","to_ver":"4.1.0","note":"공식 GitHub·npm 릴리스 신규 등록"}
+{"ts":"2026-12-11T22:26:00+09:00","action":"add","id":"local:macos:appium","name":"Appium","from_ver":"","to_ver":"4.0.0","note":"로컬 실측 등록 (/opt/homebrew/bin/appium)"}

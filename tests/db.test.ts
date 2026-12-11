@@ -14,16 +14,16 @@ import { seededDb } from "./helpers";
 describe("시드", () => {
   test("내장 JSONL 건수", () => {
     const seed = embeddedSeed();
-    expect(seed.catalog).toHaveLength(138);
-    expect(seed.installations).toHaveLength(135);
-    expect(seed.events).toHaveLength(188);
+    expect(seed.catalog).toHaveLength(139);
+    expect(seed.installations).toHaveLength(136);
+    expect(seed.events).toHaveLength(190);
   });
 
   test("DB 에 그대로 들어간다", () => {
     const ledger = readLedger(seededDb(), "t");
-    expect(ledger.catalog).toHaveLength(138);
-    expect(ledger.installations).toHaveLength(135);
-    expect(ledger.events).toHaveLength(188);
+    expect(ledger.catalog).toHaveLength(139);
+    expect(ledger.installations).toHaveLength(136);
+    expect(ledger.events).toHaveLength(190);
     expect(ledger.installations.every((i) => typeof i.active === "boolean")).toBe(true);
   });
 
@@ -36,7 +36,7 @@ describe("시드", () => {
       first.db.close();
       const second = openLedgerDb(path);
       expect(second.seeded).toBe(false);
-      expect(readLedger(second.db, "t").catalog).toHaveLength(138);
+      expect(readLedger(second.db, "t").catalog).toHaveLength(139);
       second.db.close();
     } finally {
       rmSync(dir, { recursive: true, force: true });
