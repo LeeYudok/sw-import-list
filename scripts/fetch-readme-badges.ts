@@ -1,5 +1,5 @@
 // README 기술 스택 배지를 docs/badges/ 에 저장한다. README 는 이 파일을 저장소 상대 경로로 부른다.
-// 외부 이미지는 GitHub camo 프록시를 거치고 폐쇄망 미러에서는 깨지므로 내재화한다.
+// 외부 이미지는 GitHub camo 프록시를 거치고 오프라인 미러에서는 깨지므로 내재화한다.
 //   bun scripts/fetch-readme-badges.ts
 // 기존 SVG 에 내장된 base64 로고를 꺼내 28px 직사각형 배지(16px 아이콘 + 14px 볼드 라벨)로 생성한다.
 import { mkdirSync } from "node:fs";

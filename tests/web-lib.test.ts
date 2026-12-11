@@ -80,7 +80,7 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 147, windows: 85, macos: 27, linux: 33, history: 181 });
+    expect(counts).toMatchObject({ matrix: 138, windows: 78, macos: 26, linux: 31, history: 167 });
     expect(counts.updates).toBe(43 + 22);
   });
 
@@ -166,7 +166,7 @@ describe("편집 폼 선택지", () => {
 describe("이름 옆 배지", () => {
   test("라이브러리는 언어를, 확장·테마는 상위 제품을 보인다", () => {
     expect(catalogTag({ kind: "library", ecosystem: "go", parent: "Go" })).toMatchObject({ text: "Go 라이브러리", title: "라이브러리 · pkg:golang" });
-    expect(catalogTag({ kind: "library", ecosystem: "python", parent: "ragpipe" }).text).toBe("Python 라이브러리");
+    expect(catalogTag({ kind: "library", ecosystem: "python", parent: "Python" }).text).toBe("Python 라이브러리");
     expect(catalogTag({ kind: "theme", ecosystem: "web", parent: "Hugo" }).text).toBe("Hugo 테마");
     expect(catalogTag({ kind: "app", ecosystem: "common" })).toMatchObject({ text: "앱", title: "앱" });
     expect(catalogTag({ kind: "cli", ecosystem: "rust" }).title).toBe("CLI (Rust)");

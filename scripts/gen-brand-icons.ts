@@ -1,4 +1,4 @@
-// 목록 로고(Simple Icons, CC0)에서 쓰는 것만 뽑아 소스에 넣는다. 폐쇄망이라 런타임에 외부에서 받지 않는다.
+// 목록 로고(Simple Icons, CC0)에서 쓰는 것만 뽑아 소스에 넣는다. 오프라인 환경이라 런타임에 외부에서 받지 않는다.
 //   bun scripts/gen-brand-icons.ts
 // simple-icons 패키지는 이 스크립트에서만 쓰는 개발 의존성이다. 번들에는 path 문자열만 들어간다.
 import * as si from "simple-icons";

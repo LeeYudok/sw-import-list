@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* 폰트는 self-host 한다(폐쇄망). Geist 는 라틴 전용이라 한글은 Noto Sans KR 로 폴백한다. */
+/* 폰트는 self-host 한다(오프라인). Geist 는 라틴 전용이라 한글은 Noto Sans KR 로 폴백한다. */
 @font-face {
   font-family: "Geist";
   src: url("./assets/fonts/geist/geist-latin-wght-normal.woff2") format("woff2");
