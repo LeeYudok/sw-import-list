@@ -20,6 +20,8 @@ export interface Column<T> {
   value(row: T): string;
   /** 상태 배지처럼 글자가 아닌 표시가 필요할 때. */
   status?(row: T): Status | null;
+  /** 지원 OS 아이콘 슬롯으로 표시할 때. */
+  osSupport?(row: T): string | null;
   link?(row: T): string | null;
   /** 글자 뒤에 붙이는 배지(예: Go 라이브러리). */
   tag?(row: T): Tag | null;
@@ -110,6 +112,7 @@ const catalogSearch = (c: CatalogRow) =>
     c.parent ?? "",
     c.purpose,
     c.latest_ver,
+    c.os_support ?? "",
     formatOsSupport(c.os_support),
     c.caution ?? "",
   ].join(" ");
@@ -136,7 +139,7 @@ const matrixView: ViewDef<MatrixRow> = {
     { key: "latest_ver", label: "Latest", level: 1, value: (r) => r.latest_ver, mono: true },
     // 반입 준비 버전은 아직 카탈로그에 두지 않는다. 설치 탭의 반입버전 열을 본다.
     { key: "staged_ver", label: "Staged", level: 1, value: () => "-", mono: true },
-    { key: "os_support", label: "지원 OS", level: 1, value: (r) => formatOsSupport(r.os_support) },
+    { key: "os_support", label: "지원 OS", level: 1, value: (r) => formatOsSupport(r.os_support), osSupport: (r) => r.os_support },
     { key: "category", label: "Category", level: 1, value: (r) => r.category },
     { key: "purpose", label: "Purpose", level: 1, value: (r) => r.purpose },
     { key: "registered", label: "Registered", level: 1, value: (r) => r.registered, mono: true },
