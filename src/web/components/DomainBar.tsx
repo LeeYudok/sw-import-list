@@ -1,5 +1,5 @@
-// 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·DB·OS·인프라·도구) 빠른 전환 바.
-import { Browsers, Code, Database, Desktop, Robot, SquaresFour, TerminalWindow, Wrench, type Icon } from "@phosphor-icons/react";
+// 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·LLM 추론·DB·OS·인프라·도구) 빠른 전환 바.
+import { Browsers, Code, Cpu, Database, Desktop, Robot, SquaresFour, TerminalWindow, Wrench, type Icon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { DOMAIN_LABEL, DOMAIN_ORDER, type Domain } from "../lib/domain";
 
@@ -8,6 +8,7 @@ export const DOMAIN_ICON: Record<Domain, Icon> = {
   frontend: Browsers,
   backend: Code,
   agent: Robot,
+  llm: Cpu,
   db: Database,
   os: Desktop,
   infra: Wrench,

@@ -40,6 +40,7 @@ export const BRAND_BY_ID: Record<string, string> = {
   forgejo: "forgejo",
   gitea: "gitea",
   "rocky-linux-9": "rockylinux",
+  ubuntu: "ubuntu",
   appium: "appium",
 };
 

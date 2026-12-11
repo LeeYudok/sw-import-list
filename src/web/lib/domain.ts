@@ -1,15 +1,16 @@
-// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·DB·OS·인프라·도구)으로 나눈다.
+// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·LLM 추론·DB·OS·인프라·도구)으로 나눈다.
 import type { CatalogRow } from "../../shared/types";
 
-export type Domain = "agent-cli" | "frontend" | "backend" | "agent" | "db" | "os" | "infra";
+export type Domain = "agent-cli" | "frontend" | "backend" | "agent" | "llm" | "db" | "os" | "infra";
 
-export const DOMAIN_ORDER: readonly Domain[] = ["agent-cli", "frontend", "backend", "agent", "db", "os", "infra"];
+export const DOMAIN_ORDER: readonly Domain[] = ["agent-cli", "frontend", "backend", "agent", "llm", "db", "os", "infra"];
 
 export const DOMAIN_LABEL: Record<Domain, string> = {
   "agent-cli": "에이전트 CLI",
   frontend: "프론트엔드",
   backend: "백엔드",
   agent: "에이전트",
+  llm: "LLM 추론",
   db: "DB",
   os: "OS",
   infra: "인프라·도구",
@@ -52,8 +53,14 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   pymupdf: "backend",
   "sw-import-list": "backend",
 
+  // LLM 추론 엔진
+  sglang: "llm",
+  vllm: "llm",
+  "llama.cpp": "llm",
+
   // OS·컨테이너 런타임
   "rocky-linux-9": "os",
+  ubuntu: "os",
   podman: "os",
 };
 
@@ -90,7 +97,7 @@ export interface RowGroup<T> {
 }
 
 export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): RowGroup<T>[] {
-  const buckets: Record<Domain, T[]> = { "agent-cli": [], frontend: [], backend: [], agent: [], db: [], os: [], infra: [] };
+  const buckets: Record<Domain, T[]> = { "agent-cli": [], frontend: [], backend: [], agent: [], llm: [], db: [], os: [], infra: [] };
   for (const row of rows) {
     const d = domainOf(row);
     if (d) buckets[d].push(row);
@@ -103,7 +110,7 @@ export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => D
 }
 
 export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): Record<Domain, number> {
-  const counts: Record<Domain, number> = { "agent-cli": 0, frontend: 0, backend: 0, agent: 0, db: 0, os: 0, infra: 0 };
+  const counts: Record<Domain, number> = { "agent-cli": 0, frontend: 0, backend: 0, agent: 0, llm: 0, db: 0, os: 0, infra: 0 };
   for (const row of rows) {
     const d = domainOf(row);
     if (d) counts[d] += 1;
