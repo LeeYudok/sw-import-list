@@ -213,7 +213,7 @@ describe("이름 앞 로고", () => {
 });
 
 describe("영역별 분류·그룹핑", () => {
-  test("주요 항목이 프론트엔드·백엔드·에이전트·DB·인프라·도구로 분류된다", () => {
+  test("주요 항목이 프론트엔드·백엔드·에이전트·DB·CLI·OS·인프라·도구로 분류된다", () => {
     const byId = new Map(ledger.catalog.map((c) => [c.sw_id, c]));
     const of = (id: string) => catalogDomain(byId.get(id)!);
     expect([of("react"), of("vite"), of("playwright"), of("hugo")]).toEqual(["frontend", "frontend", "frontend", "frontend"]);
@@ -228,10 +228,18 @@ describe("영역별 분류·그룹핑", () => {
       "agent",
     ]);
     expect([of("postgresql"), of("oracle-database-free"), of("milvus"), of("pgx"), of("minio")]).toEqual(["db", "db", "db", "db", "db"]);
-    expect([of("git"), of("fd"), of("visual-studio-code"), of("podman")]).toEqual(["infra", "infra", "infra", "infra"]);
+    expect([of("git"), of("fd"), of("ripgrep"), of("jujutsu"), of("trivy")]).toEqual(["cli", "cli", "cli", "cli", "cli"]);
+    expect([of("rocky-linux-9"), of("podman"), of("windows-subsystem-for-linux"), of("lima"), of("utm")]).toEqual([
+      "os",
+      "os",
+      "os",
+      "os",
+      "os",
+    ]);
+    expect([of("visual-studio-code"), of("vim"), of("forgejo"), of("tailscale")]).toEqual(["infra", "infra", "infra", "infra"]);
   });
 
-  test("시드 전원이 5개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
+  test("시드 전원이 7개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
     const counts = domainCounts(ledger.catalog, catalogDomain);
     const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
     expect(total).toBe(ledger.catalog.length);
@@ -239,8 +247,9 @@ describe("영역별 분류·그룹핑", () => {
 
     const view = findView("matrix");
     const rows = view.rows(ledger);
-    const agents = applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent" });
-    expect(agents.length).toBe(counts.agent);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent" }).length).toBe(counts.agent);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "cli" }).length).toBe(counts.cli);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "os" }).length).toBe(counts.os);
 
     const grouped = groupRowsByDomain(rows, (r) => view.facets(r).domain);
     expect(grouped.map((g) => g.id)).toEqual([...DOMAIN_ORDER]);
