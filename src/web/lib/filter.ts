@@ -1,16 +1,18 @@
-// 검색어와 필터(카테고리·언어·생태계·형태·상태)로 행을 거른다.
+// 검색어와 필터(영역·카테고리·언어·생태계·형태·상태)로 행을 거른다.
 import type { Status } from "../../shared/types";
+import type { Domain } from "./domain";
 import type { ViewDef } from "./views";
 
 export interface Filters {
   q: string;
+  domain: Domain | "";
   category: string;
   ecosystem: string;
   kind: string;
   status: Status | "";
 }
 
-export const EMPTY_FILTERS: Filters = { q: "", category: "", ecosystem: "", kind: "", status: "" };
+export const EMPTY_FILTERS: Filters = { q: "", domain: "", category: "", ecosystem: "", kind: "", status: "" };
 
 export function isFiltered(filters: Filters): boolean {
   return Object.values(filters).some((v) => v !== "");
@@ -20,6 +22,7 @@ export function applyFilters<T>(rows: readonly T[], view: ViewDef<T>, filters: F
   const terms = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
   return rows.filter((row) => {
     const f = view.facets(row);
+    if (filters.domain && f.domain !== filters.domain) return false;
     if (filters.category && f.category !== filters.category) return false;
     if (filters.ecosystem && f.ecosystem !== filters.ecosystem) return false;
     if (filters.kind && f.kind !== filters.kind) return false;

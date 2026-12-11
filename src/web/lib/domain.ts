@@ -1,0 +1,96 @@
+// 카탈로그 항목을 상위 영역(프론트엔드·백엔드·에이전트·DB·인프라·도구)으로 나눈다.
+import type { CatalogRow } from "../../shared/types";
+
+export type Domain = "frontend" | "backend" | "agent" | "db" | "infra";
+
+export const DOMAIN_ORDER: readonly Domain[] = ["frontend", "backend", "agent", "db", "infra"];
+
+export const DOMAIN_LABEL: Record<Domain, string> = {
+  frontend: "프론트엔드",
+  backend: "백엔드",
+  agent: "에이전트",
+  db: "DB",
+  infra: "인프라·도구",
+};
+
+const DOMAIN_BY_ID: Record<string, Domain> = {
+  // 에이전트 (MCP 서버·스킬·LLM 게이트웨이)
+  "playwright-mcp": "agent",
+  "shadowgit-mcp-server": "agent",
+  "hwpx-skill": "agent",
+  "wr-gateway": "agent",
+
+  // 프론트엔드 (패키지 매니저·UI E2E 자동화)
+  pnpm: "frontend",
+  playwright: "frontend",
+  appium: "frontend",
+
+  // 백엔드 (웹서버·WAS·레지스트리·백엔드 분석·문서/OCR 라이브러리·자체 앱)
+  nginx: "backend",
+  "apache-tomcat-9": "backend",
+  verdaccio: "backend",
+  govulncheck: "backend",
+  goimports: "backend",
+  gosec: "backend",
+  gocognit: "backend",
+  gopls: "backend",
+  bubbletea: "backend",
+  uv: "backend",
+  kordoc: "backend",
+  pillow: "backend",
+  pymupdf: "backend",
+  "sw-import-list": "backend",
+};
+
+const DOMAIN_BY_CATEGORY: Record<string, Domain> = {
+  프론트엔드: "frontend",
+  정적웹: "frontend",
+  런타임: "backend",
+  에이전트: "agent",
+  MCP: "agent",
+  데이터: "db",
+  도구: "infra",
+  에디터: "infra",
+  인프라: "infra",
+  형상관리: "infra",
+  가상화: "infra",
+  자동화: "infra",
+  폰트: "infra",
+};
+
+export function catalogDomain(c: Pick<CatalogRow, "sw_id" | "category" | "kind">): Domain {
+  const byId = DOMAIN_BY_ID[c.sw_id];
+  if (byId) return byId;
+  const byCat = DOMAIN_BY_CATEGORY[c.category];
+  if (byCat) return byCat;
+  if (c.kind === "plugin") return "agent";
+  return "infra";
+}
+
+export interface RowGroup<T> {
+  id: Domain;
+  label: string;
+  rows: T[];
+}
+
+export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): RowGroup<T>[] {
+  const buckets: Record<Domain, T[]> = { frontend: [], backend: [], agent: [], db: [], infra: [] };
+  for (const row of rows) {
+    const d = domainOf(row);
+    if (d) buckets[d].push(row);
+  }
+  return DOMAIN_ORDER.filter((d) => buckets[d].length > 0).map((d) => ({
+    id: d,
+    label: DOMAIN_LABEL[d],
+    rows: buckets[d],
+  }));
+}
+
+export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): Record<Domain, number> {
+  const counts: Record<Domain, number> = { frontend: 0, backend: 0, agent: 0, db: 0, infra: 0 };
+  for (const row of rows) {
+    const d = domainOf(row);
+    if (d) counts[d] += 1;
+  }
+  return counts;
+}

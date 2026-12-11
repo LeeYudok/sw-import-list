@@ -1,11 +1,14 @@
-import { CaretDown, CaretUp, CaretUpDown, MagnifyingGlass, PencilSimple } from "@phosphor-icons/react";
+import { Fragment, useState } from "react";
+import { CaretDown, CaretRight, CaretUp, CaretUpDown, MagnifyingGlass, PencilSimple } from "@phosphor-icons/react";
 import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import type { RowGroup } from "../lib/domain";
 import type { SortState } from "../lib/sort";
 import { BRAND_ICONS } from "../lib/brand-icons.gen";
 import type { Column } from "../lib/views";
+import { DOMAIN_ICON } from "./DomainBar";
 import { IconButton } from "./IconButton";
 import { OsSupportIcons } from "./OsSupportIcons";
 import { RowIcon } from "./RowIcon";
@@ -14,6 +17,7 @@ import { StatusBadge } from "./StatusBadge";
 interface DataTableProps<T> {
   columns: readonly Column<T>[];
   rows: readonly T[];
+  groups?: readonly RowGroup<T>[];
   rowKey: (row: T) => string;
   sort: SortState | null;
   onSort: (key: string) => void;
@@ -92,7 +96,34 @@ function NoRows() {
   );
 }
 
-export function DataTable<T>({ columns, rows, rowKey, sort, onSort, onEdit }: DataTableProps<T>) {
+export function DataTable<T>({ columns, rows, groups, rowKey, sort, onSort, onEdit }: DataTableProps<T>) {
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const totalCols = columns.length + 1 + (onEdit ? 1 : 0);
+
+  function toggleGroup(id: string) {
+    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  function renderDataRow(row: T, index: number) {
+    return (
+      <TableRow key={rowKey(row)}>
+        <TableCell className="text-right font-mono text-[15.2px] text-muted-foreground tabular-nums">{index + 1}</TableCell>
+        {columns.map((c) => (
+          <TableCell key={c.key} className={cn(c.mono && "font-mono text-[15.2px] tabular-nums")}>
+            <Cell column={c} row={row} />
+          </TableCell>
+        ))}
+        {onEdit && (
+          <TableCell className="py-0.5">
+            <IconButton label="편집" onClick={() => onEdit(row)}>
+              <PencilSimple />
+            </IconButton>
+          </TableCell>
+        )}
+      </TableRow>
+    );
+  }
+
   return (
     <div className="overflow-x-auto rounded-lg border">
       <Table>
@@ -127,28 +158,43 @@ export function DataTable<T>({ columns, rows, rowKey, sort, onSort, onEdit }: Da
         <TableBody>
           {rows.length === 0 ? (
             <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={columns.length + 1 + (onEdit ? 1 : 0)}>
+              <TableCell colSpan={totalCols}>
                 <NoRows />
               </TableCell>
             </TableRow>
+          ) : groups ? (
+            groups.map((group) => {
+              const isCollapsed = Boolean(collapsed[group.id]);
+              const GroupIcon = DOMAIN_ICON[group.id];
+              return (
+                <Fragment key={group.id}>
+                  <TableRow className="bg-muted/40 hover:bg-muted/60">
+                    <TableCell colSpan={totalCols} className="py-2">
+                      <button
+                        type="button"
+                        className="flex w-full items-center gap-2 text-left text-sm font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                        aria-expanded={!isCollapsed}
+                        onClick={() => toggleGroup(group.id)}
+                      >
+                        {isCollapsed ? (
+                          <CaretRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                        ) : (
+                          <CaretDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                        )}
+                        <GroupIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                        <span>{group.label}</span>
+                        <span className="font-mono text-xs font-normal text-muted-foreground tabular-nums">
+                          {group.rows.length}건
+                        </span>
+                      </button>
+                    </TableCell>
+                  </TableRow>
+                  {!isCollapsed && group.rows.map((row, index) => renderDataRow(row, index))}
+                </Fragment>
+              );
+            })
           ) : (
-            rows.map((row, index) => (
-              <TableRow key={rowKey(row)}>
-                <TableCell className="text-right font-mono text-[15.2px] text-muted-foreground tabular-nums">{index + 1}</TableCell>
-                {columns.map((c) => (
-                  <TableCell key={c.key} className={cn(c.mono && "font-mono text-[15.2px] tabular-nums")}>
-                    <Cell column={c} row={row} />
-                  </TableCell>
-                ))}
-                {onEdit && (
-                  <TableCell className="py-0.5">
-                    <IconButton label="편집" onClick={() => onEdit(row)}>
-                      <PencilSimple />
-                    </IconButton>
-                  </TableCell>
-                )}
-              </TableRow>
-            ))
+            rows.map((row, index) => renderDataRow(row, index))
           )}
         </TableBody>
       </Table>

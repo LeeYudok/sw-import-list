@@ -9,6 +9,7 @@ import { csvCell, toCsv } from "../src/web/lib/csv";
 import { catalogTag } from "../src/web/lib/tag";
 import { BRAND_BY_ID, catalogIcon, usedBrandSlugs } from "../src/web/lib/brand";
 import { BRAND_ICONS } from "../src/web/lib/brand-icons.gen";
+import { catalogDomain, DOMAIN_ORDER, domainCounts, groupRowsByDomain } from "../src/web/lib/domain";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
 import { nextSort, sortRows } from "../src/web/lib/sort";
 import { findView, joinInstallations, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
@@ -208,5 +209,41 @@ describe("이름 앞 로고", () => {
     expect(usedBrandSlugs().filter((s) => !BRAND_ICONS[s])).toEqual([]);
     const ids = new Set(ledger.catalog.map((c) => c.sw_id));
     expect(Object.keys(BRAND_BY_ID).filter((id) => !ids.has(id))).toEqual([]);
+  });
+});
+
+describe("영역별 분류·그룹핑", () => {
+  test("주요 항목이 프론트엔드·백엔드·에이전트·DB·인프라·도구로 분류된다", () => {
+    const byId = new Map(ledger.catalog.map((c) => [c.sw_id, c]));
+    const of = (id: string) => catalogDomain(byId.get(id)!);
+    expect([of("react"), of("vite"), of("playwright"), of("hugo")]).toEqual(["frontend", "frontend", "frontend", "frontend"]);
+    expect([of("go"), of("rust"), of("nginx"), of("apache-tomcat-9")]).toEqual(["backend", "backend", "backend", "backend"]);
+    expect([of("codex-cli"), of("hermes-agent"), of("pi"), of("oh-my-pi"), of("mcp-go-sdk"), of("playwright-mcp"), of("superpowers")]).toEqual([
+      "agent",
+      "agent",
+      "agent",
+      "agent",
+      "agent",
+      "agent",
+      "agent",
+    ]);
+    expect([of("postgresql"), of("oracle-database-free"), of("milvus"), of("pgx"), of("minio")]).toEqual(["db", "db", "db", "db", "db"]);
+    expect([of("git"), of("fd"), of("visual-studio-code"), of("podman")]).toEqual(["infra", "infra", "infra", "infra"]);
+  });
+
+  test("시드 전원이 5개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
+    const counts = domainCounts(ledger.catalog, catalogDomain);
+    const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
+    expect(total).toBe(ledger.catalog.length);
+    for (const d of DOMAIN_ORDER) expect(counts[d]).toBeGreaterThan(0);
+
+    const view = findView("matrix");
+    const rows = view.rows(ledger);
+    const agents = applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent" });
+    expect(agents.length).toBe(counts.agent);
+
+    const grouped = groupRowsByDomain(rows, (r) => view.facets(r).domain);
+    expect(grouped.map((g) => g.id)).toEqual([...DOMAIN_ORDER]);
+    expect(grouped.reduce((sum, g) => sum + g.rows.length, 0)).toBe(rows.length);
   });
 });
