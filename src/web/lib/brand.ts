@@ -21,7 +21,6 @@ export const BRAND_BY_ID: Record<string, string> = {
   python: "python",
   "sublime-text": "sublimetext",
   vim: "vim",
-  "go-for-visual-studio-code": "go",
   "rust-analyzer": "rust",
   nginx: "nginx",
   podman: "podman",
