@@ -80,8 +80,8 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 93, windows: 54, macos: 15, linux: 7, history: 37 });
-    expect(counts.updates).toBe(17 + 4 + 11);
+    expect(counts).toMatchObject({ matrix: 147, windows: 85, macos: 27, linux: 33, history: 181 });
+    expect(counts.updates).toBe(43 + 22);
   });
 
   test("매트릭스는 OS 별 설치 기록을 붙인다", () => {
