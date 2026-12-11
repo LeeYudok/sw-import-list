@@ -18,7 +18,7 @@ import {
   Wrench,
   type Icon,
 } from "@phosphor-icons/react";
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { DOMAIN_LABEL, DOMAIN_ORDER, type Domain } from "../lib/domain";
 
 export const DOMAIN_ICON: Record<Domain, Icon> = {
@@ -46,36 +46,47 @@ interface DomainBarProps {
   onChange: (next: Domain | "") => void;
 }
 
+const CHIP_BASE =
+  "inline-flex h-[26px] shrink-0 items-center gap-1.5 rounded-sm border px-2.5 text-xs font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+
 export function DomainBar({ value, counts, total, onChange }: DomainBarProps) {
   return (
-    <nav className="flex flex-wrap items-center gap-2" aria-label="영역별 보기">
-      <Button
+    <nav className="flex items-center gap-1.5 overflow-x-auto border-b bg-muted/30 px-4 py-2" aria-label="영역별 보기">
+      <button
         type="button"
-        size="sm"
-        variant={value === "" ? "default" : "outline"}
         aria-pressed={value === ""}
         onClick={() => onChange("")}
+        className={cn(
+          CHIP_BASE,
+          value === ""
+            ? "border-transparent bg-primary text-primary-foreground"
+            : "border-border bg-card text-foreground hover:bg-accent",
+        )}
       >
         <SquaresFour className="size-3.5 shrink-0" aria-hidden />
-        전체
-        <span className="font-mono text-xs tabular-nums opacity-75">{total}</span>
-      </Button>
+        <span>전체</span>
+        <span className="font-mono text-[11px] tabular-nums opacity-75">{total}</span>
+      </button>
       {DOMAIN_ORDER.map((id) => {
         const IconComp = DOMAIN_ICON[id];
         const selected = value === id;
         return (
-          <Button
+          <button
             key={id}
             type="button"
-            size="sm"
-            variant={selected ? "default" : "outline"}
             aria-pressed={selected}
             onClick={() => onChange(id)}
+            className={cn(
+              CHIP_BASE,
+              selected
+                ? "border-transparent bg-primary text-primary-foreground"
+                : "border-border bg-card text-foreground hover:bg-accent",
+            )}
           >
             <IconComp className="size-3.5 shrink-0" aria-hidden />
-            {DOMAIN_LABEL[id]}
-            <span className="font-mono text-xs tabular-nums opacity-75">{counts[id]}</span>
-          </Button>
+            <span>{DOMAIN_LABEL[id]}</span>
+            <span className="font-mono text-[11px] tabular-nums opacity-75">{counts[id]}</span>
+          </button>
         );
       })}
     </nav>

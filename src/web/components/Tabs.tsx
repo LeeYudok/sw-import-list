@@ -1,5 +1,5 @@
-import { Tabs as TabsRoot, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { VIEWS, type AnyView, type TabId } from "../lib/views";
+import { cn } from "@/lib/utils";
+import type { AnyView, TabId } from "../lib/views";
 
 interface TabsProps {
   views: readonly AnyView[];
@@ -8,24 +8,41 @@ interface TabsProps {
   onChange: (id: TabId) => void;
 }
 
-function isTabId(value: string): value is TabId {
-  return VIEWS.some((v) => v.id === value);
-}
+const SHORT_LABEL: Record<TabId, string> = {
+  matrix: "전체 비교",
+  windows: "Windows",
+  macos: "macOS",
+  linux: "Linux",
+  updates: "업데이트",
+  history: "이력",
+};
 
-/** 화면 전환 탭. 내용은 탭 아래 표 하나가 공유하므로 TabsContent 는 쓰지 않는다. */
+/** 통합 워크벤치 헤더 좌측의 컴팩트 뷰 탭. */
 export function Tabs({ views, active, counts, onChange }: TabsProps) {
   return (
-    <TabsRoot value={active} onValueChange={(v) => isTabId(v) && onChange(v)}>
-      <div className="overflow-x-auto">
-        <TabsList variant="line">
-          {views.map((view) => (
-            <TabsTrigger key={view.id} value={view.id} className="px-4 py-2.5 text-[15.2px]">
-              {view.label}
-              <span className="font-mono text-sm text-muted-foreground tabular-nums">{counts[view.id] ?? 0}</span>
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </div>
-    </TabsRoot>
+    <div role="tablist" aria-label="보기 전환" className="flex items-center gap-1 overflow-x-auto">
+      {views.map((view) => {
+        const selected = active === view.id;
+        return (
+          <button
+            key={view.id}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            title={view.label}
+            onClick={() => onChange(view.id)}
+            className={cn(
+              "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-xs whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              selected
+                ? "bg-accent font-semibold text-foreground"
+                : "font-medium text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            <span>{SHORT_LABEL[view.id]}</span>
+            <span className="font-mono text-[11px] tabular-nums opacity-75">{counts[view.id] ?? 0}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
