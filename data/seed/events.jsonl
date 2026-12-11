@@ -208,3 +208,5 @@
 {"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:nginx","name":"nginx","from_ver":"","to_ver":"1.31.1","note":"로컬 macOS 실측 등록"}
 {"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:meilisearch","name":"Meilisearch","from_ver":"","to_ver":"1.56.0","note":"로컬 macOS 실측 등록"}
 {"ts":"2026-12-11T23:55:00+09:00","action":"add","id":"catalog:ubuntu","name":"Ubuntu LTS","from_ver":"","to_ver":"26.04.1","note":"OS 영역에 Ubuntu LTS 카탈로그 추가"}
+{"ts":"2026-12-12T00:32:00+09:00","action":"delete","id":"airgap:cross:go-for-visual-studio-code","name":"Go for Visual Studio Code","from_ver":"0.58.0","to_ver":"","note":"사용자 요청으로 설치 기록 삭제"}
+{"ts":"2026-12-12T00:32:00+09:00","action":"delete","id":"catalog:go-for-visual-studio-code","name":"Go for Visual Studio Code","from_ver":"0.58.0","to_ver":"","note":"사용자 요청으로 카탈로그 삭제"}

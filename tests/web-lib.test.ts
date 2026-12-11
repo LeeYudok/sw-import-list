@@ -82,7 +82,7 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 140, windows: 79, macos: 44, linux: 32, history: 210 });
+    expect(counts).toMatchObject({ matrix: 139, windows: 78, macos: 44, linux: 32, history: 212 });
     expect(counts.updates).toBe(57 + 24);
   });
 
@@ -287,7 +287,7 @@ describe("영역별 분류·그룹핑", () => {
     expect(counts.llm).toBe(3);
     expect(counts.os).toBe(6);
     expect(counts.vcs).toBe(8);
-    expect(counts.editor).toBe(10);
+    expect(counts.editor).toBe(9);
     expect(counts.security).toBe(5);
     expect(counts.shell).toBe(9);
     const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
