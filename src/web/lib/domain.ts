@@ -54,6 +54,23 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   shell: "시스템·셸",
 };
 
+/** 상단 영역 바에 고정 노출하는 핵심 영역 4종. */
+export const PINNED_DOMAINS: readonly Domain[] = ["agent-cli", "llm", "db", "os"];
+
+export interface DomainGroup {
+  id: "ai" | "app" | "ops";
+  label: string;
+  dotClass: string;
+  domains: readonly Domain[];
+}
+
+/** 영역 선택 팝업의 3대 계층 그룹. */
+export const DOMAIN_GROUPS: readonly DomainGroup[] = [
+  { id: "ai", label: "AI · 에이전트", dotClass: "bg-chart-1", domains: ["agent-cli", "agent", "llm"] },
+  { id: "app", label: "앱 · 데이터 · 검색", dotClass: "bg-chart-2", domains: ["frontend", "backend", "was", "db", "vector-db", "search"] },
+  { id: "ops", label: "OS · 도구 · 보안", dotClass: "bg-chart-3", domains: ["os", "vcs", "editor", "font", "security", "shell"] },
+];
+
 const DOMAIN_BY_ID: Record<string, Domain> = {
   // 에이전트 CLI (최상단 핵심 코딩 에이전트 CLI 7종)
   "codex-cli": "agent-cli",

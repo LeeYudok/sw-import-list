@@ -9,7 +9,7 @@ import { csvCell, toCsv } from "../src/web/lib/csv";
 import { catalogTag } from "../src/web/lib/tag";
 import { BRAND_BY_ID, catalogIcon, licenseCaution, usedBrandSlugs } from "../src/web/lib/brand";
 import { BRAND_ICONS } from "../src/web/lib/brand-icons.gen";
-import { catalogDomain, DOMAIN_ORDER, domainCounts, groupRowsByDomain } from "../src/web/lib/domain";
+import { catalogDomain, DOMAIN_GROUPS, DOMAIN_ORDER, domainCounts, groupRowsByDomain, PINNED_DOMAINS } from "../src/web/lib/domain";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
 import { nextSort, sortRows } from "../src/web/lib/sort";
 import { findView, joinInstallations, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
@@ -338,5 +338,10 @@ describe("영역별 분류·그룹핑", () => {
     const grouped = groupRowsByDomain(rows, (r) => view.facets(r).domain);
     expect(grouped.map((g) => g.id)).toEqual([...DOMAIN_ORDER]);
     expect(grouped.reduce((sum, g) => sum + g.rows.length, 0)).toBe(rows.length);
+
+    const inPopup = DOMAIN_GROUPS.flatMap((g) => g.domains);
+    expect(inPopup.length).toBe(DOMAIN_ORDER.length);
+    expect(new Set(inPopup)).toEqual(new Set(DOMAIN_ORDER));
+    expect(PINNED_DOMAINS.every((d) => DOMAIN_ORDER.includes(d))).toBe(true);
   });
 });
