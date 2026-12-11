@@ -80,7 +80,7 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 138, windows: 78, macos: 26, linux: 31, history: 167 });
+    expect(counts).toMatchObject({ matrix: 138, windows: 78, macos: 26, linux: 31, history: 170 });
     expect(counts.updates).toBe(43 + 22);
   });
 
