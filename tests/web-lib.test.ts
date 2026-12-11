@@ -170,6 +170,8 @@ describe("이름 옆 배지", () => {
     expect(catalogTag({ kind: "theme", ecosystem: "web", parent: "Hugo" }).text).toBe("Hugo 테마");
     expect(catalogTag({ kind: "app", ecosystem: "common" })).toMatchObject({ text: "앱", title: "앱" });
     expect(catalogTag({ kind: "cli", ecosystem: "rust" }).title).toBe("CLI (Rust)");
+    expect(catalogTag({ kind: "plugin", ecosystem: "common" })).toMatchObject({ text: "AI 플러그인", title: "AI 플러그인" });
+    expect(catalogTag({ kind: "plugin", ecosystem: "node" }).title).toBe("AI 플러그인 (Node.js)");
   });
 
   test("시드의 모든 항목에 배지가 붙는다", () => {
@@ -183,6 +185,7 @@ describe("이름 앞 로고", () => {
     expect(catalogIcon({ sw_id: "hextra", kind: "theme", ecosystem: "web", parent: "Hugo" })).toEqual({ brand: "hugo" });
     expect(catalogIcon({ sw_id: "pgx", kind: "library", ecosystem: "go", parent: "Go" })).toEqual({ brand: "go" });
     expect(catalogIcon({ sw_id: "eza", kind: "cli", ecosystem: "rust" })).toEqual({ kind: "cli" });
+    expect(catalogIcon({ sw_id: "superpowers", kind: "plugin", ecosystem: "common" })).toEqual({ kind: "plugin" });
   });
 
   test("쓰는 로고는 모두 생성 파일에 있고, 매핑은 실제 카탈로그 항목만 가리킨다", () => {

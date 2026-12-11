@@ -38,6 +38,7 @@ const KIND_COLORS: Record<string, { bg: string; fg: string }> = {
   os: { bg: "#059669", fg: "#FFFFFF" },
   font: { bg: "#B45309", fg: "#FFFFFF" },
   library: { bg: "#334155", fg: "#FFFFFF" },
+  plugin: { bg: "var(--chart-4)", fg: "var(--primary-foreground)" },
 };
 
 /** ecosystem → purl type. 패키지 저장소가 따로 없는 생태계는 뺀다. */
@@ -50,7 +51,7 @@ export const PURL_TYPE: Record<string, string> = {
 };
 
 /** 상위 제품에 붙어야 쓸 수 있는 형태. 배지에 상위 제품 이름을 쓴다. */
-const HOSTED_KINDS = new Set(["extension", "theme"]);
+const HOSTED_KINDS = new Set(["extension", "theme", "plugin"]);
 
 export function catalogTag(c: Pick<CatalogRow, "kind" | "ecosystem"> & { parent?: string | null }): Tag {
   const kind = labelOf(KIND_LABEL, c.kind);
