@@ -25,6 +25,7 @@ export const KIND_LABEL: Record<string, string> = {
   service: "서비스",
   runtime: "런타임",
   extension: "확장",
+  plugin: "AI 플러그인",
   theme: "테마",
   font: "폰트",
   os: "OS",

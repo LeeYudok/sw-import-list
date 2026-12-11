@@ -63,7 +63,7 @@ export function catalogIcon(c: Pick<CatalogRow, "sw_id" | "kind" | "ecosystem"> 
   const own = BRAND_BY_ID[c.sw_id];
   if (own) return { brand: own };
   const parent = c.parent ? BRAND_BY_PARENT[c.parent] : undefined;
-  if (parent && (c.kind === "extension" || c.kind === "theme")) return { brand: parent };
+  if (parent && (c.kind === "extension" || c.kind === "theme" || c.kind === "plugin")) return { brand: parent };
   const lang = c.kind === "library" ? BRAND_BY_ECOSYSTEM[c.ecosystem] : undefined;
   if (lang) return { brand: lang };
   return { kind: c.kind };
