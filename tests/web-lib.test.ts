@@ -82,8 +82,8 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 139, windows: 78, macos: 44, linux: 32, history: 212 });
-    expect(counts.updates).toBe(57 + 24);
+    expect(counts).toMatchObject({ matrix: 142, windows: 78, macos: 46, linux: 32, history: 220 });
+    expect(counts.updates).toBe(59 + 24);
   });
 
   test("매트릭스는 OS 별 설치 기록을 붙인다", () => {
@@ -230,8 +230,15 @@ describe("영역별 분류·그룹핑", () => {
     expect([of("go"), of("rust"), of("node.js"), of("python")]).toEqual(["backend", "backend", "backend", "backend"]);
     expect([of("nginx"), of("apache-tomcat-9")]).toEqual(["was", "was"]);
     expect([of("mcp-go-sdk"), of("playwright-mcp"), of("superpowers"), of("librechat")]).toEqual(["agent", "agent", "agent", "agent"]);
-    expect([of("sglang"), of("vllm"), of("llama.cpp")]).toEqual(["llm", "llm", "llm"]);
-    expect([of("postgresql"), of("oracle-database-free"), of("milvus"), of("pgx"), of("minio")]).toEqual(["db", "db", "db", "db", "db"]);
+    expect([of("sglang"), of("vllm"), of("llama.cpp"), of("ollama")]).toEqual(["llm", "llm", "llm", "llm"]);
+    expect([of("postgresql"), of("oracle-database-free"), of("milvus"), of("pgx"), of("minio"), of("redis")]).toEqual([
+      "db",
+      "db",
+      "db",
+      "db",
+      "db",
+      "db",
+    ]);
     expect([of("rocky-linux-9"), of("ubuntu"), of("podman"), of("windows-subsystem-for-linux"), of("lima"), of("utm")]).toEqual([
       "os",
       "os",
@@ -266,7 +273,8 @@ describe("영역별 분류·그룹핑", () => {
       "security",
       "security",
     ]);
-    expect([of("fd"), of("ripgrep"), of("eza"), of("starship"), of("tailscale")]).toEqual([
+    expect([of("fd"), of("ripgrep"), of("eza"), of("starship"), of("tailscale"), of("jq")]).toEqual([
+      "shell",
       "shell",
       "shell",
       "shell",
@@ -274,8 +282,18 @@ describe("영역별 분류·그룹핑", () => {
       "shell",
     ]);
 
-    expect(licenseCaution(byId.get("claude-code")!)).toContain("라이선스");
-    expect(licenseCaution(byId.get("antigravity-cli")!)).toContain("라이선스");
+    for (const id of [
+      "claude-code",
+      "antigravity-cli",
+      "redis",
+      "oracle-database-free",
+      "sublime-text",
+      "visual-studio-build-tools-2022",
+      "warp",
+      "tailscale",
+    ]) {
+      expect(licenseCaution(byId.get(id)!)).toContain("라이선스");
+    }
     expect(licenseCaution(byId.get("codex-cli")!)).toBeNull();
     expect(licenseCaution(byId.get("minio")!)).toBeNull();
   });
@@ -284,12 +302,13 @@ describe("영역별 분류·그룹핑", () => {
     const counts = domainCounts(ledger.catalog, catalogDomain);
     expect(counts["agent-cli"]).toBe(7);
     expect(counts.was).toBe(2);
-    expect(counts.llm).toBe(3);
+    expect(counts.llm).toBe(4);
+    expect(counts.db).toBe(34);
     expect(counts.os).toBe(6);
     expect(counts.vcs).toBe(8);
     expect(counts.editor).toBe(9);
     expect(counts.security).toBe(5);
-    expect(counts.shell).toBe(9);
+    expect(counts.shell).toBe(10);
     const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
     expect(total).toBe(ledger.catalog.length);
     for (const d of DOMAIN_ORDER) expect(counts[d]).toBeGreaterThan(0);
@@ -298,7 +317,7 @@ describe("영역별 분류·그룹핑", () => {
     const rows = view.rows(ledger);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent-cli" }).length).toBe(7);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "was" }).length).toBe(2);
-    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "llm" }).length).toBe(3);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "llm" }).length).toBe(4);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "vcs" }).length).toBe(8);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "security" }).length).toBe(5);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "os" }).length).toBe(6);
