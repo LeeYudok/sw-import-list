@@ -168,3 +168,21 @@
 {"ts":"2026-12-11T20:32:00+09:00","action":"update","id":"catalog:sw-import-list","name":"sw-import-list","from_ver":"자체 제작 (0.0.1)","to_ver":"0.1.0","note":"v0.1.0 태그 릴리스 반영"}
 {"ts":"2026-12-11T20:32:00+09:00","action":"update","id":"local:macos:sw-import-list","name":"sw-import-list","from_ver":"0.0.1","to_ver":"0.1.0","note":"로컬 0.1.0 빌드 반영"}
 {"ts":"2026-12-11T20:32:00+09:00","action":"update","id":"airgap:windows:sw-import-list","name":"sw-import-list","from_ver":"main+09c900b","to_ver":"0.1.0","note":"오프라인 0.1.0 빌드 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:dok3orchestrator","name":"dok3orchestrator","from_ver":"자체 제작","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:skills","name":"skills (LeeYudok)","from_ver":"main+26e573f","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:dotfiles","name":"dotfiles (LeeYudok)","from_ver":"main+d7bfa56","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:doksam-ui","name":"doksam-ui","from_ver":"main+6a276d3","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:dok3search","name":"dok3search","from_ver":"main+84ae291","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:llmgw","name":"llmgw","from_ver":"main+cc4d39b","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:dok3search-design","name":"dok3search-design","from_ver":"main+13f5be7","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:doksam-ember","name":"doksam-ember","from_ver":"main+946b0c0","to_ver":"v0.4.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"catalog:agy-fast","name":"agy-fast","from_ver":"main+190a352","to_ver":"v0.3.5","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:skills","name":"skills (LeeYudok)","from_ver":"main+26e573f","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:dotfiles","name":"dotfiles (LeeYudok)","from_ver":"main+d7bfa56","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:dok3orchestrator","name":"dok3orchestrator","from_ver":"main+b827825","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:doksam-ui","name":"doksam-ui","from_ver":"main+6a276d3","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:dok3search","name":"dok3search","from_ver":"main+84ae291","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:llmgw","name":"llmgw","from_ver":"main+cc4d39b","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:dok3search-design","name":"dok3search-design","from_ver":"main+13f5be7","to_ver":"v0.1.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:doksam-ember","name":"doksam-ember","from_ver":"main+946b0c0","to_ver":"v0.4.0","note":"Git 태그 버전 반영"}
+{"ts":"2026-12-11T21:35:00+09:00","action":"update","id":"airgap:windows:agy-fast","name":"agy-fast","from_ver":"main+190a352","to_ver":"v0.3.5","note":"Git 태그 버전 반영"}
