@@ -1,9 +1,32 @@
-// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·LLM 추론·DB·OS·인프라·도구)으로 나눈다.
+// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·LLM 추론·DB·OS·형상관리·에디터·터미널·보안·진단·시스템·셸)으로 나눈다.
 import type { CatalogRow } from "../../shared/types";
 
-export type Domain = "agent-cli" | "frontend" | "backend" | "agent" | "llm" | "db" | "os" | "infra";
+export type Domain =
+  | "agent-cli"
+  | "frontend"
+  | "backend"
+  | "agent"
+  | "llm"
+  | "db"
+  | "os"
+  | "vcs"
+  | "editor"
+  | "security"
+  | "shell";
 
-export const DOMAIN_ORDER: readonly Domain[] = ["agent-cli", "frontend", "backend", "agent", "llm", "db", "os", "infra"];
+export const DOMAIN_ORDER: readonly Domain[] = [
+  "agent-cli",
+  "frontend",
+  "backend",
+  "agent",
+  "llm",
+  "db",
+  "os",
+  "vcs",
+  "editor",
+  "security",
+  "shell",
+];
 
 export const DOMAIN_LABEL: Record<Domain, string> = {
   "agent-cli": "에이전트 CLI",
@@ -13,7 +36,10 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   llm: "LLM 추론",
   db: "DB",
   os: "OS",
-  infra: "인프라·도구",
+  vcs: "형상관리",
+  editor: "에디터·터미널",
+  security: "보안·진단",
+  shell: "시스템·셸",
 };
 
 const DOMAIN_BY_ID: Record<string, Domain> = {
@@ -41,9 +67,7 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   nginx: "backend",
   "apache-tomcat-9": "backend",
   verdaccio: "backend",
-  govulncheck: "backend",
   goimports: "backend",
-  gosec: "backend",
   gocognit: "backend",
   gopls: "backend",
   bubbletea: "backend",
@@ -62,6 +86,23 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   "rocky-linux-9": "os",
   ubuntu: "os",
   podman: "os",
+
+  // 형상관리 CLI
+  git: "vcs",
+  "git-for-windows": "vcs",
+  "github-cli": "vcs",
+  "gitlab-cli": "vcs",
+
+  // 터미널 앱
+  cmux: "editor",
+  warp: "editor",
+
+  // 보안·진단
+  trivy: "security",
+  nmap: "security",
+  rea: "security",
+  govulncheck: "security",
+  gosec: "security",
 };
 
 const DOMAIN_BY_CATEGORY: Record<string, Domain> = {
@@ -72,12 +113,12 @@ const DOMAIN_BY_CATEGORY: Record<string, Domain> = {
   MCP: "agent",
   데이터: "db",
   가상화: "os",
-  도구: "infra",
-  에디터: "infra",
-  인프라: "infra",
-  형상관리: "infra",
-  자동화: "infra",
-  폰트: "infra",
+  형상관리: "vcs",
+  에디터: "editor",
+  폰트: "editor",
+  도구: "shell",
+  인프라: "shell",
+  자동화: "shell",
 };
 
 export function catalogDomain(c: Pick<CatalogRow, "sw_id" | "category" | "kind">): Domain {
@@ -87,7 +128,7 @@ export function catalogDomain(c: Pick<CatalogRow, "sw_id" | "category" | "kind">
   if (byCat) return byCat;
   if (c.kind === "os") return "os";
   if (c.kind === "plugin") return "agent";
-  return "infra";
+  return "shell";
 }
 
 export interface RowGroup<T> {
@@ -97,7 +138,19 @@ export interface RowGroup<T> {
 }
 
 export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): RowGroup<T>[] {
-  const buckets: Record<Domain, T[]> = { "agent-cli": [], frontend: [], backend: [], agent: [], llm: [], db: [], os: [], infra: [] };
+  const buckets: Record<Domain, T[]> = {
+    "agent-cli": [],
+    frontend: [],
+    backend: [],
+    agent: [],
+    llm: [],
+    db: [],
+    os: [],
+    vcs: [],
+    editor: [],
+    security: [],
+    shell: [],
+  };
   for (const row of rows) {
     const d = domainOf(row);
     if (d) buckets[d].push(row);
@@ -110,7 +163,19 @@ export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => D
 }
 
 export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): Record<Domain, number> {
-  const counts: Record<Domain, number> = { "agent-cli": 0, frontend: 0, backend: 0, agent: 0, llm: 0, db: 0, os: 0, infra: 0 };
+  const counts: Record<Domain, number> = {
+    "agent-cli": 0,
+    frontend: 0,
+    backend: 0,
+    agent: 0,
+    llm: 0,
+    db: 0,
+    os: 0,
+    vcs: 0,
+    editor: 0,
+    security: 0,
+    shell: 0,
+  };
   for (const row of rows) {
     const d = domainOf(row);
     if (d) counts[d] += 1;
