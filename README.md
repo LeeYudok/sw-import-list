@@ -14,8 +14,8 @@
 ## 실행
 
 ```bash
-./sw-0.0.1-darwin-arm64          # 브라우저가 http://127.0.0.1:18790/ 으로 열린다
-./sw-0.0.1-darwin-arm64 --help
+./sw-0.1.0-darwin-arm64          # 브라우저가 http://127.0.0.1:18790/ 으로 열린다
+./sw-0.1.0-darwin-arm64 --help
 ```
 
 | 명령 | 하는 일 |
