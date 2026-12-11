@@ -82,8 +82,8 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 142, windows: 78, macos: 46, linux: 32, history: 220 });
-    expect(counts.updates).toBe(59 + 24);
+    expect(counts).toMatchObject({ matrix: 144, windows: 78, macos: 48, linux: 32, history: 224 });
+    expect(counts.updates).toBe(61 + 24);
   });
 
   test("매트릭스는 OS 별 설치 기록을 붙인다", () => {
@@ -264,8 +264,7 @@ describe("영역별 분류·그룹핑", () => {
       "vcs",
       "vcs",
     ]);
-    expect([of("visual-studio-code"), of("vim"), of("sublime-text"), of("orca"), of("cmux"), of("warp"), of("jetbrainslxgwnerdmono")]).toEqual([
-      "editor",
+    expect([of("visual-studio-code"), of("vim"), of("sublime-text"), of("orca"), of("cmux"), of("warp")]).toEqual([
       "editor",
       "editor",
       "editor",
@@ -273,6 +272,7 @@ describe("영역별 분류·그룹핑", () => {
       "editor",
       "editor",
     ]);
+    expect([of("jetbrainslxgwnerdmono"), of("jetbrains-mono-nerd-font"), of("d2coding")]).toEqual(["font", "font", "font"]);
     expect([of("trivy"), of("nmap"), of("rea"), of("govulncheck"), of("gosec")]).toEqual([
       "security",
       "security",
@@ -305,7 +305,7 @@ describe("영역별 분류·그룹핑", () => {
     expect(licenseCaution(byId.get("minio")!)).toBeNull();
   });
 
-  test("시드 전원이 14개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
+  test("시드 전원이 15개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
     const counts = domainCounts(ledger.catalog, catalogDomain);
     expect(counts["agent-cli"]).toBe(7);
     expect(counts.was).toBe(2);
@@ -315,7 +315,8 @@ describe("영역별 분류·그룹핑", () => {
     expect(counts.search).toBe(5);
     expect(counts.os).toBe(6);
     expect(counts.vcs).toBe(8);
-    expect(counts.editor).toBe(9);
+    expect(counts.editor).toBe(8);
+    expect(counts.font).toBe(3);
     expect(counts.security).toBe(5);
     expect(counts.shell).toBe(10);
     const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
@@ -329,6 +330,7 @@ describe("영역별 분류·그룹핑", () => {
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "llm" }).length).toBe(4);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "vector-db" }).length).toBe(4);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "search" }).length).toBe(5);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "font" }).length).toBe(3);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "vcs" }).length).toBe(8);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "security" }).length).toBe(5);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "os" }).length).toBe(6);
