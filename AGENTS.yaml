@@ -21,7 +21,7 @@ environments:
   local:
     toolchain: {bun: '1.4.2', react: '19.3.1', typescript: '7.0.2', tailwindcss: '4.3.5', shadcn_style: 'radix-nova'}
   prod:
-    host: '사용자 PC (macOS arm64, 폐쇄망 Windows x64)'
+    host: '사용자 PC (macOS arm64, 오프라인 Windows x64)'
     runtime: '단일 실행파일 dist/sw-<버전>-darwin-arm64 · dist/sw-<버전>.exe'
   ci: none
 

@@ -1,8 +1,8 @@
 {"ts":"2026-12-02T13:11:44+09:00","action":"init","id":"*","name":"inventory","from_ver":"","to_ver":"52 items","note":"단일 JSON 자산관리 DB 초기화 (2026-12-02 실조회 확정 52건)"}
-{"ts":"2026-12-02T14:01:41+09:00","action":"stage","id":"airgap:windows:playwright","name":"Playwright","from_ver":"1.65.0","to_ver":"1.65.2","note":"rocky9:~/workspace/2026-12-02/playwright 준비 완료 (Chromium 159.0.8154.6 r1255 포함)"}
-{"ts":"2026-12-02T14:01:41+09:00","action":"stage","id":"airgap:windows:playwright-mcp","name":"Playwright MCP","from_ver":"0.0.85","to_ver":"0.0.86","note":"rocky9:~/workspace/2026-12-02/playwright-mcp 준비 완료 (playwright 1.66.0-alpha-2026-11-18 포함)"}
-{"ts":"2026-12-02T14:01:53+09:00","action":"stage","id":"airgap:windows:oh-my-pi","name":"oh-my-pi","from_ver":"19.3.0","to_ver":"19.4.1","note":"rocky9:~/workspace/2026-12-02/oh-my-pi 준비 완료"}
-{"ts":"2026-12-02T14:08:12+09:00","action":"stage","id":"airgap:windows:git-for-windows","name":"Git for Windows","from_ver":"2.56.1.windows.1","to_ver":"2.56.1.windows.2","note":"rocky9:~/workspace/2026-12-02_1405/git 준비 완료 (OPENCODE_GIT_BASH_PATH 연동 포함)"}
+{"ts":"2026-12-02T14:01:41+09:00","action":"stage","id":"airgap:windows:playwright","name":"Playwright","from_ver":"1.65.0","to_ver":"1.65.2","note":"오프라인 패키지 준비 완료 (Chromium 159.0.8154.6 r1255 포함)"}
+{"ts":"2026-12-02T14:01:41+09:00","action":"stage","id":"airgap:windows:playwright-mcp","name":"Playwright MCP","from_ver":"0.0.85","to_ver":"0.0.86","note":"오프라인 패키지 준비 완료 (playwright 1.66.0-alpha-2026-11-18 포함)"}
+{"ts":"2026-12-02T14:01:53+09:00","action":"stage","id":"airgap:windows:oh-my-pi","name":"oh-my-pi","from_ver":"19.3.0","to_ver":"19.4.1","note":"오프라인 패키지 준비 완료"}
+{"ts":"2026-12-02T14:08:12+09:00","action":"stage","id":"airgap:windows:git-for-windows","name":"Git for Windows","from_ver":"2.56.1.windows.1","to_ver":"2.56.1.windows.2","note":"오프라인 패키지 준비 완료 (OPENCODE_GIT_BASH_PATH 연동 포함)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:bun","name":"Bun","from_ver":"","to_ver":"1.4.5","note":"자동 경로 스캔 등록 (macos)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:lima","name":"Lima","from_ver":"","to_ver":"2.3.0","note":"자동 경로 스캔 등록 (macos)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:starship","name":"Starship","from_ver":"","to_ver":"1.27.0","note":"자동 경로 스캔 등록 (macos)"}
@@ -10,7 +10,6 @@
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:tailscale","name":"Tailscale","from_ver":"","to_ver":"1.104.7","note":"자동 경로 스캔 등록 (macos)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:llama.cpp","name":"llama.cpp","from_ver":"","to_ver":"1.1.0","note":"자동 경로 스캔 등록 (macos)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:utm","name":"UTM","from_ver":"","to_ver":"5.0.9","note":"자동 경로 스캔 등록 (macos)"}
-{"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:macos:software-inventory","name":"software-inventory","from_ver":"","to_ver":"0.3.0","note":"자동 경로 스캔 등록 (macos)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:go","name":"Go","from_ver":"","to_ver":"1.27.4","note":"자동 경로 스캔 등록 (linux)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:podman","name":"Podman","from_ver":"","to_ver":"5.8.2","note":"자동 경로 스캔 등록 (linux)"}
 {"ts":"2026-12-02T14:16:35+09:00","action":"add","id":"local:linux:hugo","name":"Hugo","from_ver":"","to_ver":"0.170.1","note":"자동 경로 스캔 등록 (linux)"}
@@ -53,20 +52,20 @@
 {"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"catalog:aws-sdk-go-v2","name":"AWS SDK for Go v2 (S3)","from_ver":"","to_ver":"1.117.1","note":"공개 소프트웨어 카탈로그 등록"}
 {"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"catalog:langchaingo","name":"LangChainGo","from_ver":"","to_ver":"0.1.16","note":"공개 소프트웨어 카탈로그 등록"}
 {"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"catalog:bubbletea","name":"Bubble Tea","from_ver":"","to_ver":"2.2.0","note":"공개 소프트웨어 카탈로그 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:librechat","name":"LibreChat","from_ver":"","to_ver":"0.8.9","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:mongodb","name":"MongoDB","from_ver":"","to_ver":"8.0.20","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"airgap:linux:sglang","name":"SGLang","from_ver":"","to_ver":"0.5.23","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"airgap:linux:vllm","name":"vLLM","from_ver":"","to_ver":"0.34.0","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:trivy","name":"Trivy","from_ver":"","to_ver":"0.77.0","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"airgap:linux:trivy","name":"Trivy","from_ver":"","to_ver":"0.77.0","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:gitlab-cli","name":"GitLab CLI (glab)","from_ver":"","to_ver":"1.134.0","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:macos:uv","name":"uv","from_ver":"","to_ver":"0.13.12","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:aws-sdk-go-v2","name":"AWS SDK for Go v2 (S3)","from_ver":"","to_ver":"1.117.1","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:langchaingo","name":"LangChainGo","from_ver":"","to_ver":"0.1.15","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:bubbletea","name":"Bubble Tea","from_ver":"","to_ver":"1.3.11","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:postgresql","name":"PostgreSQL","from_ver":"","to_ver":"19.0","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:forgejo","name":"Forgejo","from_ver":"","to_ver":"17.0.2","note":"로컬·폐쇄망 설치 현황 등록"}
-{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:rocky-linux-9","name":"Rocky Linux 9","from_ver":"","to_ver":"9.8","note":"로컬·폐쇄망 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:librechat","name":"LibreChat","from_ver":"","to_ver":"0.8.9","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:mongodb","name":"MongoDB","from_ver":"","to_ver":"8.0.20","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"airgap:linux:sglang","name":"SGLang","from_ver":"","to_ver":"0.5.23","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"airgap:linux:vllm","name":"vLLM","from_ver":"","to_ver":"0.34.0","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:trivy","name":"Trivy","from_ver":"","to_ver":"0.77.0","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"airgap:linux:trivy","name":"Trivy","from_ver":"","to_ver":"0.77.0","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:gitlab-cli","name":"GitLab CLI (glab)","from_ver":"","to_ver":"1.134.0","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:macos:uv","name":"uv","from_ver":"","to_ver":"0.13.12","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:aws-sdk-go-v2","name":"AWS SDK for Go v2 (S3)","from_ver":"","to_ver":"1.117.1","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:langchaingo","name":"LangChainGo","from_ver":"","to_ver":"0.1.15","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:bubbletea","name":"Bubble Tea","from_ver":"","to_ver":"1.3.11","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:postgresql","name":"PostgreSQL","from_ver":"","to_ver":"19.0","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:forgejo","name":"Forgejo","from_ver":"","to_ver":"17.0.2","note":"로컬·오프라인 설치 현황 등록"}
+{"ts":"2026-12-07T17:38:10+09:00","action":"add","id":"local:linux:rocky-linux-9","name":"Rocky Linux 9","from_ver":"","to_ver":"9.8","note":"로컬·오프라인 설치 현황 등록"}
 {"ts":"2026-12-08T18:19:15+09:00","action":"add","id":"catalog:seaweedfs","name":"SeaweedFS","from_ver":"","to_ver":"4.57","note":"공개 소프트웨어 카탈로그 등록"}
 {"ts":"2026-12-08T18:19:15+09:00","action":"add","id":"catalog:gitea-mcp","name":"Gitea MCP Server","from_ver":"","to_ver":"1.13.0","note":"공개 소프트웨어 카탈로그 등록"}
 {"ts":"2026-12-08T18:19:15+09:00","action":"add","id":"catalog:forgejo-mcp","name":"Forgejo MCP Server","from_ver":"","to_ver":"3.7.1","note":"공개 소프트웨어 카탈로그 등록"}
@@ -96,45 +95,43 @@
 {"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"catalog:ecc","name":"ECC","from_ver":"","to_ver":"v2.2.3","note":"공개 소프트웨어 카탈로그 등록"}
 {"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"catalog:impeccable","name":"Impeccable","from_ver":"","to_ver":"ext-v1.5.0","note":"공개 소프트웨어 카탈로그 등록"}
 {"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"catalog:rea","name":"REA","from_ver":"","to_ver":"rea-agents-7.1.0","note":"공개 소프트웨어 카탈로그 등록"}
-{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:7-zip","name":"7-Zip","from_ver":"","to_ver":"26.06","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:linux:7-zip","name":"7-Zip","from_ver":"","to_ver":"26.06","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:superpowers","name":"Superpowers","from_ver":"","to_ver":"v7.0.2","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:ecc","name":"ECC","from_ver":"","to_ver":"v2.2.3","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:impeccable","name":"Impeccable","from_ver":"","to_ver":"ext-v1.5.0","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:rea","name":"REA","from_ver":"","to_ver":"rea-agents-7.1.0","note":"폐쇄망 반입 설치 등록"}
+{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:7-zip","name":"7-Zip","from_ver":"","to_ver":"26.06","note":"오프라인 설치 등록"}
+{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:linux:7-zip","name":"7-Zip","from_ver":"","to_ver":"26.06","note":"오프라인 설치 등록"}
+{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:superpowers","name":"Superpowers","from_ver":"","to_ver":"v7.0.2","note":"오프라인 설치 등록"}
+{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:ecc","name":"ECC","from_ver":"","to_ver":"v2.2.3","note":"오프라인 설치 등록"}
+{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:impeccable","name":"Impeccable","from_ver":"","to_ver":"ext-v1.5.0","note":"오프라인 설치 등록"}
+{"ts":"2026-12-10T11:30:06+09:00","action":"add","id":"airgap:windows:rea","name":"REA","from_ver":"","to_ver":"rea-agents-7.1.0","note":"오프라인 설치 등록"}
 {"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"*","name":"catalog","from_ver":"93 items","to_ver":"122 items","note":"공식 업스트림 최신 버전 대조 갱신"}
-{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:git-for-windows","name":"Git for Windows","from_ver":"2.56.1.windows.1","to_ver":"2.56.1.windows.2","note":"폐쇄망 설치 완료 반영"}
-{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:oh-my-pi","name":"oh-my-pi","from_ver":"19.3.0","to_ver":"19.4.1","note":"폐쇄망 설치 완료 반영"}
-{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:playwright","name":"Playwright","from_ver":"1.65.0","to_ver":"1.65.2","note":"폐쇄망 설치 완료 반영"}
-{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:playwright-mcp","name":"Playwright MCP","from_ver":"0.0.85","to_ver":"0.0.86","note":"폐쇄망 설치 완료 반영"}
-{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:pi","name":"Pi","from_ver":"1.7.0","to_ver":"1.9.0","note":"폐쇄망 설치 완료 반영"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:pi","name":"Pi","from_ver":"1.9.0","to_ver":"1.9.1","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:codex-cli","name":"OpenAI Codex CLI","from_ver":"0.172.0","to_ver":"0.177.0","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:oh-my-pi","name":"oh-my-pi","from_ver":"19.4.1","to_ver":"19.4.11","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:opencode","name":"OpenCode","from_ver":"1.19.6","to_ver":"2.5.1","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:orca","name":"Orca","from_ver":"1.4.272","to_ver":"1.4.304","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:linux:forgejo","name":"Forgejo","from_ver":"미설치","to_ver":"17.0.3","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:playwright","name":"Playwright","from_ver":"1.65.2","to_ver":"1.66.0","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:playwright-mcp","name":"Playwright MCP","from_ver":"0.0.86","to_ver":"0.0.87","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:kordoc","name":"kordoc","from_ver":"4.25.7","to_ver":"4.25.76","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:meilisearch","name":"Meilisearch","from_ver":"1.57.0","to_ver":"1.60.1","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:uv","name":"uv","from_ver":"미설치","to_ver":"0.13.14","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:github-cli","name":"GitHub CLI","from_ver":"미설치","to_ver":"2.107.0","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:claude-code","name":"Claude Code","from_ver":"미설치","to_ver":"2.1.341","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:visual-studio-code","name":"Visual Studio Code","from_ver":"1.146.0","to_ver":"1.150.0","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:hugo","name":"Hugo","from_ver":"0.170.1","to_ver":"0.172.0","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:powershell","name":"PowerShell","from_ver":"7.6.6","to_ver":"7.7.1","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:node.js","name":"Node.js","from_ver":"22.23.5","to_ver":"26.15.0","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:pnpm","name":"pnpm","from_ver":"미설치","to_ver":"12.28.0","note":"폐쇄망 반입 준비(staged) 등록"}
-{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:linux:vllm","name":"vLLM","from_ver":"0.34.0","to_ver":"0.35.0","note":"폐쇄망 반입 준비(staged) 등록"}
+{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:git-for-windows","name":"Git for Windows","from_ver":"2.56.1.windows.1","to_ver":"2.56.1.windows.2","note":"오프라인 설치 완료 반영"}
+{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:oh-my-pi","name":"oh-my-pi","from_ver":"19.3.0","to_ver":"19.4.1","note":"오프라인 설치 완료 반영"}
+{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:playwright","name":"Playwright","from_ver":"1.65.0","to_ver":"1.65.2","note":"오프라인 설치 완료 반영"}
+{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:playwright-mcp","name":"Playwright MCP","from_ver":"0.0.85","to_ver":"0.0.86","note":"오프라인 설치 완료 반영"}
+{"ts":"2026-12-11T08:54:51+09:00","action":"update","id":"airgap:windows:pi","name":"Pi","from_ver":"1.7.0","to_ver":"1.9.0","note":"오프라인 설치 완료 반영"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:pi","name":"Pi","from_ver":"1.9.0","to_ver":"1.9.1","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:codex-cli","name":"OpenAI Codex CLI","from_ver":"0.172.0","to_ver":"0.177.0","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:oh-my-pi","name":"oh-my-pi","from_ver":"19.4.1","to_ver":"19.4.11","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:opencode","name":"OpenCode","from_ver":"1.19.6","to_ver":"2.5.1","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:orca","name":"Orca","from_ver":"1.4.272","to_ver":"1.4.304","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:linux:forgejo","name":"Forgejo","from_ver":"미설치","to_ver":"17.0.3","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:playwright","name":"Playwright","from_ver":"1.65.2","to_ver":"1.66.0","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:playwright-mcp","name":"Playwright MCP","from_ver":"0.0.86","to_ver":"0.0.87","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:kordoc","name":"kordoc","from_ver":"4.25.7","to_ver":"4.25.76","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:meilisearch","name":"Meilisearch","from_ver":"1.57.0","to_ver":"1.60.1","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:uv","name":"uv","from_ver":"미설치","to_ver":"0.13.14","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:github-cli","name":"GitHub CLI","from_ver":"미설치","to_ver":"2.107.0","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:claude-code","name":"Claude Code","from_ver":"미설치","to_ver":"2.1.341","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:visual-studio-code","name":"Visual Studio Code","from_ver":"1.146.0","to_ver":"1.150.0","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:hugo","name":"Hugo","from_ver":"0.170.1","to_ver":"0.172.0","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:powershell","name":"PowerShell","from_ver":"7.6.6","to_ver":"7.7.1","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:node.js","name":"Node.js","from_ver":"22.23.5","to_ver":"26.15.0","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:windows:pnpm","name":"pnpm","from_ver":"미설치","to_ver":"12.28.0","note":"오프라인 준비(staged) 등록"}
+{"ts":"2026-12-11T09:10:53+09:00","action":"stage","id":"airgap:linux:vllm","name":"vLLM","from_ver":"0.34.0","to_ver":"0.35.0","note":"오프라인 준비(staged) 등록"}
 {"ts":"2026-12-11T11:16:02+09:00","action":"add","id":"catalog:hermes-agent","name":"Hermes Agent","from_ver":"","to_ver":"1.0.1","note":"공식 GitHub 릴리스 신규 등록"}
 {"ts":"2026-12-11T11:16:02+09:00","action":"add","id":"catalog:warp","name":"Warp","from_ver":"","to_ver":"0.2026.12.09.08.19.stable_01","note":"공식 배포 버전 신규 등록"}
 {"ts":"2026-12-11T11:16:02+09:00","action":"stage","id":"airgap:windows:hermes-agent","name":"Hermes Agent","from_ver":"미설치","to_ver":"1.0.1","note":"Windows x64 오프라인 반입 준비 등록"}
 {"ts":"2026-12-11T11:16:02+09:00","action":"stage","id":"airgap:windows:warp","name":"Warp","from_ver":"미설치","to_ver":"0.2026.12.09.08.19.stable_01","note":"Windows x64 오프라인 반입 준비 등록"}
 {"ts":"2026-12-11T11:16:02+09:00","action":"stage","id":"airgap:windows:python","name":"Python","from_ver":"미설치","to_ver":"3.14.11","note":"Windows x64 오프라인 반입 준비 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:sw-import-list","name":"sw-import-list","from_ver":"","to_ver":"자체 제작 (0.0.1)","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:narak-go","name":"narak-go","from_ver":"","to_ver":"0.1.0+cea85d2","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:eval-driven-pae","name":"eval-driven-pae","from_ver":"","to_ver":"자체 제작 (v4.0)","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:dok3orchestrator","name":"dok3orchestrator","from_ver":"","to_ver":"자체 제작","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:wr-gateway","name":"wr-gateway","from_ver":"","to_ver":"자체 제작","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:wr-console","name":"wr-console","from_ver":"","to_ver":"자체 제작","note":"자체 제작·공개 저장소 카탈로그 등록"}
@@ -149,33 +146,22 @@
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:astro-theme-doksam","name":"astro-theme-doksam","from_ver":"","to_ver":"v0.1.5","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:hugo-theme-doksam","name":"hugo-theme-doksam","from_ver":"","to_ver":"v0.1.4","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:doksam-ember","name":"doksam-ember","from_ver":"","to_ver":"main+946b0c0","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:ai-sdlc-skills","name":"ai-sdlc-skills","from_ver":"","to_ver":"main+06a4bff","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:finguard","name":"finguard","from_ver":"","to_ver":"v0.1.0","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:hwpx-skill","name":"hwpx-skill","from_ver":"","to_ver":"v1.18.0","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:agy-fast","name":"agy-fast","from_ver":"","to_ver":"main+190a352","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:edu-gachon2026-project","name":"edu-gachon2026-project","from_ver":"","to_ver":"main+c379248","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:works","name":"works","from_ver":"","to_ver":"v0.2.28","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:macos:sw-import-list","name":"sw-import-list","from_ver":"","to_ver":"0.0.1","note":"로컬 설치 현황 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:linux:narak-go","name":"narak-go","from_ver":"","to_ver":"dev","note":"로컬 설치 현황 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:linux:eval-driven-pae","name":"eval-driven-pae","from_ver":"","to_ver":"4.0","note":"로컬 설치 현황 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:linux:dok3orchestrator","name":"dok3orchestrator","from_ver":"","to_ver":"dev","note":"로컬 설치 현황 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:linux:wr-pm-maker","name":"wr-pm-maker","from_ver":"","to_ver":"dev","note":"로컬 설치 현황 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:narak-go","name":"narak-go","from_ver":"","to_ver":"main+072ac5d","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:skills","name":"skills (LeeYudok)","from_ver":"","to_ver":"main+26e573f","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:agents-scaffold","name":"agents-scaffold","from_ver":"","to_ver":"v0.2.0","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dotfiles","name":"dotfiles (LeeYudok)","from_ver":"","to_ver":"main+d7bfa56","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dok3orchestrator","name":"dok3orchestrator","from_ver":"","to_ver":"main+b827825","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:doksam-ui","name":"doksam-ui","from_ver":"","to_ver":"main+6a276d3","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dok3search","name":"dok3search","from_ver":"","to_ver":"main+84ae291","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:llmgw","name":"llmgw","from_ver":"","to_ver":"main+cc4d39b","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:sw-import-list","name":"sw-import-list","from_ver":"","to_ver":"main+09c900b","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dok3search-design","name":"dok3search-design","from_ver":"","to_ver":"main+13f5be7","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:astro-theme-doksam","name":"astro-theme-doksam","from_ver":"","to_ver":"v0.1.5","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:hugo-theme-doksam","name":"hugo-theme-doksam","from_ver":"","to_ver":"v0.1.4","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:doksam-ember","name":"doksam-ember","from_ver":"","to_ver":"main+946b0c0","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:ai-sdlc-skills","name":"ai-sdlc-skills","from_ver":"","to_ver":"main+06a4bff","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:finguard","name":"finguard","from_ver":"","to_ver":"v0.1.0","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:hwpx-skill","name":"hwpx-skill","from_ver":"","to_ver":"v1.18.0","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:agy-fast","name":"agy-fast","from_ver":"","to_ver":"main+190a352","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:edu-gachon2026-project","name":"edu-gachon2026-project","from_ver":"","to_ver":"main+c379248","note":"폐쇄망 반입 설치 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:works","name":"works","from_ver":"","to_ver":"v0.2.28","note":"폐쇄망 반입 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:skills","name":"skills (LeeYudok)","from_ver":"","to_ver":"main+26e573f","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:agents-scaffold","name":"agents-scaffold","from_ver":"","to_ver":"v0.2.0","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dotfiles","name":"dotfiles (LeeYudok)","from_ver":"","to_ver":"main+d7bfa56","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dok3orchestrator","name":"dok3orchestrator","from_ver":"","to_ver":"main+b827825","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:doksam-ui","name":"doksam-ui","from_ver":"","to_ver":"main+6a276d3","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dok3search","name":"dok3search","from_ver":"","to_ver":"main+84ae291","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:llmgw","name":"llmgw","from_ver":"","to_ver":"main+cc4d39b","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:sw-import-list","name":"sw-import-list","from_ver":"","to_ver":"main+09c900b","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dok3search-design","name":"dok3search-design","from_ver":"","to_ver":"main+13f5be7","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:astro-theme-doksam","name":"astro-theme-doksam","from_ver":"","to_ver":"v0.1.5","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:hugo-theme-doksam","name":"hugo-theme-doksam","from_ver":"","to_ver":"v0.1.4","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:doksam-ember","name":"doksam-ember","from_ver":"","to_ver":"main+946b0c0","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:hwpx-skill","name":"hwpx-skill","from_ver":"","to_ver":"v1.18.0","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:agy-fast","name":"agy-fast","from_ver":"","to_ver":"main+190a352","note":"오프라인 설치 등록"}

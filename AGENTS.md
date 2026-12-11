@@ -31,7 +31,7 @@
 - 프리미티브는 `src/web/components/ui/` 에 ui.doksam.com 레지스트리로 설치하고 손으로 고치지 않는다. 바꿀 동작은 `src/web/components/` 에서 조합한다.
 - 색은 시맨틱 토큰(`bg-background`·`text-muted-foreground`·`text-success` 등)만 쓴다. 이모지 아이콘 금지, 아이콘은 Phosphor.
 - 프로필은 `profile-admin` 이다. 예외로 radius 만 사용자 지시로 4px 를 쓴다(`styles.css` 끝 블록, #8·#10·#12). 그 밖의 축(density 등)은 덮어쓰지 않는다.
-- 외부 CDN·폰트 URL 을 쓰지 않는다(폐쇄망). 폰트는 `src/web/assets/fonts/` 에 둔다.
+- 외부 CDN·폰트 URL 을 쓰지 않는다(오프라인). 폰트는 `src/web/assets/fonts/` 에 둔다.
 - 목록 로고는 Simple Icons(CC0) path 를 `src/web/lib/brand-icons.gen.ts` 에 내재화해 쓴다. 이 파일은 직접 고치지 않는다. 로고를 더하려면 `src/web/lib/brand.ts` 매핑을 고치고 `bun scripts/gen-brand-icons.ts` 를 돌린다. `simple-icons` 는 이 스크립트만 쓰는 개발 의존성이다.
 - README 이미지도 외부 URL 로 걸지 않는다. 배지는 `docs/badges/` 의 SVG 를 상대 경로로 부르고, 바꿀 때만 `bun scripts/fetch-readme-badges.ts` 로 다시 받는다.
 - 화면을 고친 뒤 `python3 ~/.claude/skills/dok3-doksam-ui/scripts/check_standards.py src/web` 로 위반 0건을 확인한다.

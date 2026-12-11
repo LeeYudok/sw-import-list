@@ -2,7 +2,7 @@
 import type { Os, Status, Zone } from "../../shared/types";
 
 export const OS_LABEL: Record<Os, string> = { windows: "Windows", macos: "macOS", linux: "Linux" };
-export const ZONE_LABEL: Record<Zone, string> = { airgap: "폐쇄망", local: "로컬" };
+export const ZONE_LABEL: Record<Zone, string> = { airgap: "오프라인", local: "로컬" };
 export const STATUS_LABEL: Record<Status, string> = {
   latest: "최신",
   update: "업데이트 필요",

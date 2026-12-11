@@ -7,7 +7,7 @@
 [![shadcn/ui](docs/badges/shadcn-ui.svg)](https://ui.shadcn.com/)
 [![SQLite](docs/badges/sqlite.svg)](https://www.sqlite.org/)
 
-소프트웨어 반입·설치 장부다. 폐쇄망(airgap) Windows 에 반입한 소프트웨어와 로컬 macOS·Linux 에 설치한 소프트웨어의 버전을 한곳에서 관리한다.
+소프트웨어 설치 장부다. 오프라인 Windows 와 로컬 macOS·Linux 에 설치한 소프트웨어의 버전을 한곳에서 관리한다.
 
 `sw` 는 설치 없이 바로 실행하는 단일 실행파일이다. 화면(React), 저장소(SQLite), 초기 데이터가 모두 한 파일에 들어 있다.
 
@@ -70,7 +70,6 @@ src/
     lib/brand.ts    목록 로고 매핑(제품 → 상위 제품 → 라이브러리 언어 → 형태)
     lib/brand-icons.gen.ts  내재화한 로고 path(Simple Icons, CC0). bun scripts/gen-brand-icons.ts 로 생성
 data/seed/          초기 데이터 JSONL — 실행파일에 내장된다
-legacy/             이전 판 산출물(정적 index.html, master.xlsx)
 scripts/            build.ts · commit-msg.sh · check-agents-yaml.sh
 tests/              bun test
 ```
@@ -89,10 +88,10 @@ tests/              bun test
 
 초기 데이터를 바꾸려면 앱에서 고친 뒤 `sw export --out data/seed` 로 JSONL 을 다시 쓰고 커밋한다. 테스트(`tests/db.test.ts`·`api.test.ts`·`web-lib.test.ts`)가 건수를 고정하므로 단언도 같이 고치고, 아래 현황 수치도 맞춘다.
 
-## 현황 (2026-12-05 초기 데이터)
+## 현황 (2026-12-11 초기 데이터)
 
-- 카탈로그 93종, 설치 기록 76건(폐쇄망 Windows 54, macOS 15, Linux 7), 변경 이력 37건
-- 상태: 최신 41, 업데이트 필요 28, 반입 준비 4, 자체 빌드 3
-- 카탈로그는 주요 서드파티 소프트웨어를 합집합으로 담는다(#14)
-- 최신 버전·배포일은 2026-12-02 에 공식 출처(GitHub 릴리스·npm·PyPI·Go 모듈 프록시·Maven Central·crates.io·공식 페이지)와 대조했다. 2026-12-05 에 더한 Go 개발 도구 6종(#35)은 Go 모듈 프록시 `@latest` 와 대조했다. 배포일은 출처의 UTC 날짜다. 버전 라인을 고정해 쓰는 것(Apache Tomcat 9, Azul Zulu JDK 8·11, Rocky Linux 9)은 그 라인의 최신을, nginx 는 Stable, Node.js 는 Active LTS 를 적는다
-- 제공 사이트는 공식 사이트, 없으면 소스 저장소(GitHub 등)다. 93종 가운데 90종에 있다. 자체 제작 3종(ragpipe·go-docmd·software-inventory)은 비어 있다(#27)
+- 카탈로그 138종, 설치 기록 135건(Windows 78, macOS 26, Linux 31), 변경 이력 167건
+- 상태: 최신 67, 업데이트 필요 43, 반입 준비 22, 자체 빌드 3
+- 카탈로그는 주요 서드파티 소프트웨어와 공개 생태계 도구를 담는다(#14)
+- 최신 버전·배포일은 공식 출처(GitHub 릴리스·npm·PyPI·Go 모듈 프록시·Maven Central·crates.io·공식 페이지)와 대조했다. 배포일은 출처의 UTC 날짜다. 버전 라인을 고정해 쓰는 것(Apache Tomcat 9, Azul Zulu JDK 8·11, Rocky Linux 9)은 그 라인의 최신을, nginx 는 Stable, Node.js 는 Active LTS 를 적는다
+- 제공 사이트는 공식 사이트, 없으면 소스 저장소(GitHub 등)다. 자체 제작 일부 항목은 비어 있다(#27)
