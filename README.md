@@ -14,8 +14,8 @@
 ## 실행
 
 ```bash
-./sw-0.1.0-darwin-arm64          # 브라우저가 http://127.0.0.1:18790/ 으로 열린다
-./sw-0.1.0-darwin-arm64 --help
+./sw-0.2.0-darwin-arm64          # 브라우저가 http://127.0.0.1:18790/ 으로 열린다
+./sw-0.2.0-darwin-arm64 --help
 ```
 
 | 명령 | 하는 일 |
@@ -88,10 +88,10 @@ tests/              bun test
 
 초기 데이터를 바꾸려면 앱에서 고친 뒤 `sw export --out data/seed` 로 JSONL 을 다시 쓰고 커밋한다. 테스트(`tests/db.test.ts`·`api.test.ts`·`web-lib.test.ts`)가 건수를 고정하므로 단언도 같이 고치고, 아래 현황 수치도 맞춘다.
 
-## 현황 (2026-12-11 초기 데이터)
+## 현황 (2026-12-12 초기 데이터)
 
-- 카탈로그 139종, 설치 기록 154건(Windows 78, macOS 44, Linux 32), 변경 이력 212건
-- 상태: 최신 70, 업데이트 필요 57, 반입 준비 24, 자체 빌드 3
+- 카탈로그 142종, 설치 기록 156건(Windows 78, macOS 46, Linux 32), 변경 이력 220건
+- 상태: 최신 70, 업데이트 필요 59, 반입 준비 24, 자체 빌드 3
 - 카탈로그는 주요 서드파티 소프트웨어와 공개 생태계 도구를 담는다(#14)
 - 최신 버전·배포일은 공식 출처(GitHub 릴리스·npm·PyPI·Go 모듈 프록시·Maven Central·crates.io·공식 페이지)와 대조했다. 배포일은 출처의 UTC 날짜다. 버전 라인을 고정해 쓰는 것(Apache Tomcat 9, Azul Zulu JDK 8·11, Rocky Linux 9)은 그 라인의 최신을, nginx 는 Stable, Node.js 는 Active LTS 를 적는다
 - 제공 사이트는 공식 사이트, 없으면 소스 저장소(GitHub 등)다. 자체 제작 일부 항목은 비어 있다(#27)

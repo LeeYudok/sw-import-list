@@ -86,6 +86,7 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   sglang: "llm",
   vllm: "llm",
   "llama.cpp": "llm",
+  ollama: "llm",
 
   // OS·컨테이너 런타임
   "rocky-linux-9": "os",
