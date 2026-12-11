@@ -4,7 +4,7 @@ import type { Database } from "bun:sqlite";
 import type { CatalogRow } from "../../shared/types";
 
 const COLUMNS =
-  "sw_id, name, category, kind, ecosystem, parent, purpose, source_url, homepage_url, latest_ver, latest_date, checked_at";
+  "sw_id, name, category, kind, ecosystem, parent, purpose, source_url, homepage_url, latest_ver, latest_date, checked_at, os_support, caution";
 
 export function listCatalog(db: Database): CatalogRow[] {
   return db.query<CatalogRow, []>(`SELECT ${COLUMNS} FROM catalog ORDER BY rowid`).all();
@@ -16,7 +16,7 @@ export function getCatalog(db: Database, swId: string): CatalogRow | null {
 
 export function insertCatalog(db: Database, row: CatalogRow): void {
   db.query(
-    `INSERT INTO catalog (${COLUMNS}) VALUES ($sw_id, $name, $category, $kind, $ecosystem, $parent, $purpose, $source_url, $homepage_url, $latest_ver, $latest_date, $checked_at)`,
+    `INSERT INTO catalog (${COLUMNS}) VALUES ($sw_id, $name, $category, $kind, $ecosystem, $parent, $purpose, $source_url, $homepage_url, $latest_ver, $latest_date, $checked_at, $os_support, $caution)`,
   ).run(row as never);
 }
 
@@ -25,7 +25,7 @@ export function updateCatalog(db: Database, row: CatalogRow): boolean {
     .query(
       `UPDATE catalog SET name = $name, category = $category, kind = $kind, ecosystem = $ecosystem,
          parent = $parent, purpose = $purpose, source_url = $source_url, homepage_url = $homepage_url, latest_ver = $latest_ver,
-         latest_date = $latest_date, checked_at = $checked_at
+         latest_date = $latest_date, checked_at = $checked_at, os_support = $os_support, caution = $caution
        WHERE sw_id = $sw_id`,
     )
     .run(row as never);

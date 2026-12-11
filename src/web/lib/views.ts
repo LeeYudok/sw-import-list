@@ -3,6 +3,7 @@ import type { CatalogRow, EventRow, InstallationRow, Ledger, Os, Status } from "
 import { ACTION_LABEL, ECOSYSTEM_LABEL, KIND_LABEL, labelOf, OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "./labels";
 import { catalogIcon, type RowIconSpec } from "./brand";
 import { catalogTag, type Tag } from "./tag";
+import { formatOsSupport } from "./os-support";
 import { catalogTarget, registeredLookup } from "./registered";
 
 /** 열 프리셋. 숫자가 작을수록 기본으로 보인다. */
@@ -109,6 +110,8 @@ const catalogSearch = (c: CatalogRow) =>
     c.parent ?? "",
     c.purpose,
     c.latest_ver,
+    formatOsSupport(c.os_support),
+    c.caution ?? "",
   ].join(" ");
 
 function osColumn(os: Os): Column<MatrixRow> {
@@ -133,6 +136,7 @@ const matrixView: ViewDef<MatrixRow> = {
     { key: "latest_ver", label: "Latest", level: 1, value: (r) => r.latest_ver, mono: true },
     // 반입 준비 버전은 아직 카탈로그에 두지 않는다. 설치 탭의 반입버전 열을 본다.
     { key: "staged_ver", label: "Staged", level: 1, value: () => "-", mono: true },
+    { key: "os_support", label: "지원 OS", level: 1, value: (r) => formatOsSupport(r.os_support) },
     { key: "category", label: "Category", level: 1, value: (r) => r.category },
     { key: "purpose", label: "Purpose", level: 1, value: (r) => r.purpose },
     { key: "registered", label: "Registered", level: 1, value: (r) => r.registered, mono: true },
@@ -146,6 +150,7 @@ const matrixView: ViewDef<MatrixRow> = {
     { key: "checked_at", label: "Checked", level: 3, value: (r) => r.checked_at, mono: true },
     { key: "homepage_url", label: "Homepage", level: 3, value: (r) => r.homepage_url ?? "", link: (r) => r.homepage_url },
     { key: "source_url", label: "Source", level: 3, value: (r) => r.source_url, link: (r) => r.source_url },
+    { key: "caution", label: "주의", level: 3, value: (r) => r.caution ?? "" },
   ],
   facets: (r) =>
     catalogFacets(

@@ -12,6 +12,7 @@ import { BRAND_ICONS } from "../src/web/lib/brand-icons.gen";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
 import { nextSort, sortRows } from "../src/web/lib/sort";
 import { findView, joinInstallations, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
+import { formatOsSupport } from "../src/web/lib/os-support";
 import { registeredLookup } from "../src/web/lib/registered";
 
 const ledger: Ledger = { version: "t", ...embeddedSeed() };
@@ -80,8 +81,8 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 139, windows: 79, macos: 27, linux: 32, history: 192 });
-    expect(counts.updates).toBe(44 + 24);
+    expect(counts).toMatchObject({ matrix: 139, windows: 79, macos: 44, linux: 32, history: 209 });
+    expect(counts.updates).toBe(57 + 24);
   });
 
   test("매트릭스는 OS 별 설치 기록을 붙인다", () => {
@@ -186,6 +187,18 @@ describe("이름 앞 로고", () => {
     expect(catalogIcon({ sw_id: "pgx", kind: "library", ecosystem: "go", parent: "Go" })).toEqual({ brand: "go" });
     expect(catalogIcon({ sw_id: "eza", kind: "cli", ecosystem: "rust" })).toEqual({ kind: "cli" });
     expect(catalogIcon({ sw_id: "superpowers", kind: "plugin", ecosystem: "common" })).toEqual({ kind: "plugin" });
+    expect(catalogIcon({ sw_id: "minio", kind: "service", ecosystem: "go", caution: "아카이브" })).toEqual({
+      kind: "service",
+      danger: true,
+      title: "아카이브",
+    });
+  });
+
+  test("지원 OS 표기 포맷", () => {
+    expect(formatOsSupport("windows,macos,linux")).toBe("Win · Mac · Linux");
+    expect(formatOsSupport("windows,macos?,linux")).toBe("Win · Mac△ · Linux");
+    expect(formatOsSupport("macos")).toBe("Mac");
+    expect(formatOsSupport(null)).toBe("");
   });
 
   test("쓰는 로고는 모두 생성 파일에 있고, 매핑은 실제 카탈로그 항목만 가리킨다", () => {
