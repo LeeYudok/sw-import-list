@@ -1,4 +1,4 @@
-// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·벡터 DB·검색엔진·OS·형상관리·에디터·터미널·보안·진단·시스템·셸)으로 나눈다.
+// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·벡터 DB·검색엔진·OS·형상관리·에디터·터미널·폰트·보안·진단·시스템·셸)으로 나눈다.
 import type { CatalogRow } from "../../shared/types";
 
 export type Domain =
@@ -14,6 +14,7 @@ export type Domain =
   | "os"
   | "vcs"
   | "editor"
+  | "font"
   | "security"
   | "shell";
 
@@ -30,6 +31,7 @@ export const DOMAIN_ORDER: readonly Domain[] = [
   "os",
   "vcs",
   "editor",
+  "font",
   "security",
   "shell",
 ];
@@ -47,6 +49,7 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   os: "OS",
   vcs: "형상관리",
   editor: "에디터·터미널",
+  font: "폰트",
   security: "보안·진단",
   shell: "시스템·셸",
 };
@@ -140,7 +143,7 @@ const DOMAIN_BY_CATEGORY: Record<string, Domain> = {
   가상화: "os",
   형상관리: "vcs",
   에디터: "editor",
-  폰트: "editor",
+  폰트: "font",
   도구: "shell",
   인프라: "shell",
   자동화: "shell",
@@ -152,6 +155,7 @@ export function catalogDomain(c: Pick<CatalogRow, "sw_id" | "category" | "kind">
   const byCat = DOMAIN_BY_CATEGORY[c.category];
   if (byCat) return byCat;
   if (c.kind === "os") return "os";
+  if (c.kind === "font") return "font";
   if (c.kind === "plugin") return "agent";
   return "shell";
 }
@@ -176,6 +180,7 @@ export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => D
     os: [],
     vcs: [],
     editor: [],
+    font: [],
     security: [],
     shell: [],
   };
@@ -204,6 +209,7 @@ export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain
     os: 0,
     vcs: 0,
     editor: 0,
+    font: 0,
     security: 0,
     shell: 0,
   };

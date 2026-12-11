@@ -218,3 +218,7 @@
 {"ts":"2026-12-12T02:15:00+09:00","action":"update","id":"catalog:sw-import-list","name":"sw-import-list","from_ver":"0.1.0","to_ver":"0.2.0","note":"v0.2.0 태그 릴리스 반영"}
 {"ts":"2026-12-12T02:15:00+09:00","action":"update","id":"local:macos:sw-import-list","name":"sw-import-list","from_ver":"0.1.0","to_ver":"0.2.0","note":"로컬 0.2.0 빌드 반영"}
 {"ts":"2026-12-12T02:15:00+09:00","action":"update","id":"airgap:windows:sw-import-list","name":"sw-import-list","from_ver":"0.1.0","to_ver":"0.2.0","note":"오프라인 0.2.0 빌드 반영"}
+{"ts":"2026-12-12T02:29:00+09:00","action":"add","id":"catalog:jetbrains-mono-nerd-font","name":"JetBrainsMono Nerd Font","from_ver":"","to_ver":"3.5.1","note":"폰트 영역에 JetBrainsMono Nerd Font 카탈로그 추가"}
+{"ts":"2026-12-12T02:29:00+09:00","action":"add","id":"catalog:d2coding","name":"D2Coding","from_ver":"","to_ver":"1.4.0","note":"폰트 영역에 D2Coding 카탈로그 추가"}
+{"ts":"2026-12-12T02:29:00+09:00","action":"add","id":"local:macos:jetbrains-mono-nerd-font","name":"JetBrainsMono Nerd Font","from_ver":"","to_ver":"3.4.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-12T02:29:00+09:00","action":"add","id":"local:macos:d2coding","name":"D2Coding","from_ver":"","to_ver":"1.3.2","note":"로컬 macOS 실측 등록"}
