@@ -227,7 +227,8 @@ describe("영역별 분류·그룹핑", () => {
       of("antigravity-cli"),
     ]).toEqual(["agent-cli", "agent-cli", "agent-cli", "agent-cli", "agent-cli", "agent-cli", "agent-cli"]);
     expect([of("react"), of("vite"), of("playwright"), of("hugo")]).toEqual(["frontend", "frontend", "frontend", "frontend"]);
-    expect([of("go"), of("rust"), of("nginx"), of("apache-tomcat-9")]).toEqual(["backend", "backend", "backend", "backend"]);
+    expect([of("go"), of("rust"), of("node.js"), of("python")]).toEqual(["backend", "backend", "backend", "backend"]);
+    expect([of("nginx"), of("apache-tomcat-9")]).toEqual(["was", "was"]);
     expect([of("mcp-go-sdk"), of("playwright-mcp"), of("superpowers"), of("librechat")]).toEqual(["agent", "agent", "agent", "agent"]);
     expect([of("sglang"), of("vllm"), of("llama.cpp")]).toEqual(["llm", "llm", "llm"]);
     expect([of("postgresql"), of("oracle-database-free"), of("milvus"), of("pgx"), of("minio")]).toEqual(["db", "db", "db", "db", "db"]);
@@ -279,9 +280,10 @@ describe("영역별 분류·그룹핑", () => {
     expect(licenseCaution(byId.get("minio")!)).toBeNull();
   });
 
-  test("시드 전원이 11개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
+  test("시드 전원이 12개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
     const counts = domainCounts(ledger.catalog, catalogDomain);
     expect(counts["agent-cli"]).toBe(7);
+    expect(counts.was).toBe(2);
     expect(counts.llm).toBe(3);
     expect(counts.os).toBe(6);
     expect(counts.vcs).toBe(8);
@@ -295,6 +297,7 @@ describe("영역별 분류·그룹핑", () => {
     const view = findView("matrix");
     const rows = view.rows(ledger);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent-cli" }).length).toBe(7);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "was" }).length).toBe(2);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "llm" }).length).toBe(3);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "vcs" }).length).toBe(8);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "security" }).length).toBe(5);

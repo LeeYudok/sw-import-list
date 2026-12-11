@@ -1,4 +1,4 @@
-// 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·LLM 추론·DB·OS·형상관리·에디터·터미널·보안·진단·시스템·셸) 빠른 전환 바.
+// 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·OS·형상관리·에디터·터미널·보안·진단·시스템·셸) 빠른 전환 바.
 import {
   AppWindow,
   Browsers,
@@ -7,6 +7,7 @@ import {
   Database,
   Desktop,
   GitBranch,
+  HardDrives,
   Robot,
   ShieldCheck,
   SquaresFour,
@@ -21,6 +22,7 @@ export const DOMAIN_ICON: Record<Domain, Icon> = {
   "agent-cli": TerminalWindow,
   frontend: Browsers,
   backend: Code,
+  was: HardDrives,
   agent: Robot,
   llm: Cpu,
   db: Database,
