@@ -1,4 +1,4 @@
-// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·OS·형상관리·에디터·터미널·보안·진단·시스템·셸)으로 나눈다.
+// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·벡터 DB·검색엔진·OS·형상관리·에디터·터미널·보안·진단·시스템·셸)으로 나눈다.
 import type { CatalogRow } from "../../shared/types";
 
 export type Domain =
@@ -9,6 +9,8 @@ export type Domain =
   | "agent"
   | "llm"
   | "db"
+  | "vector-db"
+  | "search"
   | "os"
   | "vcs"
   | "editor"
@@ -23,6 +25,8 @@ export const DOMAIN_ORDER: readonly Domain[] = [
   "agent",
   "llm",
   "db",
+  "vector-db",
+  "search",
   "os",
   "vcs",
   "editor",
@@ -38,6 +42,8 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   agent: "에이전트",
   llm: "LLM 추론",
   db: "DB",
+  "vector-db": "벡터 DB",
+  search: "검색엔진",
   os: "OS",
   vcs: "형상관리",
   editor: "에디터·터미널",
@@ -87,6 +93,19 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   vllm: "llm",
   "llama.cpp": "llm",
   ollama: "llm",
+
+  // 벡터 DB
+  milvus: "vector-db",
+  qdrant: "vector-db",
+  weaviate: "vector-db",
+  attu: "vector-db",
+
+  // 검색엔진
+  meilisearch: "search",
+  tantivy: "search",
+  "mecab-ko-dic": "search",
+  dok3search: "search",
+  "dok3search-design": "search",
 
   // OS·컨테이너 런타임
   "rocky-linux-9": "os",
@@ -152,6 +171,8 @@ export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => D
     agent: [],
     llm: [],
     db: [],
+    "vector-db": [],
+    search: [],
     os: [],
     vcs: [],
     editor: [],
@@ -178,6 +199,8 @@ export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain
     agent: 0,
     llm: 0,
     db: 0,
+    "vector-db": 0,
+    search: 0,
     os: 0,
     vcs: 0,
     editor: 0,
