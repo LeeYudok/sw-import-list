@@ -74,7 +74,10 @@ export function catalogIcon(
   return c.caution ? { ...base, danger: true, title: c.caution } : base;
 }
 
+/** UI 공용 아이콘으로 항상 포함해야 하는 Simple Icons slug. */
+const UI_BRAND_SLUGS = ["rockylinux"] as const;
+
 /** 생성 스크립트가 뽑아야 할 slug 전부. */
 export function usedBrandSlugs(): string[] {
-  return [...new Set([BRAND_BY_ID, BRAND_BY_PARENT, BRAND_BY_ECOSYSTEM].flatMap((m) => Object.values(m)))].sort();
+  return [...new Set([...UI_BRAND_SLUGS, ...[BRAND_BY_ID, BRAND_BY_PARENT, BRAND_BY_ECOSYSTEM].flatMap((m) => Object.values(m))])].sort();
 }

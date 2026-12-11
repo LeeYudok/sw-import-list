@@ -12,7 +12,7 @@ import { BRAND_ICONS } from "../src/web/lib/brand-icons.gen";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
 import { nextSort, sortRows } from "../src/web/lib/sort";
 import { findView, joinInstallations, matrixRows, visibleColumns, VIEWS, type Column } from "../src/web/lib/views";
-import { formatOsSupport } from "../src/web/lib/os-support";
+import { formatOsSupport, parseOsSupport } from "../src/web/lib/os-support";
 import { registeredLookup } from "../src/web/lib/registered";
 
 const ledger: Ledger = { version: "t", ...embeddedSeed() };
@@ -194,11 +194,14 @@ describe("이름 앞 로고", () => {
     });
   });
 
-  test("지원 OS 표기 포맷", () => {
-    expect(formatOsSupport("windows,macos,linux")).toBe("Win · Mac · Linux");
-    expect(formatOsSupport("windows,macos?,linux")).toBe("Win · Mac△ · Linux");
+  test("지원 OS 표기 포맷 및 파싱", () => {
+    expect(formatOsSupport("windows,macos,linux")).toBe("Win · Mac · Rocky 9.8+");
+    expect(formatOsSupport("windows,macos?,linux")).toBe("Win · Mac△ · Rocky 9.8+");
     expect(formatOsSupport("macos")).toBe("Mac");
     expect(formatOsSupport(null)).toBe("");
+    expect(parseOsSupport("windows,macos?,linux")).toEqual({ windows: "yes", macos: "conditional", linux: "yes" });
+    expect(parseOsSupport("macos")).toEqual({ windows: "no", macos: "yes", linux: "no" });
+    expect(parseOsSupport(null)).toEqual({ windows: "no", macos: "no", linux: "no" });
   });
 
   test("쓰는 로고는 모두 생성 파일에 있고, 매핑은 실제 카탈로그 항목만 가리킨다", () => {

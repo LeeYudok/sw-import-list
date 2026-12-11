@@ -7,6 +7,7 @@ import type { SortState } from "../lib/sort";
 import { BRAND_ICONS } from "../lib/brand-icons.gen";
 import type { Column } from "../lib/views";
 import { IconButton } from "./IconButton";
+import { OsSupportIcons } from "./OsSupportIcons";
 import { RowIcon } from "./RowIcon";
 import { StatusBadge } from "./StatusBadge";
 
@@ -22,10 +23,12 @@ interface DataTableProps<T> {
 function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   const text = column.value(row);
   const status = column.status?.(row) ?? null;
+  const osSupport = column.osSupport?.(row);
   const link = column.link?.(row) ?? null;
   const tag = column.tag?.(row) ?? null;
   const icon = column.icon?.(row) ?? null;
   if (status) return <StatusBadge status={status} text={text || undefined} />;
+  if (osSupport !== undefined) return <OsSupportIcons raw={osSupport} />;
   // 로고·배지가 붙는 칸(소프트웨어명)은 글자색을 그대로 두고 밑줄로만 링크를 알린다.
   const label = link ? (
     <a
