@@ -40,6 +40,7 @@ export const BRAND_BY_ID: Record<string, string> = {
   forgejo: "forgejo",
   gitea: "gitea",
   "rocky-linux-9": "rockylinux",
+  appium: "appium",
 };
 
 /** 확장·테마의 상위 제품(parent) → slug. */
