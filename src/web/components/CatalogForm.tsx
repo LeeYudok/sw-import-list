@@ -19,10 +19,25 @@ export interface CatalogFormProps {
   onDone: () => void;
 }
 
-type Values = Omit<CatalogInput, "parent" | "homepage_url"> & { parent: string; homepage_url: string; note: string };
+type Values = Omit<CatalogInput, "parent" | "homepage_url" | "os_support" | "caution"> & {
+  parent: string;
+  homepage_url: string;
+  os_support: string;
+  caution: string;
+  note: string;
+};
 
 function initialValues(row?: CatalogRow): Values {
-  if (row) return { ...row, parent: row.parent ?? "", homepage_url: row.homepage_url ?? "", note: "" };
+  if (row) {
+    return {
+      ...row,
+      parent: row.parent ?? "",
+      homepage_url: row.homepage_url ?? "",
+      os_support: row.os_support ?? "",
+      caution: row.caution ?? "",
+      note: "",
+    };
+  }
   const d = today();
   return {
     sw_id: "",
@@ -37,6 +52,8 @@ function initialValues(row?: CatalogRow): Values {
     latest_ver: "",
     latest_date: d,
     checked_at: d,
+    os_support: "",
+    caution: "",
     note: "",
   };
 }
@@ -94,6 +111,8 @@ export function CatalogForm({ initial, options, onSave, onDelete, onDone }: Cata
         <FormField id="cat-checked_at" label="확인일" error={e.checked_at}>{input("checked_at", { type: "date" })}</FormField>
         <FormField id="cat-source_url" label="출처 URL" error={e.source_url}>{input("source_url", { placeholder: "https://" })}</FormField>
         <FormField id="cat-homepage_url" label="제공 사이트 (선택)" error={e.homepage_url}>{input("homepage_url", { placeholder: "공식 사이트, 없으면 GitHub" })}</FormField>
+        <FormField id="cat-os_support" label="지원 OS (선택)" error={e.os_support}>{input("os_support", { placeholder: "windows,macos,linux (조건부는 ?)" })}</FormField>
+        <FormField id="cat-caution" label="주의 메모 (선택)" error={e.caution} hint="입력 시 Software 첫 아이콘을 빨간색으로 표시">{input("caution", { placeholder: "아카이브·호환성 제약 등" })}</FormField>
         <FormField id="cat-purpose" label="용도" error={e.purpose} wide>
           <Textarea
             id="cat-purpose"

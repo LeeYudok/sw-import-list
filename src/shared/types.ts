@@ -22,6 +22,10 @@ export interface CatalogRow {
   latest_ver: string;
   latest_date: string;
   checked_at: string;
+  /** 지원 OS 목록(예: "windows,macos,linux", 조건부는 "macos?"). 없으면 null. */
+  os_support: string | null;
+  /** 아카이브·호환성 제약 등 주의 메모. 값이 있으면 Software 첫 아이콘을 빨간색으로 강조한다. */
+  caution: string | null;
 }
 
 export interface InstallationRow {

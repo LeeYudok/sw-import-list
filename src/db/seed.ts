@@ -48,7 +48,15 @@ export function embeddedSeed(): SeedData {
 /** 데이터를 한 트랜잭션으로 넣는다. 실패하면 아무것도 남기지 않는다. */
 export function loadSeed(db: Database, seed: SeedData): void {
   db.transaction(() => {
-    for (const row of seed.catalog) insertCatalog(db, { ...row, parent: row.parent ?? null, homepage_url: row.homepage_url ?? null });
+    for (const row of seed.catalog) {
+      insertCatalog(db, {
+        ...row,
+        parent: row.parent ?? null,
+        homepage_url: row.homepage_url ?? null,
+        os_support: row.os_support ?? null,
+        caution: row.caution ?? null,
+      });
+    }
     for (const row of seed.installations) insertInstallation(db, { ...row, staged_ver: row.staged_ver ?? null });
     for (const row of seed.events) appendEvent(db, row);
   })();

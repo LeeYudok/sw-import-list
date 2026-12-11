@@ -31,21 +31,30 @@ const KIND_ICON: Record<string, Icon> = {
   os: Desktop,
 };
 
-const SIZE = "size-3.5 shrink-0 text-muted-foreground";
+const BASE = "size-3.5 shrink-0";
 
 export function RowIcon({ spec }: { spec: RowIconSpec }) {
+  const tone = spec.danger ? "text-destructive" : "text-muted-foreground";
   if ("brand" in spec) {
     const icon = BRAND_ICONS[spec.brand];
     if (icon) {
       return (
-        <svg viewBox="0 0 24 24" className={`${SIZE} fill-current`} role="img" aria-label={icon.title}>
-          <title>{icon.title}</title>
+        <svg viewBox="0 0 24 24" className={`${BASE} ${tone} fill-current`} role="img" aria-label={spec.title ?? icon.title}>
+          <title>{spec.title ?? icon.title}</title>
           <path d={icon.path} />
         </svg>
       );
     }
-    return <Cube className={SIZE} aria-hidden />;
+    return (
+      <span className="inline-flex" title={spec.title}>
+        <Cube className={`${BASE} ${tone}`} aria-hidden />
+      </span>
+    );
   }
   const KindIcon = KIND_ICON[spec.kind] ?? Cube;
-  return <KindIcon className={SIZE} aria-label={labelOf(KIND_LABEL, spec.kind)} />;
+  return (
+    <span className="inline-flex" title={spec.title}>
+      <KindIcon className={`${BASE} ${tone}`} aria-label={spec.title ?? labelOf(KIND_LABEL, spec.kind)} />
+    </span>
+  );
 }

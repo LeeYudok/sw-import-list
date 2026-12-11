@@ -58,16 +58,20 @@ export const BRAND_BY_ECOSYSTEM: Record<string, string> = {
   "c-cpp": "cplusplus",
 };
 
-export type RowIconSpec = { brand: string } | { kind: string };
+export type RowIconSpec = ({ brand: string } | { kind: string }) & { danger?: boolean; title?: string };
 
-export function catalogIcon(c: Pick<CatalogRow, "sw_id" | "kind" | "ecosystem"> & { parent?: string | null }): RowIconSpec {
+export function catalogIcon(
+  c: Pick<CatalogRow, "sw_id" | "kind" | "ecosystem"> & { parent?: string | null; caution?: string | null },
+): RowIconSpec {
   const own = BRAND_BY_ID[c.sw_id];
-  if (own) return { brand: own };
   const parent = c.parent ? BRAND_BY_PARENT[c.parent] : undefined;
-  if (parent && (c.kind === "extension" || c.kind === "theme" || c.kind === "plugin")) return { brand: parent };
   const lang = c.kind === "library" ? BRAND_BY_ECOSYSTEM[c.ecosystem] : undefined;
-  if (lang) return { brand: lang };
-  return { kind: c.kind };
+  let base: RowIconSpec;
+  if (own) base = { brand: own };
+  else if (parent && (c.kind === "extension" || c.kind === "theme" || c.kind === "plugin")) base = { brand: parent };
+  else if (lang) base = { brand: lang };
+  else base = { kind: c.kind };
+  return c.caution ? { ...base, danger: true, title: c.caution } : base;
 }
 
 /** 생성 스크립트가 뽑아야 할 slug 전부. */

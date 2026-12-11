@@ -13,6 +13,7 @@ export type Validated<T> = { ok: true; value: T } | { ok: false; errors: FieldEr
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const OS_SUPPORT_TOKEN = /^(windows|macos|linux)\??$/;
 
 type Raw = Record<string, unknown>;
 
@@ -55,6 +56,17 @@ export function validateCatalog(raw: unknown): Validated<CatalogInput> {
   const parent = text(raw, "parent", errors, false);
   const homepage = text(raw, "homepage_url", errors, false);
   if (homepage && !/^https?:\/\//.test(homepage)) errors.homepage_url = "http(s) 주소여야 합니다";
+  const osSupportRaw = text(raw, "os_support", errors, false);
+  let osSupport: string | null = null;
+  if (osSupportRaw) {
+    const tokens = osSupportRaw.split(",").map((s) => s.trim()).filter(Boolean);
+    if (tokens.length === 0 || tokens.some((t) => !OS_SUPPORT_TOKEN.test(t))) {
+      errors.os_support = "windows, macos, linux (조건부는 ? 붙임) 형식이어야 합니다";
+    } else {
+      osSupport = tokens.join(",");
+    }
+  }
+  const caution = text(raw, "caution", errors, false);
   const value: CatalogInput = {
     sw_id: swId,
     name: text(raw, "name", errors),
@@ -68,6 +80,8 @@ export function validateCatalog(raw: unknown): Validated<CatalogInput> {
     latest_ver: text(raw, "latest_ver", errors),
     latest_date: date(raw, "latest_date", errors),
     checked_at: date(raw, "checked_at", errors),
+    os_support: osSupport,
+    caution: caution === "" ? null : caution,
   };
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value };
 }

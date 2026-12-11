@@ -190,3 +190,20 @@
 {"ts":"2026-12-11T22:26:00+09:00","action":"add","id":"local:macos:appium","name":"Appium","from_ver":"","to_ver":"4.0.0","note":"로컬 실측 등록 (/opt/homebrew/bin/appium)"}
 {"ts":"2026-12-11T22:34:00+09:00","action":"stage","id":"airgap:windows:appium","name":"Appium","from_ver":"미설치","to_ver":"4.1.0","note":"Windows x64 오프라인 반입 준비 등록"}
 {"ts":"2026-12-11T22:34:00+09:00","action":"stage","id":"local:linux:appium","name":"Appium","from_ver":"미설치","to_ver":"4.1.0","note":"Rocky Linux 9.8 설치 준비 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:fd","name":"fd","from_ver":"","to_ver":"10.4.2","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:ripgrep","name":"ripgrep","from_ver":"","to_ver":"16.0.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:rust","name":"Rust","from_ver":"","to_ver":"1.100.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:vim","name":"Vim","from_ver":"","to_ver":"9.1","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:hugo","name":"Hugo","from_ver":"","to_ver":"0.170.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:pnpm","name":"pnpm","from_ver":"","to_ver":"12.21.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:claude-code","name":"Claude Code","from_ver":"","to_ver":"2.1.345","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:codex-cli","name":"OpenAI Codex CLI","from_ver":"","to_ver":"0.175.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:opencode","name":"OpenCode","from_ver":"","to_ver":"2.4.5","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:pi","name":"Pi","from_ver":"","to_ver":"1.8.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:oh-my-pi","name":"oh-my-pi","from_ver":"","to_ver":"19.4.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:gitlab-cli","name":"GitLab CLI (glab)","from_ver":"","to_ver":"1.99.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:7-zip","name":"7-Zip","from_ver":"","to_ver":"26.02","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:rea","name":"REA","from_ver":"","to_ver":"7.0.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:podman","name":"Podman","from_ver":"","to_ver":"6.2.1","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:nginx","name":"nginx","from_ver":"","to_ver":"1.31.1","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:meilisearch","name":"Meilisearch","from_ver":"","to_ver":"1.56.0","note":"로컬 macOS 실측 등록"}
