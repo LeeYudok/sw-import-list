@@ -17,7 +17,15 @@ import { registeredLookup } from "../src/web/lib/registered";
 const ledger: Ledger = { version: "t", ...embeddedSeed() };
 
 describe("등록일", () => {
-  const ev = (ts: string, action: string, id: string) => ({ ts, action, id, name: "", from_ver: "", to_ver: "", note: "" });
+  const ev = (ts: string, action: string, id: string, from_ver = "") => ({
+    ts,
+    action,
+    id,
+    name: "",
+    from_ver,
+    to_ver: "",
+    note: "",
+  });
 
   test("add 이벤트 날짜, 없으면 init 날짜", () => {
     const lookup = registeredLookup([
@@ -31,6 +39,24 @@ describe("등록일", () => {
     expect(lookup("catalog:b")).toBe("2026-12-05");
     expect(lookup("catalog:old")).toBe("2026-12-02");
     expect(registeredLookup([])("catalog:a")).toBe("");
+  });
+
+  test("staged 로 최초 등록한 설치 항목은 stage 날짜를, 기존 항목의 업그레이드 stage 는 init 날짜를 유지한다", () => {
+    const lookup = registeredLookup([
+      ev("2026-12-02T13:11:44+09:00", "init", "*"),
+      ev("2026-12-09T10:00:00+09:00", "stage", "airgap:windows:existing", "1.7.0"),
+      ev("2026-12-10T10:00:00+09:00", "add", "catalog:new-app"),
+      ev("2026-12-10T11:00:00+09:00", "stage", "airgap:windows:new-app", "0.1.0"),
+      ev("2026-12-11T09:00:00+09:00", "stage", "airgap:windows:new-app", "0.2.0"),
+      ev("2026-12-11T10:00:00+09:00", "stage", "airgap:windows:python", "미설치"),
+      ev("2026-12-12T10:00:00+09:00", "stage", "airgap:windows:python", "3.14.11"),
+      ev("2026-12-11T12:00:00+09:00", "delete", "airgap:windows:readded"),
+      ev("2026-12-12T12:00:00+09:00", "stage", "airgap:windows:readded", "1.0.0"),
+    ]);
+    expect(lookup("airgap:windows:existing")).toBe("2026-12-02");
+    expect(lookup("airgap:windows:new-app")).toBe("2026-12-10");
+    expect(lookup("airgap:windows:python")).toBe("2026-12-11");
+    expect(lookup("airgap:windows:readded")).toBe("2026-12-12");
   });
 
   test("시드: 오늘 등록한 항목과 초기 항목", () => {
