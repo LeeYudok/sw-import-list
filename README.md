@@ -11,6 +11,8 @@
 
 `sw` 는 설치 없이 바로 실행하는 단일 실행파일이다. 화면(React), 저장소(SQLite), 초기 데이터가 모두 한 파일에 들어 있다.
 
+![sw-import-list 메인 화면](docs/screenshots/main.png)
+
 ## 실행
 
 ```bash
