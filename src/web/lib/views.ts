@@ -2,6 +2,7 @@
 import type { CatalogRow, EventRow, InstallationRow, Ledger, Os, Status } from "../../shared/types";
 import { ACTION_LABEL, ECOSYSTEM_LABEL, KIND_LABEL, labelOf, OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "./labels";
 import { catalogIcon, type RowIconSpec } from "./brand";
+import { catalogDomain, DOMAIN_LABEL, type Domain } from "./domain";
 import { catalogTag, type Tag } from "./tag";
 import { formatOsSupport } from "./os-support";
 import { catalogTarget, registeredLookup } from "./registered";
@@ -31,6 +32,7 @@ export interface Column<T> {
 }
 
 export interface Facets {
+  domain: Domain | "";
   category: string;
   ecosystem: string;
   kind: string;
@@ -64,7 +66,7 @@ export interface MatrixRow extends CatalogRow {
   registered: string;
 }
 
-const NO_FACETS: Facets = { category: "", ecosystem: "", kind: "", statuses: [] };
+const NO_FACETS: Facets = { domain: "", category: "", ecosystem: "", kind: "", statuses: [] };
 
 function catalogIndex(ledger: Ledger): Map<string, CatalogRow> {
   return new Map(ledger.catalog.map((c) => [c.sw_id, c]));
@@ -93,6 +95,7 @@ export function matrixRows(ledger: Ledger): MatrixRow[] {
 }
 
 const catalogFacets = (c: CatalogRow, statuses: Status[]): Facets => ({
+  domain: catalogDomain(c),
   category: c.category,
   ecosystem: c.ecosystem,
   kind: c.kind,
@@ -103,6 +106,7 @@ const catalogSearch = (c: CatalogRow) =>
   [
     c.sw_id,
     c.name,
+    DOMAIN_LABEL[catalogDomain(c)],
     c.category,
     c.kind,
     labelOf(KIND_LABEL, c.kind),

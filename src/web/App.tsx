@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import type { CatalogRow, InstallationRow, Ledger } from "../shared/types";
 import { today } from "../shared/time";
 import { DataTable } from "./components/DataTable";
+import { DomainBar } from "./components/DomainBar";
 import { Editor, type EditTarget } from "./components/Editor";
 import { FilterBar } from "./components/FilterBar";
 import { StateMessage } from "./components/ErrorBoundary";
@@ -14,6 +15,7 @@ import { useLedger } from "./hooks/useLedger";
 import { useStoredState } from "./hooks/useStoredState";
 import { useTheme } from "./hooks/useTheme";
 import { downloadText, toCsv } from "./lib/csv";
+import { domainCounts, groupRowsByDomain } from "./lib/domain";
 import { applyFilters, EMPTY_FILTERS, facetOptions, type Filters } from "./lib/filter";
 import { nextSort, sortRows, type SortState } from "./lib/sort";
 import { findView, matrixRows, visibleColumns, VIEWS, type AnyView, type MatrixRow, type Preset, type TabId } from "./lib/views";
@@ -48,9 +50,21 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
   const options = useMemo(() => facetOptions(allRows, view), [allRows, view]);
   const catalogOptions = useMemo(() => facetOptions(matrixRows(ledger), findView("matrix")), [ledger]);
   const columns = visibleColumns(view, preset);
+  const baseRows = useMemo(
+    () => (view.rowKind === "event" ? allRows : applyFilters(allRows, view, { ...filters, domain: "" })),
+    [allRows, view, filters],
+  );
+  const dCounts = useMemo(
+    () => domainCounts(baseRows, (r) => view.facets(r).domain),
+    [baseRows, view],
+  );
   const rows = useMemo(
     () => sortRows(applyFilters(allRows, view, filters), view.columns, sort),
     [allRows, view, filters, sort],
+  );
+  const groups = useMemo(
+    () => (view.rowKind !== "event" && filters.domain === "" ? groupRowsByDomain(rows, (r) => view.facets(r).domain) : undefined),
+    [view, filters.domain, rows],
   );
   const counts = useMemo(() => tabCounts(ledger), [ledger]);
 
@@ -60,7 +74,8 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
   }
 
   function exportCsv() {
-    downloadText(`sw-${view.id}-${today()}.csv`, toCsv(rows, columns));
+    const ordered = groups ? groups.flatMap((g) => g.rows) : rows;
+    downloadText(`sw-${view.id}-${today()}.csv`, toCsv(ordered, columns));
   }
 
   return (
@@ -76,6 +91,14 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
       />
       <KpiCards ledger={ledger} />
       <Tabs views={VIEWS} active={view.id} counts={counts} onChange={changeTab} />
+      {view.rowKind !== "event" && (
+        <DomainBar
+          value={filters.domain}
+          counts={dCounts}
+          total={baseRows.length}
+          onChange={(domain) => setFilters({ ...filters, domain })}
+        />
+      )}
       <FilterBar
         filters={filters}
         options={options}
@@ -91,6 +114,7 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
         key={view.id}
         columns={columns}
         rows={rows}
+        groups={groups}
         rowKey={view.rowKey}
         sort={sort}
         onSort={(key) => setSort(nextSort(sort, key))}
