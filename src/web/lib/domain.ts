@@ -1,10 +1,11 @@
-// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·LLM 추론·DB·OS·형상관리·에디터·터미널·보안·진단·시스템·셸)으로 나눈다.
+// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·OS·형상관리·에디터·터미널·보안·진단·시스템·셸)으로 나눈다.
 import type { CatalogRow } from "../../shared/types";
 
 export type Domain =
   | "agent-cli"
   | "frontend"
   | "backend"
+  | "was"
   | "agent"
   | "llm"
   | "db"
@@ -18,6 +19,7 @@ export const DOMAIN_ORDER: readonly Domain[] = [
   "agent-cli",
   "frontend",
   "backend",
+  "was",
   "agent",
   "llm",
   "db",
@@ -32,6 +34,7 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   "agent-cli": "에이전트 CLI",
   frontend: "프론트엔드",
   backend: "백엔드",
+  was: "웹서버·WAS",
   agent: "에이전트",
   llm: "LLM 추론",
   db: "DB",
@@ -63,9 +66,11 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   playwright: "frontend",
   appium: "frontend",
 
-  // 백엔드 (웹서버·WAS·레지스트리·백엔드 분석·문서/OCR 라이브러리·자체 앱)
-  nginx: "backend",
-  "apache-tomcat-9": "backend",
+  // 웹서버·WAS
+  nginx: "was",
+  "apache-tomcat-9": "was",
+
+  // 백엔드 (레지스트리·백엔드 분석·문서/OCR 라이브러리·자체 앱)
   verdaccio: "backend",
   goimports: "backend",
   gocognit: "backend",
@@ -142,6 +147,7 @@ export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => D
     "agent-cli": [],
     frontend: [],
     backend: [],
+    was: [],
     agent: [],
     llm: [],
     db: [],
@@ -167,6 +173,7 @@ export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain
     "agent-cli": 0,
     frontend: 0,
     backend: 0,
+    was: 0,
     agent: 0,
     llm: 0,
     db: 0,
