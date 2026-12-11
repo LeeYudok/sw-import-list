@@ -18,6 +18,7 @@ interface DataTableProps<T> {
   columns: readonly Column<T>[];
   rows: readonly T[];
   groups?: readonly RowGroup<T>[];
+  embedded?: boolean;
   rowKey: (row: T) => string;
   sort: SortState | null;
   onSort: (key: string) => void;
@@ -107,7 +108,7 @@ function NoRows() {
   );
 }
 
-export function DataTable<T>({ columns, rows, groups, rowKey, sort, onSort, onEdit }: DataTableProps<T>) {
+export function DataTable<T>({ columns, rows, groups, embedded = false, rowKey, sort, onSort, onEdit }: DataTableProps<T>) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const totalCols = columns.length + 1 + (onEdit ? 1 : 0);
 
@@ -136,7 +137,7 @@ export function DataTable<T>({ columns, rows, groups, rowKey, sort, onSort, onEd
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className={cn("overflow-x-auto", !embedded && "rounded-lg border")}>
       <Table>
         <TableHeader className="sticky top-0 z-10 bg-muted/60 backdrop-blur">
           <TableRow>

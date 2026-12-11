@@ -79,7 +79,7 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
   }
 
   return (
-    <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 pt-4 pb-8 sm:px-6">
+    <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 pt-3 pb-8 sm:px-6">
       <Header
         version={ledger.version}
         theme={theme}
@@ -89,37 +89,47 @@ function LedgerScreen({ state }: { state: ReturnType<typeof useLedger> & { ledge
         onAddInstallation={() => setEditing({ type: "installation" })}
         onCsv={exportCsv}
       />
-      <KpiCards ledger={ledger} />
-      <Tabs views={VIEWS} active={view.id} counts={counts} onChange={changeTab} />
-      {view.rowKind !== "event" && (
-        <DomainBar
-          value={filters.domain}
-          counts={dCounts}
-          total={baseRows.length}
-          onChange={(domain) => setFilters({ ...filters, domain })}
+      <section className="overflow-hidden rounded-lg border bg-card">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
+          <Tabs views={VIEWS} active={view.id} counts={counts} onChange={changeTab} />
+          <KpiCards
+            ledger={ledger}
+            activeStatus={filters.status}
+            interactive={view.rowKind !== "event"}
+            onSelectStatus={(status) => setFilters({ ...filters, status })}
+          />
+        </div>
+        {view.rowKind !== "event" && (
+          <DomainBar
+            value={filters.domain}
+            counts={dCounts}
+            total={baseRows.length}
+            onChange={(domain) => setFilters({ ...filters, domain })}
+          />
+        )}
+        <FilterBar
+          filters={filters}
+          options={options}
+          showFacets={view.rowKind !== "event"}
+          preset={preset}
+          shown={rows.length}
+          total={allRows.length}
+          onChange={setFilters}
+          onReset={() => setFilters(EMPTY_FILTERS)}
+          onPreset={setPreset}
         />
-      )}
-      <FilterBar
-        filters={filters}
-        options={options}
-        showFacets={view.rowKind !== "event"}
-        preset={preset}
-        shown={rows.length}
-        total={allRows.length}
-        onChange={setFilters}
-        onReset={() => setFilters(EMPTY_FILTERS)}
-        onPreset={setPreset}
-      />
-      <DataTable
-        key={view.id}
-        columns={columns}
-        rows={rows}
-        groups={groups}
-        rowKey={view.rowKey}
-        sort={sort}
-        onSort={(key) => setSort(nextSort(sort, key))}
-        onEdit={view.rowKind === "event" ? undefined : (row) => setEditing(editTargetFor(view, row))}
-      />
+        <DataTable
+          key={view.id}
+          columns={columns}
+          rows={rows}
+          groups={groups}
+          embedded
+          rowKey={view.rowKey}
+          sort={sort}
+          onSort={(key) => setSort(nextSort(sort, key))}
+          onEdit={view.rowKind === "event" ? undefined : (row) => setEditing(editTargetFor(view, row))}
+        />
+      </section>
       {editing && (
         <Editor
           target={editing}
