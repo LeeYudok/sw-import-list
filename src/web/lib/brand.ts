@@ -40,6 +40,7 @@ export const BRAND_BY_ID: Record<string, string> = {
   forgejo: "forgejo",
   gitea: "gitea",
   "rocky-linux-9": "rockylinux",
+  ubuntu: "ubuntu",
   appium: "appium",
 };
 
@@ -72,6 +73,12 @@ export function catalogIcon(
   else if (lang) base = { brand: lang };
   else base = { kind: c.kind };
   return c.caution ? { ...base, danger: true, title: c.caution } : base;
+}
+
+/** 상용·비공개 등 라이선스 확인이 필요한 항목이면 주의 문구를 돌려준다. */
+export function licenseCaution(c: Pick<CatalogRow, "caution">): string | null {
+  if (!c.caution) return null;
+  return /라이[선센]스/.test(c.caution) ? c.caution : null;
 }
 
 /** UI 공용 아이콘으로 항상 포함해야 하는 Simple Icons slug. */

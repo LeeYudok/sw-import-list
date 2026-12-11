@@ -207,3 +207,4 @@
 {"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:podman","name":"Podman","from_ver":"","to_ver":"6.2.1","note":"로컬 macOS 실측 등록"}
 {"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:nginx","name":"nginx","from_ver":"","to_ver":"1.31.1","note":"로컬 macOS 실측 등록"}
 {"ts":"2026-12-11T22:55:00+09:00","action":"add","id":"local:macos:meilisearch","name":"Meilisearch","from_ver":"","to_ver":"1.56.0","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-11T23:55:00+09:00","action":"add","id":"catalog:ubuntu","name":"Ubuntu LTS","from_ver":"","to_ver":"26.04.1","note":"OS 영역에 Ubuntu LTS 카탈로그 추가"}

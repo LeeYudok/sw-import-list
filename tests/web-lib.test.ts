@@ -7,7 +7,7 @@ import { isCompiled } from "../src/cli/paths";
 import { validateInstallation } from "../src/shared/validate";
 import { csvCell, toCsv } from "../src/web/lib/csv";
 import { catalogTag } from "../src/web/lib/tag";
-import { BRAND_BY_ID, catalogIcon, usedBrandSlugs } from "../src/web/lib/brand";
+import { BRAND_BY_ID, catalogIcon, licenseCaution, usedBrandSlugs } from "../src/web/lib/brand";
 import { BRAND_ICONS } from "../src/web/lib/brand-icons.gen";
 import { catalogDomain, DOMAIN_ORDER, domainCounts, groupRowsByDomain } from "../src/web/lib/domain";
 import { applyFilters, EMPTY_FILTERS, facetOptions } from "../src/web/lib/filter";
@@ -82,7 +82,7 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 139, windows: 79, macos: 44, linux: 32, history: 209 });
+    expect(counts).toMatchObject({ matrix: 140, windows: 79, macos: 44, linux: 32, history: 210 });
     expect(counts.updates).toBe(57 + 24);
   });
 
@@ -213,43 +213,65 @@ describe("이름 앞 로고", () => {
 });
 
 describe("영역별 분류·그룹핑", () => {
-  test("주요 항목이 프론트엔드·백엔드·에이전트·DB·CLI·OS·인프라·도구로 분류된다", () => {
+  test("에이전트 CLI 7종이 최상단 영역으로 분류되고 agy·Claude 는 라이선스 주의를 가진다", () => {
+    expect(DOMAIN_ORDER[0]).toBe("agent-cli");
     const byId = new Map(ledger.catalog.map((c) => [c.sw_id, c]));
     const of = (id: string) => catalogDomain(byId.get(id)!);
+    expect([
+      of("codex-cli"),
+      of("claude-code"),
+      of("pi"),
+      of("oh-my-pi"),
+      of("opencode"),
+      of("hermes-agent"),
+      of("antigravity-cli"),
+    ]).toEqual(["agent-cli", "agent-cli", "agent-cli", "agent-cli", "agent-cli", "agent-cli", "agent-cli"]);
     expect([of("react"), of("vite"), of("playwright"), of("hugo")]).toEqual(["frontend", "frontend", "frontend", "frontend"]);
     expect([of("go"), of("rust"), of("nginx"), of("apache-tomcat-9")]).toEqual(["backend", "backend", "backend", "backend"]);
-    expect([of("codex-cli"), of("hermes-agent"), of("pi"), of("oh-my-pi"), of("mcp-go-sdk"), of("playwright-mcp"), of("superpowers")]).toEqual([
-      "agent",
-      "agent",
-      "agent",
-      "agent",
-      "agent",
-      "agent",
-      "agent",
-    ]);
+    expect([of("mcp-go-sdk"), of("playwright-mcp"), of("superpowers"), of("librechat")]).toEqual(["agent", "agent", "agent", "agent"]);
+    expect([of("sglang"), of("vllm"), of("llama.cpp")]).toEqual(["llm", "llm", "llm"]);
     expect([of("postgresql"), of("oracle-database-free"), of("milvus"), of("pgx"), of("minio")]).toEqual(["db", "db", "db", "db", "db"]);
-    expect([of("git"), of("fd"), of("ripgrep"), of("jujutsu"), of("trivy")]).toEqual(["cli", "cli", "cli", "cli", "cli"]);
-    expect([of("rocky-linux-9"), of("podman"), of("windows-subsystem-for-linux"), of("lima"), of("utm")]).toEqual([
+    expect([of("rocky-linux-9"), of("ubuntu"), of("podman"), of("windows-subsystem-for-linux"), of("lima"), of("utm")]).toEqual([
+      "os",
       "os",
       "os",
       "os",
       "os",
       "os",
     ]);
-    expect([of("visual-studio-code"), of("vim"), of("forgejo"), of("tailscale")]).toEqual(["infra", "infra", "infra", "infra"]);
+    expect([of("git"), of("fd"), of("ripgrep"), of("jujutsu"), of("trivy"), of("visual-studio-code"), of("vim"), of("forgejo"), of("tailscale")]).toEqual([
+      "infra",
+      "infra",
+      "infra",
+      "infra",
+      "infra",
+      "infra",
+      "infra",
+      "infra",
+      "infra",
+    ]);
+
+    expect(licenseCaution(byId.get("claude-code")!)).toContain("라이선스");
+    expect(licenseCaution(byId.get("antigravity-cli")!)).toContain("라이선스");
+    expect(licenseCaution(byId.get("codex-cli")!)).toBeNull();
+    expect(licenseCaution(byId.get("minio")!)).toBeNull();
   });
 
-  test("시드 전원이 7개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
+  test("시드 전원이 8개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
     const counts = domainCounts(ledger.catalog, catalogDomain);
+    expect(counts["agent-cli"]).toBe(7);
+    expect(counts.llm).toBe(3);
+    expect(counts.os).toBe(6);
     const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
     expect(total).toBe(ledger.catalog.length);
     for (const d of DOMAIN_ORDER) expect(counts[d]).toBeGreaterThan(0);
 
     const view = findView("matrix");
     const rows = view.rows(ledger);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent-cli" }).length).toBe(7);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "llm" }).length).toBe(3);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent" }).length).toBe(counts.agent);
-    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "cli" }).length).toBe(counts.cli);
-    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "os" }).length).toBe(counts.os);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "os" }).length).toBe(6);
 
     const grouped = groupRowsByDomain(rows, (r) => view.facets(r).domain);
     expect(grouped.map((g) => g.id)).toEqual([...DOMAIN_ORDER]);

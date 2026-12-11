@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { CaretDown, CaretRight, CaretUp, CaretUpDown, MagnifyingGlass, PencilSimple } from "@phosphor-icons/react";
+import { CaretDown, CaretRight, CaretUp, CaretUpDown, MagnifyingGlass, PencilSimple, Question, Scales } from "@phosphor-icons/react";
 import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -31,6 +31,7 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   const link = column.link?.(row) ?? null;
   const tag = column.tag?.(row) ?? null;
   const icon = column.icon?.(row) ?? null;
+  const licenseNote = column.licenseNote?.(row) ?? null;
   if (status) return <StatusBadge status={status} text={text || undefined} />;
   if (osSupport !== undefined) return <OsSupportIcons raw={osSupport} />;
   // 로고·배지가 붙는 칸(소프트웨어명)은 글자색을 그대로 두고 밑줄로만 링크를 알린다.
@@ -46,7 +47,7 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
   ) : (
     text
   );
-  if (!tag && !icon) return <>{label}</>;
+  if (!tag && !icon && !licenseNote) return <>{label}</>;
   return (
     <span className="inline-flex items-center gap-2">
       {icon && <RowIcon spec={icon} />}
@@ -72,6 +73,16 @@ function Cell<T>({ column, row }: { column: Column<T>; row: T }) {
             {tag.text}
           </Badge>
         ))}
+      {licenseNote && (
+        <span
+          className="inline-flex items-center gap-0.5 rounded-sm border border-warning/40 bg-warning/10 px-1 py-0.5 text-[11px] font-medium text-warning"
+          title={licenseNote}
+          aria-label={`라이선스 확인 필요: ${licenseNote}`}
+        >
+          <Scales className="size-3 shrink-0" aria-hidden />
+          <Question weight="bold" className="size-3 shrink-0" aria-hidden />
+        </span>
+      )}
     </span>
   );
 }
