@@ -16,14 +16,14 @@ describe("시드", () => {
     const seed = embeddedSeed();
     expect(seed.catalog).toHaveLength(138);
     expect(seed.installations).toHaveLength(135);
-    expect(seed.events).toHaveLength(167);
+    expect(seed.events).toHaveLength(170);
   });
 
   test("DB 에 그대로 들어간다", () => {
     const ledger = readLedger(seededDb(), "t");
     expect(ledger.catalog).toHaveLength(138);
     expect(ledger.installations).toHaveLength(135);
-    expect(ledger.events).toHaveLength(167);
+    expect(ledger.events).toHaveLength(170);
     expect(ledger.installations.every((i) => typeof i.active === "boolean")).toBe(true);
   });
 

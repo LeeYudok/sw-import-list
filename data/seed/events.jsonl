@@ -165,3 +165,6 @@
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:doksam-ember","name":"doksam-ember","from_ver":"","to_ver":"main+946b0c0","note":"오프라인 설치 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:hwpx-skill","name":"hwpx-skill","from_ver":"","to_ver":"v1.18.0","note":"오프라인 설치 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:agy-fast","name":"agy-fast","from_ver":"","to_ver":"main+190a352","note":"오프라인 설치 등록"}
+{"ts":"2026-12-11T20:32:00+09:00","action":"update","id":"catalog:sw-import-list","name":"sw-import-list","from_ver":"자체 제작 (0.0.1)","to_ver":"0.1.0","note":"v0.1.0 태그 릴리스 반영"}
+{"ts":"2026-12-11T20:32:00+09:00","action":"update","id":"local:macos:sw-import-list","name":"sw-import-list","from_ver":"0.0.1","to_ver":"0.1.0","note":"로컬 0.1.0 빌드 반영"}
+{"ts":"2026-12-11T20:32:00+09:00","action":"update","id":"airgap:windows:sw-import-list","name":"sw-import-list","from_ver":"main+09c900b","to_ver":"0.1.0","note":"오프라인 0.1.0 빌드 반영"}
