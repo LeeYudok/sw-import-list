@@ -239,16 +239,38 @@ describe("영역별 분류·그룹핑", () => {
       "os",
       "os",
     ]);
-    expect([of("git"), of("fd"), of("ripgrep"), of("jujutsu"), of("trivy"), of("visual-studio-code"), of("vim"), of("forgejo"), of("tailscale")]).toEqual([
-      "infra",
-      "infra",
-      "infra",
-      "infra",
-      "infra",
-      "infra",
-      "infra",
-      "infra",
-      "infra",
+    expect([of("git"), of("git-for-windows"), of("jujutsu"), of("github-cli"), of("gitlab-cli"), of("forgejo"), of("gitea"), of("apache-subversion")]).toEqual([
+      "vcs",
+      "vcs",
+      "vcs",
+      "vcs",
+      "vcs",
+      "vcs",
+      "vcs",
+      "vcs",
+    ]);
+    expect([of("visual-studio-code"), of("vim"), of("sublime-text"), of("orca"), of("cmux"), of("warp"), of("jetbrainslxgwnerdmono")]).toEqual([
+      "editor",
+      "editor",
+      "editor",
+      "editor",
+      "editor",
+      "editor",
+      "editor",
+    ]);
+    expect([of("trivy"), of("nmap"), of("rea"), of("govulncheck"), of("gosec")]).toEqual([
+      "security",
+      "security",
+      "security",
+      "security",
+      "security",
+    ]);
+    expect([of("fd"), of("ripgrep"), of("eza"), of("starship"), of("tailscale")]).toEqual([
+      "shell",
+      "shell",
+      "shell",
+      "shell",
+      "shell",
     ]);
 
     expect(licenseCaution(byId.get("claude-code")!)).toContain("라이선스");
@@ -257,11 +279,15 @@ describe("영역별 분류·그룹핑", () => {
     expect(licenseCaution(byId.get("minio")!)).toBeNull();
   });
 
-  test("시드 전원이 8개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
+  test("시드 전원이 11개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
     const counts = domainCounts(ledger.catalog, catalogDomain);
     expect(counts["agent-cli"]).toBe(7);
     expect(counts.llm).toBe(3);
     expect(counts.os).toBe(6);
+    expect(counts.vcs).toBe(8);
+    expect(counts.editor).toBe(10);
+    expect(counts.security).toBe(5);
+    expect(counts.shell).toBe(9);
     const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
     expect(total).toBe(ledger.catalog.length);
     for (const d of DOMAIN_ORDER) expect(counts[d]).toBeGreaterThan(0);
@@ -270,7 +296,8 @@ describe("영역별 분류·그룹핑", () => {
     const rows = view.rows(ledger);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent-cli" }).length).toBe(7);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "llm" }).length).toBe(3);
-    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "agent" }).length).toBe(counts.agent);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "vcs" }).length).toBe(8);
+    expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "security" }).length).toBe(5);
     expect(applyFilters(rows, view, { ...EMPTY_FILTERS, domain: "os" }).length).toBe(6);
 
     const grouped = groupRowsByDomain(rows, (r) => view.facets(r).domain);
