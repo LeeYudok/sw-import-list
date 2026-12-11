@@ -1,7 +1,7 @@
 // 탭별 화면 정의: 어떤 행을 보여 주고, 어떤 열이 있고, 무엇으로 거르는지.
 import type { CatalogRow, EventRow, InstallationRow, Ledger, Os, Status } from "../../shared/types";
 import { ACTION_LABEL, ECOSYSTEM_LABEL, KIND_LABEL, labelOf, OS_LABEL, STATUS_LABEL, ZONE_LABEL } from "./labels";
-import { catalogIcon, type RowIconSpec } from "./brand";
+import { catalogIcon, licenseCaution, type RowIconSpec } from "./brand";
 import { catalogDomain, DOMAIN_LABEL, type Domain } from "./domain";
 import { catalogTag, type Tag } from "./tag";
 import { formatOsSupport } from "./os-support";
@@ -28,6 +28,8 @@ export interface Column<T> {
   tag?(row: T): Tag | null;
   /** 글자 앞에 붙이는 로고. */
   icon?(row: T): RowIconSpec | null;
+  /** 라이선스 확인 필요 배지 문구. */
+  licenseNote?(row: T): string | null;
   mono?: boolean;
 }
 
@@ -139,7 +141,7 @@ const matrixView: ViewDef<MatrixRow> = {
   rows: matrixRows,
   rowKey: (r) => r.sw_id,
   columns: [
-    { key: "name", label: "Software", level: 1, value: (r) => r.name, link: (r) => r.homepage_url, tag: catalogTag, icon: catalogIcon },
+    { key: "name", label: "Software", level: 1, value: (r) => r.name, link: (r) => r.homepage_url, tag: catalogTag, icon: catalogIcon, licenseNote: licenseCaution },
     { key: "latest_ver", label: "Latest", level: 1, value: (r) => r.latest_ver, mono: true },
     // 반입 준비 버전은 아직 카탈로그에 두지 않는다. 설치 탭의 반입버전 열을 본다.
     { key: "staged_ver", label: "Staged", level: 1, value: () => "-", mono: true },
@@ -168,7 +170,7 @@ const matrixView: ViewDef<MatrixRow> = {
 };
 
 const installColumns: Column<InstallRow>[] = [
-  { key: "name", label: "Software", level: 1, value: (r) => r.catalog.name, link: (r) => r.catalog.homepage_url, tag: (r) => catalogTag(r.catalog), icon: (r) => catalogIcon(r.catalog) },
+  { key: "name", label: "Software", level: 1, value: (r) => r.catalog.name, link: (r) => r.catalog.homepage_url, tag: (r) => catalogTag(r.catalog), icon: (r) => catalogIcon(r.catalog), licenseNote: (r) => licenseCaution(r.catalog) },
   { key: "installed_ver", label: "Installed", level: 1, value: (r) => r.installed_ver, mono: true },
   { key: "latest_ver", label: "Latest", level: 1, value: (r) => r.catalog.latest_ver, mono: true },
   { key: "staged_ver", label: "Staged", level: 1, value: (r) => r.staged_ver || "-", mono: true },

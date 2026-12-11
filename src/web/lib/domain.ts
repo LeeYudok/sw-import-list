@@ -1,21 +1,30 @@
-// 카탈로그 항목을 상위 영역(프론트엔드·백엔드·에이전트·DB·CLI·OS·인프라·도구)으로 나눈다.
+// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·에이전트·DB·OS·인프라·도구)으로 나눈다.
 import type { CatalogRow } from "../../shared/types";
 
-export type Domain = "frontend" | "backend" | "agent" | "db" | "cli" | "os" | "infra";
+export type Domain = "agent-cli" | "frontend" | "backend" | "agent" | "db" | "os" | "infra";
 
-export const DOMAIN_ORDER: readonly Domain[] = ["frontend", "backend", "agent", "db", "cli", "os", "infra"];
+export const DOMAIN_ORDER: readonly Domain[] = ["agent-cli", "frontend", "backend", "agent", "db", "os", "infra"];
 
 export const DOMAIN_LABEL: Record<Domain, string> = {
+  "agent-cli": "에이전트 CLI",
   frontend: "프론트엔드",
   backend: "백엔드",
   agent: "에이전트",
   db: "DB",
-  cli: "CLI",
   os: "OS",
   infra: "인프라·도구",
 };
 
 const DOMAIN_BY_ID: Record<string, Domain> = {
+  // 에이전트 CLI (최상단 핵심 코딩 에이전트 CLI 7종)
+  "codex-cli": "agent-cli",
+  "claude-code": "agent-cli",
+  pi: "agent-cli",
+  "oh-my-pi": "agent-cli",
+  opencode: "agent-cli",
+  "hermes-agent": "agent-cli",
+  "antigravity-cli": "agent-cli",
+
   // 에이전트 (MCP 서버·스킬·LLM 게이트웨이)
   "playwright-mcp": "agent",
   "shadowgit-mcp-server": "agent",
@@ -43,9 +52,6 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   pymupdf: "backend",
   "sw-import-list": "backend",
 
-  // CLI (버전관리 CLI)
-  jujutsu: "cli",
-
   // OS·컨테이너 런타임
   "rocky-linux-9": "os",
   podman: "os",
@@ -59,6 +65,7 @@ const DOMAIN_BY_CATEGORY: Record<string, Domain> = {
   MCP: "agent",
   데이터: "db",
   가상화: "os",
+  도구: "infra",
   에디터: "infra",
   인프라: "infra",
   형상관리: "infra",
@@ -69,12 +76,10 @@ const DOMAIN_BY_CATEGORY: Record<string, Domain> = {
 export function catalogDomain(c: Pick<CatalogRow, "sw_id" | "category" | "kind">): Domain {
   const byId = DOMAIN_BY_ID[c.sw_id];
   if (byId) return byId;
-  if (c.category === "도구") return c.kind === "cli" ? "cli" : "infra";
   const byCat = DOMAIN_BY_CATEGORY[c.category];
   if (byCat) return byCat;
   if (c.kind === "os") return "os";
   if (c.kind === "plugin") return "agent";
-  if (c.kind === "cli") return "cli";
   return "infra";
 }
 
@@ -85,7 +90,7 @@ export interface RowGroup<T> {
 }
 
 export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): RowGroup<T>[] {
-  const buckets: Record<Domain, T[]> = { frontend: [], backend: [], agent: [], db: [], cli: [], os: [], infra: [] };
+  const buckets: Record<Domain, T[]> = { "agent-cli": [], frontend: [], backend: [], agent: [], db: [], os: [], infra: [] };
   for (const row of rows) {
     const d = domainOf(row);
     if (d) buckets[d].push(row);
@@ -98,7 +103,7 @@ export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => D
 }
 
 export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain | ""): Record<Domain, number> {
-  const counts: Record<Domain, number> = { frontend: 0, backend: 0, agent: 0, db: 0, cli: 0, os: 0, infra: 0 };
+  const counts: Record<Domain, number> = { "agent-cli": 0, frontend: 0, backend: 0, agent: 0, db: 0, os: 0, infra: 0 };
   for (const row of rows) {
     const d = domainOf(row);
     if (d) counts[d] += 1;
