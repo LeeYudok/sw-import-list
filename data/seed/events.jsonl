@@ -133,9 +133,6 @@
 {"ts":"2026-12-11T11:16:02+09:00","action":"stage","id":"airgap:windows:python","name":"Python","from_ver":"미설치","to_ver":"3.14.11","note":"Windows x64 오프라인 반입 준비 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:sw-import-list","name":"sw-import-list","from_ver":"","to_ver":"자체 제작 (0.0.1)","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:dok3orchestrator","name":"dok3orchestrator","from_ver":"","to_ver":"자체 제작","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:wr-gateway","name":"wr-gateway","from_ver":"","to_ver":"자체 제작","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:wr-console","name":"wr-console","from_ver":"","to_ver":"자체 제작","note":"자체 제작·공개 저장소 카탈로그 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:wr-pm-maker","name":"wr-pm-maker","from_ver":"","to_ver":"자체 제작","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:skills","name":"skills (LeeYudok)","from_ver":"","to_ver":"main+26e573f","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:agents-scaffold","name":"agents-scaffold","from_ver":"","to_ver":"v0.2.0","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:dotfiles","name":"dotfiles (LeeYudok)","from_ver":"","to_ver":"main+d7bfa56","note":"자체 제작·공개 저장소 카탈로그 등록"}
@@ -150,7 +147,6 @@
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"catalog:agy-fast","name":"agy-fast","from_ver":"","to_ver":"main+190a352","note":"자체 제작·공개 저장소 카탈로그 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:macos:sw-import-list","name":"sw-import-list","from_ver":"","to_ver":"0.0.1","note":"로컬 설치 현황 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:linux:dok3orchestrator","name":"dok3orchestrator","from_ver":"","to_ver":"dev","note":"로컬 설치 현황 등록"}
-{"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"local:linux:wr-pm-maker","name":"wr-pm-maker","from_ver":"","to_ver":"dev","note":"로컬 설치 현황 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:skills","name":"skills (LeeYudok)","from_ver":"","to_ver":"main+26e573f","note":"오프라인 설치 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:agents-scaffold","name":"agents-scaffold","from_ver":"","to_ver":"v0.2.0","note":"오프라인 설치 등록"}
 {"ts":"2026-12-11T13:35:00+09:00","action":"add","id":"airgap:windows:dotfiles","name":"dotfiles (LeeYudok)","from_ver":"","to_ver":"main+d7bfa56","note":"오프라인 설치 등록"}
