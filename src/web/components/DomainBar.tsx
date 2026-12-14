@@ -1,4 +1,4 @@
-// 영역 바: 핵심 4핀(에이전트 CLI·LLM 추론·DB·OS) + 3대 계층 검색 Popover 선택기.
+// 영역 바: 핵심 5핀(에이전트 CLI·LLM 추론·DB·OS·GitHub 인기) + 3대 계층 검색 Popover 선택기.
 import { useState } from "react";
 import {
   AppWindow,
@@ -16,6 +16,7 @@ import {
   Robot,
   ShieldCheck,
   SquaresFour,
+  Star,
   TerminalWindow,
   TextAa,
   Wrench,
@@ -43,6 +44,7 @@ export const DOMAIN_ICON: Record<Domain, Icon> = {
   font: TextAa,
   security: ShieldCheck,
   shell: Wrench,
+  "github-popular": Star,
 };
 
 interface DomainBarProps {
@@ -158,7 +160,7 @@ export function DomainBar({ value, counts, total, onChange }: DomainBarProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="영역 검색 (예: 벡터, 폰트, cli, os)..."
+                placeholder="영역 검색 (예: 벡터, 폰트, cli, github)..."
                 aria-label="영역 검색"
                 className="h-7 pl-7 text-xs md:text-xs"
               />

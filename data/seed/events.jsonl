@@ -264,3 +264,80 @@
 {"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:windows:superpowers","name":"Superpowers","from_ver":"v7.0.2","to_ver":"v7.0.2","note":"최신 버전 갱신으로 업데이트 필요 전환"}
 {"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:windows:impeccable","name":"Impeccable","from_ver":"ext-v1.5.0","to_ver":"ext-v1.5.0","note":"최신 버전 갱신으로 업데이트 필요 전환"}
 {"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"local:macos:claude-code","name":"Claude Code","from_ver":"2.1.345","to_ver":"2.1.345","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:openclaw","name":"OpenClaw","from_ver":"","to_ver":"2026.12.10","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:mattpocock-skills","name":"skills (Matt Pocock)","from_ver":"","to_ver":"1.3.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:deepseek-harness","name":"DeepSeek Harness","from_ver":"","to_ver":"0.3.0-rc.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:linux-kernel","name":"Linux Kernel","from_ver":"","to_ver":"7.3","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:andrej-karpathy-skills","name":"andrej-karpathy-skills","from_ver":"","to_ver":"main+2c60614","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:firecrawl","name":"Firecrawl","from_ver":"","to_ver":"2.11.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:yt-dlp","name":"yt-dlp","from_ver":"","to_ver":"2026.12.12","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:n8n","name":"n8n","from_ver":"","to_ver":"3.5.8","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:ponytail","name":"ponytail","from_ver":"","to_ver":"5.4.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:anthropics-skills","name":"skills (Anthropic)","from_ver":"","to_ver":"main+c82f95b","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:markitdown","name":"MarkItDown","from_ver":"","to_ver":"0.1.10","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:tensorflow","name":"TensorFlow","from_ver":"","to_ver":"2.22.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:oh-my-zsh","name":"Oh My Zsh","from_ver":"","to_ver":"master+c87fd60","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:autogpt","name":"AutoGPT","from_ver":"","to_ver":"0.12.3-beta","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:flutter","name":"Flutter","from_ver":"","to_ver":"3.50.3","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:agency-agents","name":"agency-agents","from_ver":"","to_ver":"main+dca2ec4","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:transformers","name":"Transformers","from_ver":"","to_ver":"5.27.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:stable-diffusion-webui","name":"Stable Diffusion Web UI","from_ver":"","to_ver":"1.10.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:clash-verge-rev","name":"Clash Verge Rev","from_ver":"","to_ver":"2.5.10","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:ui-ux-pro-max-skill","name":"UI/UX Pro Max Skill","from_ver":"","to_ver":"2.15.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:dify","name":"Dify","from_ver":"","to_ver":"1.21.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:cc-switch","name":"CC Switch","from_ver":"","to_ver":"4.0.54","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:open-webui","name":"Open WebUI","from_ver":"","to_ver":"0.14.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:graphify","name":"Graphify","from_ver":"","to_ver":"0.9.130","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:scrcpy","name":"scrcpy","from_ver":"","to_ver":"5.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:langflow","name":"Langflow","from_ver":"","to_ver":"1.14.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:spec-kit","name":"GitHub Spec Kit","from_ver":"","to_ver":"1.5.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:comfyui","name":"ComfyUI","from_ver":"","to_ver":"0.48.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:langchain","name":"LangChain","from_ver":"","to_ver":"1.6.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:money-printer-turbo","name":"MoneyPrinterTurbo","from_ver":"","to_ver":"1.3.12","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:gstack","name":"gstack","from_ver":"","to_ver":"1.111.2.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:powertoys","name":"Microsoft PowerToys","from_ver":"","to_ver":"0.102.3290","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:youtube-dl","name":"youtube-dl","from_ver":"","to_ver":"2021.12.17","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:excalidraw","name":"Excalidraw","from_ver":"","to_ver":"0.18.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:rustdesk","name":"RustDesk","from_ver":"","to_ver":"1.5.5","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:shadcn-ui","name":"shadcn/ui","from_ver":"","to_ver":"4.24.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:taste-skill","name":"taste-skill","from_ver":"","to_ver":"2.5.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:kubernetes","name":"Kubernetes","from_ver":"","to_ver":"1.37.4","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:voicestudio","name":"VoiceStudio","from_ver":"","to_ver":"0.6.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:react-native","name":"React Native","from_ver":"","to_ver":"0.89.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:caveman","name":"caveman","from_ver":"","to_ver":"5.1.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:trading-agents","name":"TradingAgents","from_ver":"","to_ver":"1.0.3","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:agent-skills","name":"agent-skills","from_ver":"","to_ver":"0.6.19","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:electron","name":"Electron","from_ver":"","to_ver":"45.7.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:browser-use","name":"Browser Use","from_ver":"","to_ver":"1.0.12","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:claude-mem","name":"claude-mem","from_ver":"","to_ver":"17.4.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:sherlock","name":"Sherlock","from_ver":"","to_ver":"0.16.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:v2rayn","name":"v2rayN","from_ver":"","to_ver":"7.25.6","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:godot","name":"Godot Engine","from_ver":"","to_ver":"4.8-stable","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:paperclip","name":"Paperclip","from_ver":"","to_ver":"2026.1207.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:immich","name":"Immich","from_ver":"","to_ver":"3.4.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:three.js","name":"Three.js","from_ver":"","to_ver":"r187","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:agent-reach","name":"Agent-Reach","from_ver":"","to_ver":"1.6.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:supabase","name":"Supabase","from_ver":"","to_ver":"1.26.08","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:whisper","name":"Whisper","from_ver":"","to_ver":"20250625","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:d3","name":"D3.js","from_ver":"","to_ver":"7.9.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:tauri","name":"Tauri","from_ver":"","to_ver":"2.13.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:open-design","name":"Open Design","from_ver":"","to_ver":"0.27.4","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:typescript","name":"TypeScript","from_ver":"","to_ver":"7.0.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:frp","name":"frp","from_ver":"","to_ver":"0.72.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:gemini-cli","name":"Gemini CLI","from_ver":"","to_ver":"0.73.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:archify","name":"Archify","from_ver":"","to_ver":"3.3.5","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:axios","name":"Axios","from_ver":"","to_ver":"1.22.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:scrapling","name":"Scrapling","from_ver":"","to_ver":"0.5.4","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:deno","name":"Deno","from_ver":"","to_ver":"2.9.9","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:ruview","name":"RuView","from_ver":"","to_ver":"0.9.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:pytorch","name":"PyTorch","from_ver":"","to_ver":"2.15.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:windows-terminal","name":"Windows Terminal","from_ver":"","to_ver":"1.25.3131.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:fastapi","name":"FastAPI","from_ver":"","to_ver":"0.168.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:neovim","name":"Neovim","from_ver":"","to_ver":"0.13.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:localsend","name":"LocalSend","from_ver":"","to_ver":"1.19.1","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:ghidra","name":"Ghidra","from_ver":"","to_ver":"12.2","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:hyperframes","name":"Hyperframes","from_ver":"","to_ver":"0.10.43","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:autoresearch","name":"autoresearch","from_ver":"","to_ver":"master+228791f","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:angular","name":"Angular","from_ver":"","to_ver":"22.3.3","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:ant-design","name":"Ant Design","from_ver":"","to_ver":"6.7.4","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
+{"ts":"2026-12-14T19:46:47+09:00","action":"add","id":"catalog:opencut","name":"OpenCut","from_ver":"","to_ver":"0.3.0","note":"GitHub 10만+ 스타 인기 소프트웨어 등록"}
