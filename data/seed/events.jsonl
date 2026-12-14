@@ -222,3 +222,49 @@
 {"ts":"2026-12-12T02:29:00+09:00","action":"add","id":"catalog:d2coding","name":"D2Coding","from_ver":"","to_ver":"1.4.0","note":"폰트 영역에 D2Coding 카탈로그 추가"}
 {"ts":"2026-12-12T02:29:00+09:00","action":"add","id":"local:macos:jetbrains-mono-nerd-font","name":"JetBrainsMono Nerd Font","from_ver":"","to_ver":"3.4.0","note":"로컬 macOS 실측 등록"}
 {"ts":"2026-12-12T02:29:00+09:00","action":"add","id":"local:macos:d2coding","name":"D2Coding","from_ver":"","to_ver":"1.3.2","note":"로컬 macOS 실측 등록"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:go-sqlite3","name":"go-sqlite3","from_ver":"1.14.53","to_ver":"1.14.55","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:kordoc","name":"kordoc","from_ver":"4.25.76","to_ver":"4.25.86","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:visual-studio-build-tools-2022","name":"Build Tools for Visual Studio 2022","from_ver":"17.14.45","to_ver":"17.14.46","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:go","name":"Go","from_ver":"1.27.5","to_ver":"1.27.5","note":"공식 배포일 정정 (2026-12-08)"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:orca","name":"Orca","from_ver":"1.4.304","to_ver":"1.4.309","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:vim","name":"Vim","from_ver":"9.2.1491","to_ver":"9.2.1514","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:rust-analyzer","name":"rust-analyzer","from_ver":"2026-12-07","to_ver":"2026-12-14","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:llama.cpp","name":"llama.cpp","from_ver":"1.1.0","to_ver":"1.1.1","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:codex-cli","name":"OpenAI Codex CLI","from_ver":"0.177.0","to_ver":"0.177.4","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:claude-code","name":"Claude Code","from_ver":"2.1.341","to_ver":"2.1.346","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:oh-my-pi","name":"oh-my-pi","from_ver":"19.4.11","to_ver":"19.6.1","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:pi","name":"Pi","from_ver":"1.9.1","to_ver":"1.10.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:nginx","name":"nginx","from_ver":"1.30.8","to_ver":"1.30.9","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:tailscale","name":"Tailscale","from_ver":"1.106.4","to_ver":"1.106.5","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:dart-sass","name":"Dart Sass","from_ver":"1.108.2","to_ver":"1.109.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:hugo","name":"Hugo","from_ver":"0.172.0","to_ver":"0.172.2","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:verdaccio","name":"Verdaccio","from_ver":"7.1.3","to_ver":"7.2.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:vite","name":"Vite","from_ver":"8.4.2","to_ver":"8.4.3","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:pnpm","name":"pnpm","from_ver":"12.28.0","to_ver":"12.29.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:python","name":"Python","from_ver":"3.15.2","to_ver":"3.15.3","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:goja","name":"goja","from_ver":"0.0.0-20261203221755-2444fb574d84","to_ver":"0.0.0-20261213222414-9017140e7b25","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:govulncheck","name":"govulncheck","from_ver":"1.10.0","to_ver":"1.11.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:gopls","name":"gopls","from_ver":"0.24.0","to_ver":"0.25.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:goimports","name":"goimports","from_ver":"0.53.0","to_ver":"0.54.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:weaviate","name":"Weaviate","from_ver":"1.41.1","to_ver":"1.41.3","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:mongodb","name":"MongoDB","from_ver":"8.0.38","to_ver":"9.0.9","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:gitlab-cli","name":"GitLab CLI (glab)","from_ver":"1.135.0","to_ver":"1.139.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:uv","name":"uv","from_ver":"0.13.14","to_ver":"0.13.15","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:aws-sdk-go-v2","name":"AWS SDK for Go v2 (S3)","from_ver":"1.117.1","to_ver":"1.118.1","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:langchaingo","name":"LangChainGo","from_ver":"0.1.16","to_ver":"0.1.18","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:bubbletea","name":"Bubble Tea","from_ver":"2.2.0","to_ver":"2.3.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:antigravity-cli","name":"Antigravity CLI (agy)","from_ver":"1.5.26","to_ver":"1.5.30","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:superpowers","name":"Superpowers","from_ver":"v7.0.2","to_ver":"v7.1.0","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:impeccable","name":"Impeccable","from_ver":"ext-v1.5.0","to_ver":"ext-v1.5.2","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"catalog:hermes-agent","name":"Hermes Agent","from_ver":"1.0.1","to_ver":"1.0.3","note":"공식 출처 최신 버전 현행화"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"local:macos:llama.cpp","name":"llama.cpp","from_ver":"1.1.0","to_ver":"1.1.0","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:windows:dart-sass","name":"Dart Sass","from_ver":"1.108.2","to_ver":"1.108.2","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:cross:go-sqlite3","name":"go-sqlite3","from_ver":"1.14.53","to_ver":"1.14.53","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:windows:nginx","name":"nginx","from_ver":"1.30.8","to_ver":"1.30.8","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:windows:visual-studio-build-tools-2022","name":"Build Tools for Visual Studio 2022","from_ver":"17.14.45","to_ver":"17.14.45","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"local:linux:aws-sdk-go-v2","name":"AWS SDK for Go v2 (S3)","from_ver":"1.117.1","to_ver":"1.117.1","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"local:macos:python","name":"Python","from_ver":"3.15.2","to_ver":"3.15.2","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"local:macos:antigravity-cli","name":"Antigravity CLI (agy)","from_ver":"1.5.26","to_ver":"1.5.26","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:windows:superpowers","name":"Superpowers","from_ver":"v7.0.2","to_ver":"v7.0.2","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"airgap:windows:impeccable","name":"Impeccable","from_ver":"ext-v1.5.0","to_ver":"ext-v1.5.0","note":"최신 버전 갱신으로 업데이트 필요 전환"}
+{"ts":"2026-12-14T18:59:11+09:00","action":"update","id":"local:macos:claude-code","name":"Claude Code","from_ver":"2.1.345","to_ver":"2.1.345","note":"최신 버전 갱신으로 업데이트 필요 전환"}
