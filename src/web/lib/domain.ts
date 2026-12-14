@@ -85,7 +85,6 @@ const DOMAIN_BY_ID: Record<string, Domain> = {
   "playwright-mcp": "agent",
   "shadowgit-mcp-server": "agent",
   "hwpx-skill": "agent",
-  "wr-gateway": "agent",
 
   // 프론트엔드 (패키지 매니저·UI E2E 자동화)
   pnpm: "frontend",
