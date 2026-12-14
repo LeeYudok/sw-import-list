@@ -82,7 +82,7 @@ describe("등록일", () => {
 describe("화면 정의", () => {
   test("탭별 행 수", () => {
     const counts = Object.fromEntries(VIEWS.map((v) => [v.id, v.rows(ledger).length]));
-    expect(counts).toMatchObject({ matrix: 141, windows: 78, macos: 48, linux: 31, history: 266 });
+    expect(counts).toMatchObject({ matrix: 218, windows: 78, macos: 48, linux: 31, history: 343 });
     expect(counts.updates).toBe(72 + 24);
   });
 
@@ -305,7 +305,7 @@ describe("영역별 분류·그룹핑", () => {
     expect(licenseCaution(byId.get("minio")!)).toBeNull();
   });
 
-  test("시드 전원이 15개 영역에 빠짐없이 들어가고 필터·그룹핑이 동작한다", () => {
+  test("시드 전원이 16개 영역에 빠짐없이 들어가고 GitHub 인기 영역·필터·그룹핑이 동작한다", () => {
     const counts = domainCounts(ledger.catalog, catalogDomain);
     expect(counts["agent-cli"]).toBe(7);
     expect(counts.was).toBe(2);
@@ -319,9 +319,12 @@ describe("영역별 분류·그룹핑", () => {
     expect(counts.font).toBe(3);
     expect(counts.security).toBe(5);
     expect(counts.shell).toBe(10);
+    expect(counts["github-popular"]).toBe(77);
     const total = DOMAIN_ORDER.reduce((sum, d) => sum + counts[d], 0);
     expect(total).toBe(ledger.catalog.length);
     for (const d of DOMAIN_ORDER) expect(counts[d]).toBeGreaterThan(0);
+    expect(catalogDomain({ sw_id: "sample-stars", category: "GitHub 인기", kind: "app" })).toBe("github-popular");
+    expect(PINNED_DOMAINS).toContain("github-popular");
 
     const view = findView("matrix");
     const rows = view.rows(ledger);

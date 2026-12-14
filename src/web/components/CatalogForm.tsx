@@ -3,6 +3,7 @@ import type { CatalogInput, CatalogRow } from "../../shared/types";
 import { today } from "../../shared/time";
 import { validateCatalog } from "../../shared/validate";
 import { useForm } from "../hooks/useForm";
+import { DEFAULT_CATEGORIES } from "../lib/domain";
 import type { FacetOptions } from "../lib/filter";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -62,6 +63,7 @@ export function CatalogForm({ initial, options, onSave, onDelete, onDone }: Cata
   const form = useForm<Values>(initialValues(initial));
   const { values: v, set, errors: e } = form;
   const editing = Boolean(initial);
+  const categoryOptions = [...new Set([...options.category, ...DEFAULT_CATEGORIES])].sort((a, b) => a.localeCompare(b, "ko"));
 
   async function submit(ev: FormEvent) {
     ev.preventDefault();
@@ -124,7 +126,7 @@ export function CatalogForm({ initial, options, onSave, onDelete, onDone }: Cata
         </FormField>
         <FormField id="cat-note" label="변경 메모 (선택)" hint="변경 이력에 남습니다" wide>{input("note")}</FormField>
       </div>
-      <datalist id="dl-category">{options.category.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-category">{categoryOptions.map((o) => <option key={o} value={o} />)}</datalist>
       <datalist id="dl-kind">{options.kind.map((o) => <option key={o} value={o} />)}</datalist>
       <datalist id="dl-ecosystem">{options.ecosystem.map((o) => <option key={o} value={o} />)}</datalist>
       <FormActions

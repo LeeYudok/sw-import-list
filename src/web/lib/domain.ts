@@ -1,4 +1,4 @@
-// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·벡터 DB·검색엔진·OS·형상관리·에디터·터미널·폰트·보안·진단·시스템·셸)으로 나눈다.
+// 카탈로그 항목을 상위 영역(에이전트 CLI·프론트엔드·백엔드·웹서버·WAS·에이전트·LLM 추론·DB·벡터 DB·검색엔진·OS·형상관리·에디터·터미널·폰트·보안·진단·시스템·셸·GitHub 인기)으로 나눈다.
 import type { CatalogRow } from "../../shared/types";
 
 export type Domain =
@@ -16,7 +16,8 @@ export type Domain =
   | "editor"
   | "font"
   | "security"
-  | "shell";
+  | "shell"
+  | "github-popular";
 
 export const DOMAIN_ORDER: readonly Domain[] = [
   "agent-cli",
@@ -34,6 +35,7 @@ export const DOMAIN_ORDER: readonly Domain[] = [
   "font",
   "security",
   "shell",
+  "github-popular",
 ];
 
 export const DOMAIN_LABEL: Record<Domain, string> = {
@@ -52,10 +54,11 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   font: "폰트",
   security: "보안·진단",
   shell: "시스템·셸",
+  "github-popular": "GitHub 인기",
 };
 
-/** 상단 영역 바에 고정 노출하는 핵심 영역 4종. */
-export const PINNED_DOMAINS: readonly Domain[] = ["agent-cli", "llm", "db", "os"];
+/** 상단 영역 바에 고정 노출하는 핵심 영역 5종. */
+export const PINNED_DOMAINS: readonly Domain[] = ["agent-cli", "llm", "db", "os", "github-popular"];
 
 export interface DomainGroup {
   id: "ai" | "app" | "ops";
@@ -68,7 +71,7 @@ export interface DomainGroup {
 export const DOMAIN_GROUPS: readonly DomainGroup[] = [
   { id: "ai", label: "AI · 에이전트", dotClass: "bg-chart-1", domains: ["agent-cli", "agent", "llm"] },
   { id: "app", label: "앱 · 데이터 · 검색", dotClass: "bg-chart-2", domains: ["frontend", "backend", "was", "db", "vector-db", "search"] },
-  { id: "ops", label: "OS · 도구 · 보안", dotClass: "bg-chart-3", domains: ["os", "vcs", "editor", "font", "security", "shell"] },
+  { id: "ops", label: "OS · 도구 · 보안", dotClass: "bg-chart-3", domains: ["os", "vcs", "editor", "font", "security", "shell", "github-popular"] },
 ];
 
 const DOMAIN_BY_ID: Record<string, Domain> = {
@@ -163,7 +166,11 @@ const DOMAIN_BY_CATEGORY: Record<string, Domain> = {
   도구: "shell",
   인프라: "shell",
   자동화: "shell",
+  "GitHub 인기": "github-popular",
 };
+
+/** 초기 항목이 0건이어도 카탈로그 추가 폼 자동완성에 노출할 기본 카테고리 목록. */
+export const DEFAULT_CATEGORIES: readonly string[] = Object.keys(DOMAIN_BY_CATEGORY);
 
 export function catalogDomain(c: Pick<CatalogRow, "sw_id" | "category" | "kind">): Domain {
   const byId = DOMAIN_BY_ID[c.sw_id];
@@ -199,6 +206,7 @@ export function groupRowsByDomain<T>(rows: readonly T[], domainOf: (row: T) => D
     font: [],
     security: [],
     shell: [],
+    "github-popular": [],
   };
   for (const row of rows) {
     const d = domainOf(row);
@@ -228,6 +236,7 @@ export function domainCounts<T>(rows: readonly T[], domainOf: (row: T) => Domain
     font: 0,
     security: 0,
     shell: 0,
+    "github-popular": 0,
   };
   for (const row of rows) {
     const d = domainOf(row);
